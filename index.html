@@ -469,10 +469,10 @@ body.reviews-on .reviews{display:block}
   text-decoration-color:var(--hair-gold);padding:.4rem 0;transition:color .22s}
 .quiz-reset:hover{color:var(--gold-lt)}
 
-/* pricing + brand-palette tier comparison with subgrid row alignment */
+/* pricing + brand-palette tier comparison with compact balanced subgrid */
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;align-items:stretch}
 .plan{position:relative;display:flex;flex-direction:column;border:1px solid var(--hair);border-radius:var(--r);
-  padding:2.35rem 1.9rem 2.1rem;background:var(--surface);
+  padding:2.05rem 1.8rem 1.85rem;background:var(--surface);
   transition:border-color .32s var(--ease),transform .38s var(--ease-out),box-shadow .38s var(--ease-out)}
 @media(min-width:1041px){
   .plans{grid-template-rows:auto 1fr auto}
@@ -485,27 +485,29 @@ body.reviews-on .reviews{display:block}
 .plan--core:hover{border-color:var(--gold);box-shadow:0 38px 80px -38px rgba(201,162,75,.9)}
 .plan--elite{border-color:rgba(61,143,176,.38);background:linear-gradient(175deg,rgba(61,143,176,.12),rgba(255,255,255,.025) 55%)}
 .plan--elite:hover{border-color:rgba(61,143,176,.7)}
-.badge{position:absolute;top:0;left:1.9rem;transform:translateY(-50%);
-  font-family:var(--mono);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;
-  padding:.42rem .8rem;border-radius:99px;background:var(--gold);color:#14110A;white-space:nowrap}
+.badge{position:absolute;top:0;left:1.8rem;transform:translateY(-50%);
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;font-weight:600;
+  padding:.42rem .88rem;border-radius:99px;background:var(--gold);color:#14110A;white-space:nowrap}
 .badge--elite{background:var(--aegean);color:#F2FAFD}
-.plan-top{display:flex;flex-direction:column;padding-bottom:1.45rem}
-.plan-name{font-family:var(--disp);font-weight:800;font-stretch:88%;text-transform:uppercase;font-size:1.2rem;letter-spacing:.04em}
-.price-line{display:flex;align-items:baseline;gap:.75rem;margin:.85rem 0 .35rem;min-height:3rem}
-.was{font-family:var(--mono);font-size:1.05rem;color:var(--dimmer);position:relative;white-space:nowrap}
-.was::after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:1.5px;background:rgba(167,180,198,.58);transform:rotate(-6deg)}
-.plan-price{font-family:var(--disp);font-weight:800;font-stretch:84%;font-size:2.95rem;line-height:1}
-.plan-price sub{font-family:var(--mono);font-size:.7rem;font-weight:400;letter-spacing:.09em;color:var(--dimmer);vertical-align:baseline}
-.deal{font-family:var(--mono);font-size:.64rem;letter-spacing:.11em;text-transform:uppercase;color:var(--gold)}
-.plan-desc{font-size:.89rem;color:var(--dim);margin-top:.1rem;line-height:1.5}
+.plan-top{display:flex;flex-direction:column;padding-bottom:1.15rem}
+.plan-name{font-family:var(--disp);font-weight:800;font-stretch:88%;text-transform:uppercase;font-size:1.3rem;letter-spacing:.04em}
+.price-line{display:flex;align-items:baseline;gap:.75rem;margin:.65rem 0 .45rem;min-height:3.3rem}
+.was{font-family:var(--mono);font-size:1.35rem;font-weight:500;color:#8A99B0;position:relative;white-space:nowrap}
+.was::after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:2px;background:rgba(249,115,22,.72);transform:rotate(-7deg)}
+.plan-price{font-family:var(--disp);font-weight:800;font-stretch:84%;font-size:clamp(3rem,3.8vw,3.45rem);line-height:1;color:var(--bone)}
+.plan-price sub{font-family:var(--mono);font-size:.94rem;font-weight:500;letter-spacing:.04em;color:var(--dim);vertical-align:baseline;margin-left:2px}
+.deal{display:inline-flex;align-items:center;width:fit-content;font-family:var(--mono);font-size:.76rem;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--gold-lt);background:rgba(201,162,75,.15);border:1px solid rgba(201,162,75,.38);
+  padding:.28rem .68rem;border-radius:6px;margin-top:.15rem}
+.plan-desc{font-size:.92rem;color:var(--dim);margin-top:.2rem;line-height:1.45}
 .seats-inline{font-family:var(--mono);font-size:.64rem;letter-spacing:.11em;text-transform:uppercase;color:#DCF0F7;
   background:rgba(61,143,176,.16);border:1px solid rgba(61,143,176,.42);border-radius:var(--r);
   padding:.55rem .8rem;margin-top:.8rem;text-align:center;line-height:1.45}
 .seats-inline b{color:var(--gold-lt);font-weight:500}
 
 /* strict brand-palette ticks & grayed-out crosses across every tier */
-.plan-cmp{list-style:none;display:grid;gap:.74rem;align-content:start;font-size:.92rem;font-weight:500;margin-bottom:2rem;
-  padding-top:1.35rem;border-top:1px solid var(--hair)}
+.plan-cmp{list-style:none;display:grid;gap:.65rem;align-content:start;font-size:.92rem;font-weight:500;margin-bottom:1.55rem;
+  padding-top:1.2rem;border-top:1px solid var(--hair)}
 .plan-cmp li{display:flex;gap:.75rem;align-items:flex-start;line-height:1.45}
 .cmp-ic{flex:none;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;margin-top:.16rem}
 .feat-yes{color:var(--bone)}
@@ -587,12 +589,12 @@ body.reviews-on .reviews{display:block}
   padding:2.1rem 1.8rem 1.9rem;background:var(--surface)}
 .oto--b{border-color:var(--hair-gold);background:linear-gradient(175deg,rgba(201,162,75,.12),rgba(255,255,255,.025) 55%);
   box-shadow:0 32px 70px -42px rgba(201,162,75,.75)}
-.oto-top{display:flex;flex-direction:column;padding-bottom:1.35rem}
-.oto-name{font-family:var(--disp);font-weight:800;font-stretch:88%;text-transform:uppercase;font-size:1.18rem;letter-spacing:.04em}
-.oto-priceline{display:flex;align-items:baseline;gap:.75rem;margin:.8rem 0 .3rem;min-height:2.9rem}
-.oto-price{font-family:var(--disp);font-weight:800;font-stretch:84%;font-size:2.75rem;line-height:1;color:var(--bone)}
-.oto-sub{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dimmer)}
-.oto--b .oto-sub{color:var(--gold)}
+.oto-top{display:flex;flex-direction:column;padding-bottom:1.2rem}
+.oto-name{font-family:var(--disp);font-weight:800;font-stretch:88%;text-transform:uppercase;font-size:1.26rem;letter-spacing:.04em}
+.oto-priceline{display:flex;align-items:baseline;gap:.75rem;margin:.7rem 0 .4rem;min-height:3.1rem}
+.oto-price{font-family:var(--disp);font-weight:800;font-stretch:84%;font-size:3.1rem;line-height:1;color:var(--bone)}
+.oto-sub{display:inline-flex;align-items:center;width:fit-content;font-family:var(--mono);font-size:.76rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.oto--b .oto-sub{color:var(--gold-lt);background:rgba(201,162,75,.15);border:1px solid rgba(201,162,75,.38);padding:.26rem .64rem;border-radius:6px}
 .oto .plan-cmp{margin-bottom:1.85rem}
 .oto-foot{margin-top:auto;display:flex;flex-direction:column}
 .oto-modal-note{text-align:center;font-size:.8rem;color:var(--dimmer);margin-top:1.5rem}
@@ -619,49 +621,72 @@ body.reviews-on .reviews{display:block}
   html{scroll-behavior:auto}
 }
 
-/* pitogyro before/after strip */
-.pita-ba{max-width:760px;margin:2.2rem auto 1.6rem;display:grid;grid-template-columns:1fr auto 1fr;gap:1.1rem;align-items:center}
-@media(max-width:620px){.pita-ba{grid-template-columns:1fr;max-width:340px;gap:.75rem}}
-.pita-card{border:1px solid var(--hair);border-radius:var(--r);background:var(--surface);overflow:hidden;text-align:left;
+/* pitogyro + olive oil before/after strips */
+.pita-stack{display:grid;gap:1.5rem;margin:2.2rem auto 1.6rem;max-width:840px}
+.pita-ba{display:grid;grid-template-columns:1fr auto 1fr;gap:1.15rem;align-items:center}
+@media(max-width:640px){.pita-ba{grid-template-columns:1fr;max-width:350px;margin-inline:auto;gap:.8rem}}
+.pita-card{border:1px solid rgba(74,222,128,.26);border-radius:var(--r);background:linear-gradient(180deg,rgba(74,222,128,.045),var(--surface));overflow:hidden;text-align:left;
   transition:border-color .3s var(--ease)}
-.pita-card--now{border-color:var(--hair-gold);background:linear-gradient(180deg,rgba(201,162,75,.07),var(--surface))}
+.pita-card--now{border-color:rgba(249,115,22,.46);background:linear-gradient(180deg,rgba(249,115,22,.085),var(--surface))}
 .pita-img{aspect-ratio:16/10;overflow:hidden;position:relative;background:var(--ink-2)}
 .pita-img img{width:100%;height:100%;object-fit:cover;display:block}
-.pita-card:first-child .pita-img img{filter:saturate(.85) brightness(.9)}
-.pita-meta{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;padding:.9rem 1.05rem}
-.pita-yr{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dimmer)}
-.pita-card--now .pita-yr{color:var(--gold)}
-.pita-name{font-size:.82rem;color:var(--dim);display:block;margin-top:.15rem}
-.pita-pr{font-family:var(--disp);font-weight:800;font-stretch:86%;font-size:1.75rem;line-height:1;color:var(--dim)}
-.pita-card--now .pita-pr{color:var(--gold-lt)}
-.pita-arrow{display:flex;flex-direction:column;align-items:center;gap:.25rem;color:var(--gold);padding:0 .25rem}
-.pita-arrow svg{width:28px;height:28px}
-@media(max-width:620px){.pita-arrow svg{transform:rotate(90deg)}}
-.pita-arrow span{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;color:var(--gold-lt)}
+.pita-card--old .pita-img img{filter:saturate(.9) brightness(.94)}
+.pita-meta{display:flex;align-items:baseline;justify-content:space-between;gap:.7rem;padding:.95rem 1.15rem}
+.pita-yr{font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#86EFAC}
+.pita-card--now .pita-yr{color:#FDBA74}
+.pita-name{font-size:.86rem;color:var(--dim);display:block;margin-top:.16rem}
+.pita-pr{font-family:var(--disp);font-weight:800;font-stretch:84%;font-size:2.05rem;line-height:1}
+.pita-pr--old{color:#4ADE80}
+.pita-pr--now{color:#F97316;text-shadow:0 0 22px rgba(249,115,22,.28)}
+.pita-arrow{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;color:#F97316;padding:.25rem .45rem;min-width:108px}
+.pita-pct{font-family:var(--disp);font-weight:800;font-stretch:82%;font-size:clamp(1.85rem,3vw,2.4rem);line-height:1;color:#F97316;
+  text-shadow:0 0 26px rgba(249,115,22,.34)}
+.pita-arrow svg{width:54px;height:28px;color:#F97316}
+@media(max-width:640px){.pita-arrow svg{transform:rotate(90deg);margin:.25rem 0}}
 
 /* big speech bridge quote after the two options */
-.bridge-quote{max-width:820px;margin:clamp(3.2rem,5.5vw,4.5rem) auto 0;text-align:center;position:relative;padding:.6rem 1rem}
-.bridge-mark{font-family:Georgia,serif;font-size:3.2rem;line-height:.6;color:var(--gold);opacity:.65;display:block;margin-bottom:.7rem}
-.bridge-quote p{font-family:var(--disp);font-weight:800;font-stretch:92%;font-size:clamp(1.35rem,2.4vw,2rem);line-height:1.25;
+.bridge-quote{max-width:860px;margin:clamp(3.2rem,5.5vw,4.5rem) auto 0;text-align:center;position:relative;padding:.6rem 1rem}
+.bridge-quote p{font-family:var(--disp);font-weight:800;font-stretch:92%;font-size:clamp(1.38rem,2.45vw,2.05rem);line-height:1.28;
   color:var(--bone);text-wrap:balance;letter-spacing:.005em}
+.bridge-q{font-family:Georgia,serif;color:var(--gold);font-size:1.28em;line-height:0;vertical-align:-.06em}
 
-/* seasonal / weekend offer pill */
-.offer-wrap{margin-top:1.4rem;display:none}
+/* seasonal / weekend themed offer banner */
+.offer-wrap{margin-top:1.35rem;display:none}
 .offer-wrap.on{display:block}
-.offer-pill{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--mono);font-size:.66rem;font-weight:500;
-  letter-spacing:.15em;text-transform:uppercase;color:#14110A;
-  background:linear-gradient(180deg,var(--gold-lt),var(--gold));border-radius:99px;padding:.48rem 1.05rem;
-  box-shadow:0 10px 26px -14px rgba(201,162,75,.85)}
+.offer-pill{display:inline-flex;align-items:center;gap:.65rem;font-family:var(--mono);font-size:.76rem;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;color:#14110A;border:1px solid rgba(233,208,150,.55);
+  background:linear-gradient(180deg,var(--gold-lt),var(--gold));border-radius:99px;padding:.58rem 1.3rem;
+  box-shadow:0 12px 30px -12px rgba(201,162,75,.85)}
+.offer-ic{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.offer-pill[data-promo-theme="christmas"]{color:#FFF8EB;border-color:rgba(233,208,150,.65);
+  background:linear-gradient(135deg,#7F1D1D 0%,#A32222 50%,#14532D 100%);
+  box-shadow:0 14px 36px -12px rgba(185,28,28,.65),0 0 0 1px rgba(233,208,150,.25) inset}
+.offer-pill[data-promo-theme="christmas"] .offer-ic{color:#E9D096}
+.offer-pill[data-promo-theme="newyear"]{color:#FFFDF7;border-color:rgba(233,208,150,.7);
+  background:linear-gradient(135deg,#1E293B 0%,#785A1A 55%,#1E293B 100%);
+  box-shadow:0 14px 36px -12px rgba(201,162,75,.6)}
+.offer-pill[data-promo-theme="march25"],
+.offer-pill[data-promo-theme="oxiday"]{color:#F8FCFF;border-color:rgba(147,197,253,.6);
+  background:linear-gradient(135deg,#0B4F8A 0%,#1565C0 60%,#0D3B66 100%);
+  box-shadow:0 14px 34px -12px rgba(37,99,235,.55)}
+.offer-pill[data-promo-theme="easter"]{color:#FFF7ED;border-color:rgba(233,208,150,.6);
+  background:linear-gradient(135deg,#581C37 0%,#831843 55%,#7C2D12 100%);
+  box-shadow:0 14px 34px -12px rgba(157,23,77,.6)}
+.offer-pill[data-promo-theme="blackfriday"]{color:#E9D096;border-color:rgba(201,162,75,.75);
+  background:linear-gradient(135deg,#090D16 0%,#1E2433 100%);
+  box-shadow:0 14px 34px -12px rgba(0,0,0,.9)}
+.offer-pill[data-promo-theme="weekend"]{color:#14110A;border-color:rgba(255,255,255,.35);
+  background:linear-gradient(135deg,#F3DFAD 0%,#C9A24B 100%)}
 
-/* elite interactive eligibility check */
-.elite-check{margin-top:.8rem;display:none;border:1px solid rgba(61,143,176,.38);background:rgba(61,143,176,.1);
-  border-radius:var(--r);padding:.65rem .75rem;text-align:center}
+/* elite interactive eligibility check inside footer (compact bar above CTA) */
+.elite-check{margin:0 0 .65rem;display:none;border:1px solid rgba(61,143,176,.38);background:rgba(61,143,176,.1);
+  border-radius:var(--r);padding:.52rem .72rem;text-align:center}
 .elite-check.on{display:block;animation:quizIn .3s var(--ease-out)}
 .elite-check.done{border-color:var(--hair-gold);background:rgba(201,162,75,.08)}
-.elite-status{font-family:var(--mono);font-size:.62rem;letter-spacing:.11em;text-transform:uppercase;color:var(--dim);margin-bottom:.5rem}
+.elite-status{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);margin-bottom:.38rem}
 .elite-check.done .elite-status{color:var(--gold-lt)}
 .elite-dots{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
-.edot{height:8px;border-radius:99px;background:rgba(255,255,255,.1);transition:background .25s var(--ease),transform .25s var(--ease)}
+.edot{height:7px;border-radius:99px;background:rgba(255,255,255,.1);transition:background .25s var(--ease),transform .25s var(--ease)}
 .edot.taken{background:#3A4659}
 .edot.open{background:var(--gold);box-shadow:0 0 8px rgba(201,162,75,.55)}
 
@@ -735,23 +760,46 @@ body.reviews-on .reviews{display:block}
     <span class="eyebrow" style="justify-content:center">The reality</span>
     <h2 class="h2">Everything doubled.<br><span class="gold">Your wage didn't.</span></h2>
 
-    <div class="pita-ba rv">
-      <div class="pita-card">
-        <div class="pita-img"><img src="./pitogyro.jpg" alt="Greek pitogyro in 2016" loading="lazy"></div>
-        <div class="pita-meta">
-          <div><span class="pita-yr">2016</span><span class="pita-name">Pitogyro</span></div>
-          <span class="pita-pr">€2.20</span>
+    <div class="pita-stack rv">
+      <div class="pita-ba">
+        <div class="pita-card pita-card--old">
+          <div class="pita-img"><img src="./pitogyro.jpg" alt="Greek pitogyro in 2016" loading="lazy"></div>
+          <div class="pita-meta">
+            <div><span class="pita-yr">2016</span><span class="pita-name">Pitogyro</span></div>
+            <span class="pita-pr pita-pr--old">€2.20</span>
+          </div>
+        </div>
+        <div class="pita-arrow" aria-hidden="true">
+          <span class="pita-pct">+123%</span>
+          <svg viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h38"/><path d="m32 4 10 8-10 8"/></svg>
+        </div>
+        <div class="pita-card pita-card--now">
+          <div class="pita-img"><img src="./pitogyro.jpg" alt="Greek pitogyro today" loading="lazy"></div>
+          <div class="pita-meta">
+            <div><span class="pita-yr">Today</span><span class="pita-name">Exact same pita</span></div>
+            <span class="pita-pr pita-pr--now">€4.90</span>
+          </div>
         </div>
       </div>
-      <div class="pita-arrow" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-        <span>+91%</span>
-      </div>
-      <div class="pita-card pita-card--now">
-        <div class="pita-img"><img src="./pitogyro.jpg" alt="Greek pitogyro today" loading="lazy"></div>
-        <div class="pita-meta">
-          <div><span class="pita-yr">Today</span><span class="pita-name">Exact same pita</span></div>
-          <span class="pita-pr">€4.20+</span>
+
+      <div class="pita-ba">
+        <div class="pita-card pita-card--old">
+          <div class="pita-img"><img src="./oliveoil.jpg" alt="Greek extra virgin olive oil 1L in 2016" loading="lazy"></div>
+          <div class="pita-meta">
+            <div><span class="pita-yr">2016</span><span class="pita-name">Olive Oil (1L)</span></div>
+            <span class="pita-pr pita-pr--old">€4.50</span>
+          </div>
+        </div>
+        <div class="pita-arrow" aria-hidden="true">
+          <span class="pita-pct">+178%</span>
+          <svg viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h38"/><path d="m32 4 10 8-10 8"/></svg>
+        </div>
+        <div class="pita-card pita-card--now">
+          <div class="pita-img"><img src="./oliveoil.jpg" alt="Greek extra virgin olive oil 1L today" loading="lazy"></div>
+          <div class="pita-meta">
+            <div><span class="pita-yr">Today</span><span class="pita-name">Exact same bottle</span></div>
+            <span class="pita-pr pita-pr--now">€12.50</span>
+          </div>
         </div>
       </div>
     </div>
@@ -784,19 +832,27 @@ body.reviews-on .reviews{display:block}
           <path class="gap-line-prices" d="M 44 274 C 165 266, 260 236, 355 186 C 455 134, 560 78, 716 48" fill="none" stroke="#E9D096" stroke-width="3.6" stroke-linecap="round"/>
 
           <g class="gap-mark">
-            <line x1="382" y1="124" x2="438" y2="146" stroke="rgba(201,162,75,0.55)" stroke-width="1.2" stroke-dasharray="3 3"/>
-            <circle cx="438" cy="146" r="5" fill="#E9D096" stroke="#070C16" stroke-width="2"/>
-            <rect x="176" y="100" width="206" height="34" rx="7" fill="#0A1120" stroke="rgba(201,162,75,0.52)" stroke-width="1.2"/>
-            <text x="279" y="122" text-anchor="middle" fill="#F2EEE6" font-family="Inter,sans-serif" font-size="13.5" font-weight="600">Rent €450 → €850+</text>
+            <!-- 2016 Rent vertical reference line & label -->
+            <line x1="64" y1="196" x2="64" y2="302" stroke="rgba(74,222,128,0.68)" stroke-width="1.6" stroke-dasharray="4 4"/>
+            <circle cx="64" cy="272" r="5" fill="#4ADE80" stroke="#070C16" stroke-width="2"/>
+            <rect x="44" y="162" width="128" height="32" rx="7" fill="#0A1120" stroke="rgba(74,222,128,0.62)" stroke-width="1.2"/>
+            <text x="108" y="183" text-anchor="middle" fill="#4ADE80" font-family="Inter,sans-serif" font-size="13.5" font-weight="700">Rent €450</text>
+
+            <!-- 2024 Rent €850+ vertical reference line & label -->
+            <line x1="580" y1="84" x2="580" y2="302" stroke="rgba(249,115,22,0.72)" stroke-width="1.6" stroke-dasharray="4 4"/>
+            <line x1="540" y1="84" x2="580" y2="84" stroke="rgba(249,115,22,0.65)" stroke-width="1.4" stroke-dasharray="3 3"/>
+            <circle cx="580" cy="84" r="5.5" fill="#F97316" stroke="#070C16" stroke-width="2"/>
+            <rect x="396" y="68" width="144" height="32" rx="7" fill="#0A1120" stroke="rgba(249,115,22,0.7)" stroke-width="1.3"/>
+            <text x="468" y="89" text-anchor="middle" fill="#FB923C" font-family="Inter,sans-serif" font-size="13.5" font-weight="700">Rent €850+</text>
 
             <circle cx="716" cy="48" r="11" fill="rgba(201,162,75,0.22)"/>
             <circle cx="716" cy="48" r="5.5" fill="#E9D096" stroke="#070C16" stroke-width="2"/>
-            <rect x="526" y="14" width="154" height="34" rx="7" fill="#0A1120" stroke="#C9A24B" stroke-width="1.4"/>
-            <text x="603" y="36" text-anchor="middle" fill="#E9D096" font-family="Inter,sans-serif" font-size="14" font-weight="700">Homes +80%</text>
+            <rect x="534" y="12" width="148" height="32" rx="7" fill="#0A1120" stroke="#C9A24B" stroke-width="1.4"/>
+            <text x="608" y="33" text-anchor="middle" fill="#E9D096" font-family="Inter,sans-serif" font-size="14" font-weight="700">Homes +80%</text>
 
             <circle cx="716" cy="266" r="4.5" fill="#68768C" stroke="#070C16" stroke-width="2"/>
-            <rect x="572" y="224" width="136" height="30" rx="6" fill="rgba(7,12,22,0.88)" stroke="rgba(167,180,198,0.28)" stroke-width="1"/>
-            <text x="640" y="244" text-anchor="middle" fill="#A7B4C6" font-family="IBM Plex Mono,monospace" font-size="12.5" font-weight="500">Your wage</text>
+            <rect x="594" y="220" width="118" height="30" rx="6" fill="rgba(7,12,22,0.88)" stroke="rgba(167,180,198,0.28)" stroke-width="1"/>
+            <text x="653" y="240" text-anchor="middle" fill="#A7B4C6" font-family="IBM Plex Mono,monospace" font-size="12" font-weight="500">Your wage</text>
           </g>
 
           <g fill="#75839A" font-family="IBM Plex Mono,monospace" font-size="12" letter-spacing="0.06em">
@@ -873,8 +929,7 @@ body.reviews-on .reviews{display:block}
     </div>
 
     <div class="bridge-quote rv">
-      <span class="bridge-mark" aria-hidden="true">“</span>
-      <p>Isn't there something I can start with little money, less risk than opening a business, and learn from zero?</p>
+      <p><span class="bridge-q" aria-hidden="true">“</span>Isn't there something I can start with little money, less risk than opening a business, and learn from zero?<span class="bridge-q" aria-hidden="true">”</span></p>
     </div>
   </div>
 </section>
@@ -1110,6 +1165,7 @@ body.reviews-on .reviews{display:block}
           <div class="plan-name">Core</div>
           <div class="price-line"><span class="was" data-was="core">€89</span><div class="plan-price"><span data-price="core">€49</span><sub>/mo</sub></div></div>
           <div class="deal" data-deal="core">Save 45%</div>
+          <p class="plan-desc">Full course, weekly live &amp; Daily Gems.</p>
         </div>
         <ul class="plan-cmp">
           <li class="feat-yes"><span class="cmp-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Free Lessons channel</span></li>
@@ -1133,10 +1189,7 @@ body.reviews-on .reviews{display:block}
           <div class="plan-name">Elite</div>
           <div class="price-line"><span class="was" data-was="elite">€299</span><div class="plan-price"><span data-price="elite">€199</span><sub>/mo</sub></div></div>
           <div class="deal" data-deal="elite">Save 33%</div>
-          <div class="elite-check" data-elite-box>
-            <div class="elite-status" data-elite-status></div>
-            <div class="elite-dots" data-elite-dots aria-hidden="true"></div>
-          </div>
+          <p class="plan-desc">1-on-1 DMs &amp; monthly portfolio reviews.</p>
         </div>
         <ul class="plan-cmp">
           <li class="feat-yes"><span class="cmp-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Free Lessons channel</span></li>
@@ -1150,6 +1203,10 @@ body.reviews-on .reviews{display:block}
           <li class="feat-yes feat-elite"><span class="cmp-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Monthly review of your portfolio</span></li>
         </ul>
         <div class="plan-foot">
+          <div class="elite-check" data-elite-box>
+            <div class="elite-status" data-elite-status></div>
+            <div class="elite-dots" data-elite-dots aria-hidden="true"></div>
+          </div>
           <a class="btn btn--ghost btn--wide check-elite" href="#" data-cta="elite">Check eligibility</a>
         </div>
       </div>
@@ -1343,23 +1400,46 @@ body.reviews-on .reviews{display:block}
     <span class="eyebrow" style="justify-content:center">Η πραγματικότητα</span>
     <h2 class="h2">Όλα διπλασιάστηκαν.<br><span class="gold">Ο μισθός σου όχι.</span></h2>
 
-    <div class="pita-ba rv">
-      <div class="pita-card">
-        <div class="pita-img"><img src="./pitogyro.jpg" alt="Ελληνικό πιτόγυρο το 2016" loading="lazy"></div>
-        <div class="pita-meta">
-          <div><span class="pita-yr">2016</span><span class="pita-name">Πιτόγυρο</span></div>
-          <span class="pita-pr">€2,20</span>
+    <div class="pita-stack rv">
+      <div class="pita-ba">
+        <div class="pita-card pita-card--old">
+          <div class="pita-img"><img src="./pitogyro.jpg" alt="Ελληνικό πιτόγυρο το 2016" loading="lazy"></div>
+          <div class="pita-meta">
+            <div><span class="pita-yr">2016</span><span class="pita-name">Πιτόγυρο</span></div>
+            <span class="pita-pr pita-pr--old">€2,20</span>
+          </div>
+        </div>
+        <div class="pita-arrow" aria-hidden="true">
+          <span class="pita-pct">+123%</span>
+          <svg viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h38"/><path d="m32 4 10 8-10 8"/></svg>
+        </div>
+        <div class="pita-card pita-card--now">
+          <div class="pita-img"><img src="./pitogyro.jpg" alt="Ελληνικό πιτόγυρο σήμερα" loading="lazy"></div>
+          <div class="pita-meta">
+            <div><span class="pita-yr">Σήμερα</span><span class="pita-name">Η ίδια πίτα</span></div>
+            <span class="pita-pr pita-pr--now">€4,90</span>
+          </div>
         </div>
       </div>
-      <div class="pita-arrow" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-        <span>+91%</span>
-      </div>
-      <div class="pita-card pita-card--now">
-        <div class="pita-img"><img src="./pitogyro.jpg" alt="Ελληνικό πιτόγυρο σήμερα" loading="lazy"></div>
-        <div class="pita-meta">
-          <div><span class="pita-yr">Σήμερα</span><span class="pita-name">Η ίδια πίτα</span></div>
-          <span class="pita-pr">€4,20+</span>
+
+      <div class="pita-ba">
+        <div class="pita-card pita-card--old">
+          <div class="pita-img"><img src="./oliveoil.jpg" alt="Ελαιόλαδο 1 λίτρο το 2016" loading="lazy"></div>
+          <div class="pita-meta">
+            <div><span class="pita-yr">2016</span><span class="pita-name">Ελαιόλαδο (1L)</span></div>
+            <span class="pita-pr pita-pr--old">€4,50</span>
+          </div>
+        </div>
+        <div class="pita-arrow" aria-hidden="true">
+          <span class="pita-pct">+178%</span>
+          <svg viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h38"/><path d="m32 4 10 8-10 8"/></svg>
+        </div>
+        <div class="pita-card pita-card--now">
+          <div class="pita-img"><img src="./oliveoil.jpg" alt="Ελαιόλαδο 1 λίτρο σήμερα" loading="lazy"></div>
+          <div class="pita-meta">
+            <div><span class="pita-yr">Σήμερα</span><span class="pita-name">Το ίδιο μπουκάλι</span></div>
+            <span class="pita-pr pita-pr--now">€12,50</span>
+          </div>
         </div>
       </div>
     </div>
@@ -1392,19 +1472,25 @@ body.reviews-on .reviews{display:block}
           <path class="gap-line-prices" d="M 44 274 C 165 266, 260 236, 355 186 C 455 134, 560 78, 716 48" fill="none" stroke="#E9D096" stroke-width="3.6" stroke-linecap="round"/>
 
           <g class="gap-mark">
-            <line x1="382" y1="124" x2="438" y2="146" stroke="rgba(201,162,75,0.55)" stroke-width="1.2" stroke-dasharray="3 3"/>
-            <circle cx="438" cy="146" r="5" fill="#E9D096" stroke="#070C16" stroke-width="2"/>
-            <rect x="176" y="100" width="206" height="34" rx="7" fill="#0A1120" stroke="rgba(201,162,75,0.52)" stroke-width="1.2"/>
-            <text x="279" y="122" text-anchor="middle" fill="#F2EEE6" font-family="Inter,sans-serif" font-size="13.5" font-weight="600">Νοίκι €450 → €850+</text>
+            <line x1="64" y1="196" x2="64" y2="302" stroke="rgba(74,222,128,0.68)" stroke-width="1.6" stroke-dasharray="4 4"/>
+            <circle cx="64" cy="272" r="5" fill="#4ADE80" stroke="#070C16" stroke-width="2"/>
+            <rect x="44" y="162" width="128" height="32" rx="7" fill="#0A1120" stroke="rgba(74,222,128,0.62)" stroke-width="1.2"/>
+            <text x="108" y="183" text-anchor="middle" fill="#4ADE80" font-family="Inter,sans-serif" font-size="13.5" font-weight="700">Νοίκι €450</text>
+
+            <line x1="580" y1="84" x2="580" y2="302" stroke="rgba(249,115,22,0.72)" stroke-width="1.6" stroke-dasharray="4 4"/>
+            <line x1="540" y1="84" x2="580" y2="84" stroke="rgba(249,115,22,0.65)" stroke-width="1.4" stroke-dasharray="3 3"/>
+            <circle cx="580" cy="84" r="5.5" fill="#F97316" stroke="#070C16" stroke-width="2"/>
+            <rect x="396" y="68" width="144" height="32" rx="7" fill="#0A1120" stroke="rgba(249,115,22,0.7)" stroke-width="1.3"/>
+            <text x="468" y="89" text-anchor="middle" fill="#FB923C" font-family="Inter,sans-serif" font-size="13.5" font-weight="700">Νοίκι €850+</text>
 
             <circle cx="716" cy="48" r="11" fill="rgba(201,162,75,0.22)"/>
             <circle cx="716" cy="48" r="5.5" fill="#E9D096" stroke="#070C16" stroke-width="2"/>
-            <rect x="526" y="14" width="154" height="34" rx="7" fill="#0A1120" stroke="#C9A24B" stroke-width="1.4"/>
-            <text x="603" y="36" text-anchor="middle" fill="#E9D096" font-family="Inter,sans-serif" font-size="14" font-weight="700">Σπίτια +80%</text>
+            <rect x="534" y="12" width="148" height="32" rx="7" fill="#0A1120" stroke="#C9A24B" stroke-width="1.4"/>
+            <text x="608" y="33" text-anchor="middle" fill="#E9D096" font-family="Inter,sans-serif" font-size="14" font-weight="700">Σπίτια +80%</text>
 
             <circle cx="716" cy="266" r="4.5" fill="#68768C" stroke="#070C16" stroke-width="2"/>
-            <rect x="556" y="224" width="152" height="30" rx="6" fill="rgba(7,12,22,0.88)" stroke="rgba(167,180,198,0.28)" stroke-width="1"/>
-            <text x="632" y="244" text-anchor="middle" fill="#A7B4C6" font-family="IBM Plex Mono,monospace" font-size="12.5" font-weight="500">Ο μισθός σου</text>
+            <rect x="590" y="220" width="124" height="30" rx="6" fill="rgba(7,12,22,0.88)" stroke="rgba(167,180,198,0.28)" stroke-width="1"/>
+            <text x="652" y="240" text-anchor="middle" fill="#A7B4C6" font-family="IBM Plex Mono,monospace" font-size="11.5" font-weight="500">Ο μισθός σου</text>
           </g>
 
           <g fill="#75839A" font-family="IBM Plex Mono,monospace" font-size="12" letter-spacing="0.06em">
@@ -1481,8 +1567,7 @@ body.reviews-on .reviews{display:block}
     </div>
 
     <div class="bridge-quote rv">
-      <span class="bridge-mark" aria-hidden="true">«</span>
-      <p>Δεν υπάρχει κάτι που μπορώ να ξεκινήσω με λίγα λεφτά, με λιγότερο ρίσκο από μια επιχείρηση, και να το μάθω από το μηδέν;»</p>
+      <p><span class="bridge-q" aria-hidden="true">«</span>Δεν υπάρχει κάτι που μπορώ να ξεκινήσω με λίγα λεφτά, με λιγότερο ρίσκο από μια επιχείρηση, και να το μάθω από το μηδέν;<span class="bridge-q" aria-hidden="true">»</span></p>
     </div>
   </div>
 </section>
@@ -1718,6 +1803,7 @@ body.reviews-on .reviews{display:block}
           <div class="plan-name">Core</div>
           <div class="price-line"><span class="was" data-was="core">€89</span><div class="plan-price"><span data-price="core">€49</span><sub>/μήνα</sub></div></div>
           <div class="deal" data-deal="core">Κερδίζεις 45%</div>
+          <p class="plan-desc">Όλα τα μαθήματα, live &amp; Daily Gems.</p>
         </div>
         <ul class="plan-cmp">
           <li class="feat-yes"><span class="cmp-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Κανάλι με δωρεάν μαθήματα</span></li>
@@ -1741,10 +1827,7 @@ body.reviews-on .reviews{display:block}
           <div class="plan-name">Elite</div>
           <div class="price-line"><span class="was" data-was="elite">€299</span><div class="plan-price"><span data-price="elite">€199</span><sub>/μήνα</sub></div></div>
           <div class="deal" data-deal="elite">Κερδίζεις 33%</div>
-          <div class="elite-check" data-elite-box>
-            <div class="elite-status" data-elite-status></div>
-            <div class="elite-dots" data-elite-dots aria-hidden="true"></div>
-          </div>
+          <p class="plan-desc">Προσωπικά μηνύματα &amp; έλεγχος θέσεων.</p>
         </div>
         <ul class="plan-cmp">
           <li class="feat-yes"><span class="cmp-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Κανάλι με δωρεάν μαθήματα</span></li>
@@ -1758,6 +1841,10 @@ body.reviews-on .reviews{display:block}
           <li class="feat-yes feat-elite"><span class="cmp-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Μηνιαία αξιολόγηση του χαρτοφυλακίου σου</span></li>
         </ul>
         <div class="plan-foot">
+          <div class="elite-check" data-elite-box>
+            <div class="elite-status" data-elite-status></div>
+            <div class="elite-dots" data-elite-dots aria-hidden="true"></div>
+          </div>
           <a class="btn btn--ghost btn--wide check-elite" href="#" data-cta="elite">Έλεγχος διαθεσιμότητας</a>
         </div>
       </div>
@@ -1927,23 +2014,40 @@ body.reviews-on .reviews{display:block}
     dt.setDate(dt.getDate()+13); /* Julian to Gregorian offset (1900-2099) */
     return dt;
   }
+  var PROMO_ICONS={
+    christmas:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.93 7l14.14 10M4.93 17L19.07 7"/><path d="m12 2-2.2 2.2M12 2l2.2 2.2M12 22l-2.2-2.2M12 22l2.2-2.2M4.93 7l.4 3M4.93 7l3-.4M19.07 17l-.4-3M19.07 17l-3 .4"/></svg>',
+    newyear:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.7 5 .4-3.8 3.3 1.2 4.9L12 13.7l-4.3 2.6 1.2-4.9L5.1 8.1l5-.4z"/></svg>',
+    march25:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>',
+    oxiday:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>',
+    easter:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-2.5 3.5-4 6.5-4 9a4 4 0 0 0 8 0c0-2.5-1.5-5.5-4-9z"/><path d="M8 21h8"/></svg>',
+    blackfriday:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    weekend:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>'
+  };
+  var PROMO_MAP={
+    christmas:{theme:'christmas',en:'Christmas offer · Save up to 45%',el:'Χριστουγεννιάτικη προσφορά · Έως 45%'},
+    newyear:{theme:'newyear',en:'New Year offer · Save up to 45%',el:'Πρωτοχρονιάτικη προσφορά · Έως 45%'},
+    march25:{theme:'march25',en:'25th of March offer · Save up to 45%',el:'Προσφορά 25ης Μαρτίου · Έως 45%'},
+    easter:{theme:'easter',en:'Easter offer · Save up to 45%',el:'Πασχαλινή προσφορά · Έως 45%'},
+    oxiday:{theme:'oxiday',en:'Oxi Day offer · Save up to 45%',el:'Προσφορά 28ης Οκτωβρίου · Έως 45%'},
+    blackfriday:{theme:'blackfriday',en:'Black Friday offer · Save up to 45%',el:'Προσφορά Black Friday · Έως 45%'},
+    weekend:{theme:'weekend',en:'Weekend offer · Save up to 45%',el:'Προσφορά Σαββατοκύριακου · Έως 45%'}
+  };
   function getActiveOffer(now){
     var q='';
     try{q=new URLSearchParams(location.search).get('promo')||''}catch(e){}
     if(q==='weekday')return null;
-    if(q==='weekend')return {en:'Weekend offer',el:'Προσφορά Σαββατοκύριακου'};
-    if(q==='christmas')return {en:'Christmas offer',el:'Χριστουγεννιάτικη προσφορά'};
+    if(PROMO_MAP[q])return PROMO_MAP[q];
 
     var y=now.getFullYear(),m=now.getMonth()+1,day=now.getDate(),dow=now.getDay();
-    if(m===12)return {en:'Christmas offer',el:'Χριστουγεννιάτικη προσφορά'};
-    if(m===1&&day<=7)return {en:'New Year offer',el:'Πρωτοχρονιάτικη προσφορά'};
-    if(m===3&&day>=20&&day<=27)return {en:'25th of March offer',el:'Προσφορά 25ης Μαρτίου'};
+    if(m===12)return PROMO_MAP.christmas;
+    if(m===1&&day<=7)return PROMO_MAP.newyear;
+    if(m===3&&day>=20&&day<=27)return PROMO_MAP.march25;
     var easter=orthodoxEaster(y);
     var diffDays=Math.round((new Date(y,m-1,day)-easter)/86400000);
-    if(diffDays>=-10&&diffDays<=2)return {en:'Easter offer',el:'Πασχαλινή προσφορά'};
-    if(m===10&&day>=23&&day<=30)return {en:'Oxi Day offer',el:'Προσφορά 28ης Οκτωβρίου'};
-    if(m===11&&day>=20&&day<=30)return {en:'Black Friday offer',el:'Προσφορά Black Friday'};
-    if(dow===0||dow===6)return {en:'Weekend offer',el:'Προσφορά Σαββατοκύριακου'};
+    if(diffDays>=-10&&diffDays<=2)return PROMO_MAP.easter;
+    if(m===10&&day>=23&&day<=30)return PROMO_MAP.oxiday;
+    if(m===11&&day>=20&&day<=30)return PROMO_MAP.blackfriday;
+    if(dow===0||dow===6)return PROMO_MAP.weekend;
     return null;
   }
   function applyPricing(){
@@ -1966,8 +2070,14 @@ body.reviews-on .reviews{display:block}
       var scope=document.querySelector('.lang-'+lang);if(!scope)return;
       var wrap=scope.querySelector('[data-offer-wrap]'),pill=scope.querySelector('[data-offer-pill]');
       if(wrap&&pill){
-        if(offer){wrap.classList.add('on');pill.textContent=offer[lang]}
-        else{wrap.classList.remove('on')}
+        if(offer){
+          wrap.classList.add('on');
+          pill.setAttribute('data-promo-theme',offer.theme);
+          pill.innerHTML='<span class="offer-ic" aria-hidden="true">'+(PROMO_ICONS[offer.theme]||'')+'</span><span>'+offer[lang]+'</span>';
+        }else{
+          wrap.classList.remove('on');
+          pill.removeAttribute('data-promo-theme');
+        }
       }
       var set=offer?PR[lang].disc:PR[lang].norm;
       Object.keys(set).forEach(function(k){
