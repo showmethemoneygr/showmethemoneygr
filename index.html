@@ -725,6 +725,17 @@ body.reviews-on .reviews{display:block}
 .promo-art--march25{background-image:url('./theme-march25.jpg');background-position:center 18%}
 .promo-art--oxiday{background-image:url('./theme-oxiday.jpg');background-position:center 22%}
 .promo-art--easter{background-image:url('./theme-easter.jpg');background-position:center 16%;opacity:.34}
+@media(max-width:1040px){
+  .promo-art{height:780px;bottom:auto;opacity:.44;background-position:center 12%;
+    -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.45) 0%,#000 16%,#000 56%,transparent 100%);
+    mask-image:linear-gradient(180deg,rgba(0,0,0,.45) 0%,#000 16%,#000 56%,transparent 100%)}
+  .promo-art::after{background:linear-gradient(180deg,rgba(7,12,22,.72) 0%,rgba(10,17,32,.36) 34%,rgba(10,17,32,.72) 78%,rgba(10,17,32,1) 100%)}
+  .promo-art--oxiday{background-position:38% 18%}
+  .promo-art--easter{background-position:62% 10%}
+}
+@media(max-width:480px){
+  .offer-pill{font-size:.63rem;letter-spacing:.07em;padding:.5rem .95rem;gap:.45rem}
+}
 
 .pricing-sec[data-promo-theme="march25"],
 .pricing-sec[data-promo-theme="oxiday"]{
