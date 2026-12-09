@@ -715,7 +715,17 @@ body.reviews-on .reviews{display:block}
   100%{transform:translate3d(var(--drift,22px),960px,0) rotate(220deg);opacity:0}
 }
 
-/* GREEK INDEPENDENCE DAY (25 MARCH) & OXI DAY (28 OCT): Aegean blue & white Greek meander theme on the 3 tiers */
+/* GREEK INDEPENDENCE DAY (25 MARCH) & OXI DAY (28 OCT): Authentic continuous Greek Key + dissolving historical artwork */
+.promo-art{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat;pointer-events:none;
+  opacity:.36;filter:saturate(.9) contrast(1.06);
+  -webkit-mask-image:radial-gradient(ellipse 88% 80% at 50% 42%,#000 22%,rgba(0,0,0,.6) 58%,transparent 94%);
+  mask-image:radial-gradient(ellipse 88% 80% at 50% 42%,#000 22%,rgba(0,0,0,.6) 58%,transparent 94%)}
+.promo-art::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(7,12,22,.84) 0%,rgba(10,17,32,.42) 34%,rgba(10,17,32,.56) 70%,rgba(7,12,22,.96) 100%)}
+.promo-art--march25{background-image:url('./theme-march25.jpg');background-position:center 18%}
+.promo-art--oxiday{background-image:url('./theme-oxiday.jpg');background-position:center 22%}
+.promo-art--easter{background-image:url('./theme-easter.jpg');background-position:center 16%;opacity:.34}
+
 .pricing-sec[data-promo-theme="march25"],
 .pricing-sec[data-promo-theme="oxiday"]{
   background:radial-gradient(ellipse 76% 52% at 50% 8%,rgba(13,94,175,.22) 0%,rgba(29,122,217,.07) 48%,transparent 76%),var(--ink-2)}
@@ -724,29 +734,33 @@ body.reviews-on .reviews{display:block}
   background:linear-gradient(135deg,#0D5EAF 0%,#1A75D2 55%,#0A4684 100%);
   box-shadow:0 14px 36px -12px rgba(13,94,175,.72)}
 .pricing-sec[data-promo-theme="march25"] .plan,
-.pricing-sec[data-promo-theme="oxiday"] .plan{border-color:rgba(147,197,253,.34);
-  background:linear-gradient(180deg,rgba(13,94,175,.11),rgba(255,255,255,.02) 55%)}
+.pricing-sec[data-promo-theme="oxiday"] .plan{border-color:rgba(147,197,253,.36);
+  background:rgba(9,16,30,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .pricing-sec[data-promo-theme="march25"] .plan--core,
 .pricing-sec[data-promo-theme="oxiday"] .plan--core{border-color:rgba(219,234,254,.58);
+  background:linear-gradient(175deg,rgba(13,94,175,.28),rgba(9,16,30,.82) 55%);
   box-shadow:0 32px 70px -40px rgba(29,122,217,.65)}
 .pricing-sec[data-promo-theme="march25"] .plan-cap,
-.pricing-sec[data-promo-theme="oxiday"] .plan-cap{top:0;left:0;right:0;height:8px;overflow:hidden;border-radius:var(--r) var(--r) 0 0}
-.gr-frieze{position:absolute;left:0;right:0;height:14px;opacity:.32;
-  background-repeat:repeat-x;background-size:28px 14px;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14' fill='none'%3E%3Cpath d='M0 12h12V2h10v6h-4V5h-2v5h8V2h4' stroke='%23BAE6FD' stroke-width='1.5'/%3E%3C/svg%3E")}
+.pricing-sec[data-promo-theme="oxiday"] .plan-cap{top:0;left:0;right:0;height:5px;overflow:hidden;border-radius:var(--r) var(--r) 0 0}
+.gr-frieze{position:absolute;left:0;right:0;height:24px;opacity:.48;z-index:2;
+  background-repeat:repeat-x;background-size:21px 24px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='38' viewBox='0 0 32 38' fill='none'%3E%3Cpath d='M0 1.5H32M0 36.5H32' stroke='%2393C5FD' stroke-width='1.5'/%3E%3Cpath d='M0 31H3V7H27V23H19V15H11V31H32' stroke='%23DBEAFE' stroke-width='2.4' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E")}
 .gr-frieze--top{top:0}
-.gr-frieze--bot{bottom:0;transform:scaleY(-1)}
+.gr-frieze--bot{bottom:0}
 .gr-card-trim{width:100%;height:5px;
   background:linear-gradient(90deg,#0D5EAF 0%,#38BDF8 32%,#F8FAFC 50%,#38BDF8 68%,#0D5EAF 100%);
   opacity:.85}
 
-/* EASTER: Warm Paschal candlelight gold & deep wine glow */
+/* EASTER: Dissolving Resurrection artwork + warm Paschal candlelight gold glow */
 .pricing-sec[data-promo-theme="easter"]{
-  background:radial-gradient(ellipse 74% 52% at 50% 10%,rgba(217,119,6,.16) 0%,rgba(131,24,67,.09) 48%,transparent 76%),var(--ink-2)}
+  background:radial-gradient(ellipse 74% 52% at 50% 10%,rgba(217,119,6,.18) 0%,rgba(131,24,67,.1) 48%,transparent 76%),var(--ink-2)}
 .offer-pill[data-promo-theme="easter"]{color:#FFFBEB;border-color:rgba(253,230,138,.62);
   background:linear-gradient(135deg,#581C37 0%,#831843 46%,#B45309 100%);
   box-shadow:0 14px 36px -12px rgba(180,83,9,.62)}
-.pricing-sec[data-promo-theme="easter"] .plan{border-color:rgba(253,230,138,.26)}
+.pricing-sec[data-promo-theme="easter"] .plan{border-color:rgba(253,230,138,.32);
+  background:rgba(12,15,26,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pricing-sec[data-promo-theme="easter"] .plan--core{border-color:rgba(253,230,138,.55);
+  background:linear-gradient(175deg,rgba(180,83,9,.22),rgba(12,15,26,.82) 55%)}
 .pricing-sec[data-promo-theme="easter"] .plan-cap{top:0;left:0;right:0;height:3px;border-radius:var(--r) var(--r) 0 0;
   background:linear-gradient(90deg,transparent,#F59E0B 30%,#FDE68A 50%,#F59E0B 70%,transparent)}
 
@@ -2193,7 +2207,7 @@ body.reviews-on .reviews{display:block}
         cap.innerHTML=makeSnowCapSvg('snTop_'+(sec.id||'p')+'_'+i);pl.insertBefore(cap,pl.firstChild);
       });
     }else if(theme==='march25'||theme==='oxiday'){
-      if(fx)fx.innerHTML='<div class="gr-frieze gr-frieze--top"></div><div class="gr-frieze gr-frieze--bot"></div>';
+      if(fx)fx.innerHTML='<div class="promo-art promo-art--'+theme+'"></div><div class="gr-frieze gr-frieze--top"></div><div class="gr-frieze gr-frieze--bot"></div>';
       plans.forEach(function(pl){
         var cap=document.createElement('div');cap.className='plan-cap';cap.setAttribute('aria-hidden','true');
         cap.innerHTML='<div class="gr-card-trim"></div>';pl.insertBefore(cap,pl.firstChild);
@@ -2201,7 +2215,8 @@ body.reviews-on .reviews{display:block}
     }else if(theme==='newyear'||theme==='easter'){
       if(fx){
         var sparks=[[8,12,11,0],[18,28,9,1.2],[31,10,13,.6],[71,14,12,1.8],[84,26,10,.9],[92,16,14,2.3],[12,78,10,1.5],[88,74,12,.4]];
-        fx.innerHTML=sparks.map(function(s){
+        var artHtml=theme==='easter'?'<div class="promo-art promo-art--easter"></div>':'';
+        fx.innerHTML=artHtml+sparks.map(function(s){
           return '<span class="fx-spark" style="left:'+s[0]+'%;top:'+s[1]+'%;width:'+s[2]+'px;height:'+s[2]+'px;animation-delay:'+s[3]+'s">'+SPARK_SVG+'</span>';
         }).join('');
       }
