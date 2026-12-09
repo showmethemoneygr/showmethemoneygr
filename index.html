@@ -653,7 +653,33 @@ body.reviews-on .reviews{display:block}
   color:var(--bone);text-wrap:balance;letter-spacing:.005em}
 .bridge-q{font-family:Georgia,serif;color:var(--gold);font-size:1.28em;line-height:0;vertical-align:-.06em}
 
-/* seasonal / weekend themed offer banner */
+/* subtle top hero discount indicator (only visible when offer is active) */
+.hero-offer{display:none;align-items:center;gap:.5rem;width:fit-content;max-width:100%;margin-bottom:1.35rem;
+  font-family:var(--mono);font-size:.69rem;font-weight:500;letter-spacing:.11em;text-transform:uppercase;
+  padding:.42rem .92rem;border-radius:99px;border:1px solid var(--hair-gold);background:rgba(201,162,75,.09);color:var(--gold-lt);
+  transition:transform .24s var(--ease-out),border-color .24s,background .24s,box-shadow .24s}
+.hero-offer.on{display:inline-flex}
+.hero-offer:hover{transform:translateY(-1px)}
+.hero-offer .ho-ic{display:inline-flex;align-items:center;flex:none}
+.hero-offer .ho-arr{opacity:.75;transition:transform .22s var(--ease-out)}
+.hero-offer:hover .ho-arr{transform:translateX(3px);opacity:1}
+.hero-offer[data-promo-theme="christmas"]{color:#E0F2FE;border-color:rgba(125,211,252,.38);background:rgba(14,116,144,.16)}
+.hero-offer[data-promo-theme="christmas"] .ho-ic{color:#7DD3FC}
+.hero-offer[data-promo-theme="christmas"]:hover{border-color:rgba(186,230,253,.65);background:rgba(14,116,144,.25)}
+.hero-offer[data-promo-theme="march25"],
+.hero-offer[data-promo-theme="oxiday"]{color:#EFF6FF;border-color:rgba(147,197,253,.42);background:rgba(13,94,175,.18)}
+.hero-offer[data-promo-theme="march25"] .ho-ic,
+.hero-offer[data-promo-theme="oxiday"] .ho-ic{color:#93C5FD}
+.hero-offer[data-promo-theme="easter"]{color:#FEF3C7;border-color:rgba(251,191,36,.38);background:rgba(146,64,14,.18)}
+.hero-offer[data-promo-theme="easter"] .ho-ic{color:#FBBF24}
+.hero-offer[data-promo-theme="newyear"]{color:#FEF9C3;border-color:rgba(233,208,150,.44);background:rgba(201,162,75,.12)}
+.hero-offer[data-promo-theme="blackfriday"]{color:#E9D096;border-color:rgba(201,162,75,.48);background:rgba(15,23,42,.6)}
+.hero-offer[data-promo-theme="weekend"]{color:var(--gold-lt);border-color:var(--hair-gold);background:rgba(201,162,75,.1)}
+
+/* seasonal / weekend themed offer banner & pricing section themes */
+.pricing-sec{overflow:hidden}
+.pricing-sec>.shell{position:relative;z-index:2}
+.promo-fx{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 .offer-wrap{margin-top:1.35rem;display:none}
 .offer-wrap.on{display:block}
 .offer-pill{display:inline-flex;align-items:center;gap:.65rem;font-family:var(--mono);font-size:.76rem;font-weight:600;
@@ -661,25 +687,96 @@ body.reviews-on .reviews{display:block}
   background:linear-gradient(180deg,var(--gold-lt),var(--gold));border-radius:99px;padding:.58rem 1.3rem;
   box-shadow:0 12px 30px -12px rgba(201,162,75,.85)}
 .offer-ic{display:inline-flex;align-items:center;justify-content:center;flex:none}
-.offer-pill[data-promo-theme="christmas"]{color:#FFF8EB;border-color:rgba(233,208,150,.65);
-  background:linear-gradient(135deg,#7F1D1D 0%,#A32222 50%,#14532D 100%);
-  box-shadow:0 14px 36px -12px rgba(185,28,28,.65),0 0 0 1px rgba(233,208,150,.25) inset}
-.offer-pill[data-promo-theme="christmas"] .offer-ic{color:#E9D096}
-.offer-pill[data-promo-theme="newyear"]{color:#FFFDF7;border-color:rgba(233,208,150,.7);
-  background:linear-gradient(135deg,#1E293B 0%,#785A1A 55%,#1E293B 100%);
-  box-shadow:0 14px 36px -12px rgba(201,162,75,.6)}
+.plan .badge{z-index:5}
+.plan-cap{position:absolute;left:-1px;right:-1px;top:-1px;pointer-events:none;z-index:3;overflow:visible}
+
+/* CHRISTMAS: Icy winter blue, drifting snowflakes, sculpted snow piled on top of the 3 tier boxes */
+.pricing-sec[data-promo-theme="christmas"]{
+  background:radial-gradient(ellipse 78% 54% at 50% 6%,rgba(56,189,248,.16) 0%,rgba(14,116,144,.06) 46%,transparent 76%),var(--ink-2)}
+.offer-pill[data-promo-theme="christmas"]{color:#F0F9FF;border-color:rgba(224,242,254,.68);
+  background:linear-gradient(135deg,#0C4A6E 0%,#0284C7 52%,#38BDF8 100%);
+  box-shadow:0 14px 36px -12px rgba(56,189,248,.68),0 0 0 1px rgba(240,249,255,.22) inset}
+.offer-pill[data-promo-theme="christmas"] .offer-ic{color:#E0F2FE}
+.pricing-sec[data-promo-theme="christmas"] .plan{border-color:rgba(186,230,253,.32);
+  box-shadow:0 24px 54px -38px rgba(56,189,248,.45)}
+.pricing-sec[data-promo-theme="christmas"] .plan--core{border-color:rgba(186,230,253,.52);
+  background:linear-gradient(175deg,rgba(125,211,252,.11),rgba(201,162,75,.07) 42%,rgba(255,255,255,.025) 75%);
+  box-shadow:0 32px 70px -40px rgba(56,189,248,.58)}
+.pricing-sec[data-promo-theme="christmas"] .plan--elite{border-color:rgba(125,211,252,.5);
+  background:linear-gradient(175deg,rgba(56,189,248,.14),rgba(255,255,255,.025) 60%)}
+.pricing-sec[data-promo-theme="christmas"] .plan-cap{top:-10px;height:30px}
+.pricing-sec[data-promo-theme="christmas"] .plan-cap svg{width:100%;height:100%;display:block;filter:drop-shadow(0 5px 8px rgba(2,132,199,.25))}
+.pricing-sec[data-promo-theme="christmas"] .badge{top:-6px}
+.snow-flake{position:absolute;top:-28px;color:#E0F2FE;opacity:.34;animation:snowFall linear infinite}
+@keyframes snowFall{
+  0%{transform:translate3d(0,-20px,0) rotate(0deg);opacity:0}
+  12%{opacity:var(--op,.32)}
+  86%{opacity:var(--op,.32)}
+  100%{transform:translate3d(var(--drift,22px),960px,0) rotate(220deg);opacity:0}
+}
+
+/* GREEK INDEPENDENCE DAY (25 MARCH) & OXI DAY (28 OCT): Aegean blue & white Greek meander theme on the 3 tiers */
+.pricing-sec[data-promo-theme="march25"],
+.pricing-sec[data-promo-theme="oxiday"]{
+  background:radial-gradient(ellipse 76% 52% at 50% 8%,rgba(13,94,175,.22) 0%,rgba(29,122,217,.07) 48%,transparent 76%),var(--ink-2)}
 .offer-pill[data-promo-theme="march25"],
-.offer-pill[data-promo-theme="oxiday"]{color:#F8FCFF;border-color:rgba(147,197,253,.6);
-  background:linear-gradient(135deg,#0B4F8A 0%,#1565C0 60%,#0D3B66 100%);
-  box-shadow:0 14px 34px -12px rgba(37,99,235,.55)}
-.offer-pill[data-promo-theme="easter"]{color:#FFF7ED;border-color:rgba(233,208,150,.6);
-  background:linear-gradient(135deg,#581C37 0%,#831843 55%,#7C2D12 100%);
-  box-shadow:0 14px 34px -12px rgba(157,23,77,.6)}
-.offer-pill[data-promo-theme="blackfriday"]{color:#E9D096;border-color:rgba(201,162,75,.75);
-  background:linear-gradient(135deg,#090D16 0%,#1E2433 100%);
-  box-shadow:0 14px 34px -12px rgba(0,0,0,.9)}
+.offer-pill[data-promo-theme="oxiday"]{color:#FFFFFF;border-color:rgba(255,255,255,.55);
+  background:linear-gradient(135deg,#0D5EAF 0%,#1A75D2 55%,#0A4684 100%);
+  box-shadow:0 14px 36px -12px rgba(13,94,175,.72)}
+.pricing-sec[data-promo-theme="march25"] .plan,
+.pricing-sec[data-promo-theme="oxiday"] .plan{border-color:rgba(147,197,253,.34);
+  background:linear-gradient(180deg,rgba(13,94,175,.11),rgba(255,255,255,.02) 55%)}
+.pricing-sec[data-promo-theme="march25"] .plan--core,
+.pricing-sec[data-promo-theme="oxiday"] .plan--core{border-color:rgba(219,234,254,.58);
+  box-shadow:0 32px 70px -40px rgba(29,122,217,.65)}
+.pricing-sec[data-promo-theme="march25"] .plan-cap,
+.pricing-sec[data-promo-theme="oxiday"] .plan-cap{top:0;left:0;right:0;height:8px;overflow:hidden;border-radius:var(--r) var(--r) 0 0}
+.gr-frieze{position:absolute;left:0;right:0;height:14px;opacity:.32;
+  background-repeat:repeat-x;background-size:28px 14px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14' fill='none'%3E%3Cpath d='M0 12h12V2h10v6h-4V5h-2v5h8V2h4' stroke='%23BAE6FD' stroke-width='1.5'/%3E%3C/svg%3E")}
+.gr-frieze--top{top:0}
+.gr-frieze--bot{bottom:0;transform:scaleY(-1)}
+.gr-card-trim{width:100%;height:5px;
+  background:linear-gradient(90deg,#0D5EAF 0%,#38BDF8 32%,#F8FAFC 50%,#38BDF8 68%,#0D5EAF 100%);
+  opacity:.85}
+
+/* EASTER: Warm Paschal candlelight gold & deep wine glow */
+.pricing-sec[data-promo-theme="easter"]{
+  background:radial-gradient(ellipse 74% 52% at 50% 10%,rgba(217,119,6,.16) 0%,rgba(131,24,67,.09) 48%,transparent 76%),var(--ink-2)}
+.offer-pill[data-promo-theme="easter"]{color:#FFFBEB;border-color:rgba(253,230,138,.62);
+  background:linear-gradient(135deg,#581C37 0%,#831843 46%,#B45309 100%);
+  box-shadow:0 14px 36px -12px rgba(180,83,9,.62)}
+.pricing-sec[data-promo-theme="easter"] .plan{border-color:rgba(253,230,138,.26)}
+.pricing-sec[data-promo-theme="easter"] .plan-cap{top:0;left:0;right:0;height:3px;border-radius:var(--r) var(--r) 0 0;
+  background:linear-gradient(90deg,transparent,#F59E0B 30%,#FDE68A 50%,#F59E0B 70%,transparent)}
+
+/* NEW YEAR: Champagne sparkle & midnight gold */
+.pricing-sec[data-promo-theme="newyear"]{
+  background:radial-gradient(ellipse 74% 52% at 50% 10%,rgba(233,208,150,.15) 0%,rgba(201,162,75,.05) 48%,transparent 76%),var(--ink-2)}
+.offer-pill[data-promo-theme="newyear"]{color:#FFFDF7;border-color:rgba(253,230,138,.72);
+  background:linear-gradient(135deg,#1E293B 0%,#926D24 52%,#1E293B 100%);
+  box-shadow:0 14px 36px -12px rgba(201,162,75,.62)}
+.pricing-sec[data-promo-theme="newyear"] .plan-cap{top:0;left:0;right:0;height:3px;border-radius:var(--r) var(--r) 0 0;
+  background:linear-gradient(90deg,transparent,#E9D096 50%,transparent)}
+.fx-spark{position:absolute;color:#FDE68A;opacity:.35;animation:twinkle 3.8s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.14;transform:scale(.82)}50%{opacity:.52;transform:scale(1.12)}}
+
+/* BLACK FRIDAY: Stealth matte obsidian & high-contrast metallic gold */
+.pricing-sec[data-promo-theme="blackfriday"]{
+  background:radial-gradient(ellipse 70% 48% at 50% 8%,rgba(201,162,75,.14) 0%,transparent 70%),#04060B}
+.offer-pill[data-promo-theme="blackfriday"]{color:#F3DFAD;border-color:rgba(233,208,150,.78);
+  background:linear-gradient(135deg,#05070D 0%,#1A1F2E 100%);
+  box-shadow:0 14px 36px -12px rgba(0,0,0,.95)}
+.pricing-sec[data-promo-theme="blackfriday"] .plan{background:rgba(6,9,16,.85);border-color:rgba(201,162,75,.28)}
+.pricing-sec[data-promo-theme="blackfriday"] .plan--core{border-color:rgba(233,208,150,.68)}
+.pricing-sec[data-promo-theme="blackfriday"] .plan-cap{top:0;left:0;right:0;height:3px;border-radius:var(--r) var(--r) 0 0;
+  background:linear-gradient(90deg,#C9A24B,#F3DFAD,#C9A24B)}
+
+/* WEEKEND: Clean brushed gold */
 .offer-pill[data-promo-theme="weekend"]{color:#14110A;border-color:rgba(255,255,255,.35);
   background:linear-gradient(135deg,#F3DFAD 0%,#C9A24B 100%)}
+
+@media(prefers-reduced-motion:reduce){.snow-flake,.fx-spark{animation:none}}
 
 /* elite interactive eligibility check inside footer (compact bar above CTA) */
 .elite-check{margin:0 0 .65rem;display:none;border:1px solid rgba(61,143,176,.38);background:rgba(61,143,176,.1);
@@ -730,6 +827,7 @@ body.reviews-on .reviews{display:block}
   <div class="hero-bg"><span class="glow"></span></div>
   <div class="shell hero-grid">
     <div>
+      <a class="hero-offer" href="#pricing-en" data-hero-offer></a>
       <h1 class="h1"><span class="ln">The road towards</span><span class="ln"><span class="fig">€10,000</span></span><span class="ln">a month.</span></h1>
       <p class="lede">Cash sitting in a Greek bank buys less every year. <strong>Learn how the Athens Stock Exchange works from someone who has traded his own money on it for over 20 years.</strong></p>
       <div class="hero-cta">
@@ -1131,7 +1229,8 @@ body.reviews-on .reviews{display:block}
   </div>
 </section>
 
-<section class="sec tint" id="pricing-en">
+<section class="sec tint pricing-sec" id="pricing-en" data-pricing-sec>
+  <div class="promo-fx" aria-hidden="true" data-promo-fx></div>
   <div class="shell">
     <div class="sec-head center rv">
       <span class="eyebrow" style="justify-content:center">Join</span>
@@ -1370,6 +1469,7 @@ body.reviews-on .reviews{display:block}
   <div class="hero-bg"><span class="glow"></span></div>
   <div class="shell hero-grid">
     <div>
+      <a class="hero-offer" href="#pricing-el" data-hero-offer></a>
       <h1 class="h1"><span class="ln">Ο δρόμος προς</span><span class="ln">τα <span class="fig">€10.000</span></span><span class="ln">τον μήνα.</span></h1>
       <p class="lede">Τα λεφτά στην τράπεζα χάνουν αξία κάθε χρόνο. <strong>Μάθε πώς δουλεύει το Χρηματιστήριο Αθηνών από κάποιον που επενδύει τα δικά του χρήματα εκεί πάνω από 20 χρόνια.</strong></p>
       <div class="hero-cta">
@@ -1769,7 +1869,8 @@ body.reviews-on .reviews{display:block}
   </div>
 </section>
 
-<section class="sec tint" id="pricing-el">
+<section class="sec tint pricing-sec" id="pricing-el" data-pricing-sec>
+  <div class="promo-fx" aria-hidden="true" data-promo-fx></div>
   <div class="shell">
     <div class="sec-head center rv">
       <span class="eyebrow" style="justify-content:center">Γίνε μέλος</span>
@@ -2017,23 +2118,27 @@ body.reviews-on .reviews{display:block}
     dt.setDate(dt.getDate()+13); /* Julian to Gregorian offset (1900-2099) */
     return dt;
   }
+  var GREEK_FLAG_SVG='<svg width="18" height="12" viewBox="0 0 27 18" aria-hidden="true" style="border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.28)"><rect width="27" height="18" fill="#0D5EAF"/><path d="M0 3h27M0 7h27M0 11h27M0 15h27" stroke="#FFF" stroke-width="2"/><rect width="10" height="10" fill="#0D5EAF"/><path d="M5 0v10M0 5h10" stroke="#FFF" stroke-width="2"/></svg>';
+  var SNOW_CAP_SVG='<svg viewBox="0 0 360 30" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="snTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="68%" stop-color="#E0F2FE"/><stop offset="100%" stop-color="#BAE6FD"/></linearGradient></defs><path d="M0 15 C24 3, 56 1, 88 8 C118 14, 148 2, 186 7 C222 12, 256 1, 294 6 C322 10, 344 5, 360 15 L360 22 C346 27, 336 18, 322 22 C304 28, 286 17, 266 22 C244 27, 226 16, 204 21 C180 26, 160 16, 134 21 C110 26, 92 17, 68 22 C44 27, 22 18, 0 22 Z" fill="rgba(186,230,253,0.45)"/><path d="M0 14 C22 5, 52 2, 86 9 C116 14, 150 3, 188 8 C224 13, 260 2, 296 7 C324 11, 346 6, 360 14 L360 19 C345 23, 334 15, 318 19 C298 24, 282 15, 262 19 C238 24, 220 14, 198 18 C176 23, 154 14, 130 19 C106 23, 88 15, 64 19 C40 23, 18 15, 0 19 Z" fill="url(#snTop)"/></svg>';
+  var FLAKE_SVG='<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7"/><path d="m12 4-2-2m2 2 2-2m-2 18-2 2m2-2 2 2M5 8l-2.5-.5M5 8l.5 2.5M19 16l2.5.5M19 16l-.5-2.5"/></svg>';
+  var SPARK_SVG='<svg viewBox="0 0 24 24" width="100%" height="100%" fill="currentColor"><path d="M12 2 14.2 9.8 22 12 14.2 14.2 12 22 9.8 14.2 2 12 9.8 9.8Z"/></svg>';
   var PROMO_ICONS={
-    christmas:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.93 7l14.14 10M4.93 17L19.07 7"/><path d="m12 2-2.2 2.2M12 2l2.2 2.2M12 22l-2.2-2.2M12 22l2.2-2.2M4.93 7l.4 3M4.93 7l3-.4M19.07 17l-.4-3M19.07 17l-3 .4"/></svg>',
-    newyear:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.7 5 .4-3.8 3.3 1.2 4.9L12 13.7l-4.3 2.6 1.2-4.9L5.1 8.1l5-.4z"/></svg>',
-    march25:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>',
-    oxiday:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>',
-    easter:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-2.5 3.5-4 6.5-4 9a4 4 0 0 0 8 0c0-2.5-1.5-5.5-4-9z"/><path d="M8 21h8"/></svg>',
-    blackfriday:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
-    weekend:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>'
+    christmas:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.93 7l14.14 10M4.93 17L19.07 7"/><path d="m12 2-2.2 2.2M12 2l2.2 2.2M12 22l-2.2-2.2M12 22l2.2-2.2"/></svg>',
+    newyear:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.7 5 .4-3.8 3.3 1.2 4.9L12 13.7l-4.3 2.6 1.2-4.9L5.1 8.1l5-.4z"/></svg>',
+    march25:GREEK_FLAG_SVG,
+    oxiday:GREEK_FLAG_SVG,
+    easter:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-2.5 3.5-4 6.5-4 9a4 4 0 0 0 8 0c0-2.5-1.5-5.5-4-9z"/><path d="M8 21h8"/></svg>',
+    blackfriday:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    weekend:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>'
   };
   var PROMO_MAP={
-    christmas:{theme:'christmas',en:'Christmas offer: Save up to 45%',el:'Χριστουγεννιάτικη προσφορά: Έως 45%'},
-    newyear:{theme:'newyear',en:'New Year offer: Save up to 45%',el:'Πρωτοχρονιάτικη προσφορά: Έως 45%'},
-    march25:{theme:'march25',en:'25th of March offer: Save up to 45%',el:'Προσφορά 25ης Μαρτίου: Έως 45%'},
-    easter:{theme:'easter',en:'Easter offer: Save up to 45%',el:'Πασχαλινή προσφορά: Έως 45%'},
-    oxiday:{theme:'oxiday',en:'Oxi Day offer: Save up to 45%',el:'Προσφορά 28ης Οκτωβρίου: Έως 45%'},
-    blackfriday:{theme:'blackfriday',en:'Black Friday offer: Save up to 45%',el:'Προσφορά Black Friday: Έως 45%'},
-    weekend:{theme:'weekend',en:'Weekend offer: Save up to 45%',el:'Προσφορά Σαββατοκύριακου: Έως 45%'}
+    christmas:{theme:'christmas',en:'Christmas offer: Save up to 45%',el:'Χριστουγεννιάτικη προσφορά: Έως 45%',heroEn:'Christmas offer: up to 45% off',heroEl:'Χριστουγεννιάτικη προσφορά: έως 45%'},
+    newyear:{theme:'newyear',en:'New Year offer: Save up to 45%',el:'Πρωτοχρονιάτικη προσφορά: Έως 45%',heroEn:'New Year offer: up to 45% off',heroEl:'Πρωτοχρονιάτικη προσφορά: έως 45%'},
+    march25:{theme:'march25',en:'25th of March offer: Save up to 45%',el:'Προσφορά 25ης Μαρτίου: Έως 45%',heroEn:'25th of March offer: up to 45% off',heroEl:'Προσφορά 25ης Μαρτίου: έως 45%'},
+    easter:{theme:'easter',en:'Easter offer: Save up to 45%',el:'Πασχαλινή προσφορά: Έως 45%',heroEn:'Easter offer: up to 45% off',heroEl:'Πασχαλινή προσφορά: έως 45%'},
+    oxiday:{theme:'oxiday',en:'Oxi Day offer: Save up to 45%',el:'Προσφορά 28ης Οκτωβρίου: Έως 45%',heroEn:'Oxi Day offer: up to 45% off',heroEl:'Προσφορά 28ης Οκτωβρίου: έως 45%'},
+    blackfriday:{theme:'blackfriday',en:'Black Friday offer: Save up to 45%',el:'Προσφορά Black Friday: Έως 45%',heroEn:'Black Friday offer: up to 45% off',heroEl:'Προσφορά Black Friday: έως 45%'},
+    weekend:{theme:'weekend',en:'Weekend offer: Save up to 45%',el:'Προσφορά Σαββατοκύριακου: Έως 45%',heroEn:'Weekend offer: up to 45% off',heroEl:'Προσφορά Σαββατοκύριακου: έως 45%'}
   };
   function getActiveOffer(now){
     var q='';
@@ -2052,6 +2157,52 @@ body.reviews-on .reviews{display:block}
     if(m===11&&day>=20&&day<=30)return PROMO_MAP.blackfriday;
     if(dow===0||dow===6)return PROMO_MAP.weekend;
     return null;
+  }
+  function decoratePricingSection(sec,theme){
+    var fx=sec.querySelector('[data-promo-fx]');
+    if(fx)fx.innerHTML='';
+    sec.querySelectorAll('.plan-cap').forEach(function(el){el.remove()});
+    if(!theme){sec.removeAttribute('data-promo-theme');return}
+    sec.setAttribute('data-promo-theme',theme);
+    var plans=sec.querySelectorAll('.plan');
+    if(theme==='christmas'){
+      if(fx){
+        var flakes=[
+          [5,14,13,0,22,.32],[12,18,16,-4,-18,.28],[20,12,12,-8,16,.24],[28,20,19,-2,28,.34],
+          [37,15,15,-10,-20,.26],[46,11,13,-6,14,.22],[55,19,17,-1,-24,.32],[64,13,14,-9,20,.26],
+          [73,17,16,-5,-16,.30],[81,12,12,-11,18,.24],[89,18,18,-3,-22,.34],[95,14,14,-7,16,.28]
+        ];
+        fx.innerHTML=flakes.map(function(f){
+          return '<span class="snow-flake" style="left:'+f[0]+'%;width:'+f[1]+'px;height:'+f[1]+'px;animation-duration:'+f[2]+'s;animation-delay:'+f[3]+'s;--drift:'+f[4]+'px;--op:'+f[5]+'">'+FLAKE_SVG+'</span>';
+        }).join('');
+      }
+      plans.forEach(function(pl){
+        var cap=document.createElement('div');cap.className='plan-cap';cap.setAttribute('aria-hidden','true');
+        cap.innerHTML=SNOW_CAP_SVG;pl.insertBefore(cap,pl.firstChild);
+      });
+    }else if(theme==='march25'||theme==='oxiday'){
+      if(fx)fx.innerHTML='<div class="gr-frieze gr-frieze--top"></div><div class="gr-frieze gr-frieze--bot"></div>';
+      plans.forEach(function(pl){
+        var cap=document.createElement('div');cap.className='plan-cap';cap.setAttribute('aria-hidden','true');
+        cap.innerHTML='<div class="gr-card-trim"></div>';pl.insertBefore(cap,pl.firstChild);
+      });
+    }else if(theme==='newyear'||theme==='easter'){
+      if(fx){
+        var sparks=[[8,12,11,0],[18,28,9,1.2],[31,10,13,.6],[71,14,12,1.8],[84,26,10,.9],[92,16,14,2.3],[12,78,10,1.5],[88,74,12,.4]];
+        fx.innerHTML=sparks.map(function(s){
+          return '<span class="fx-spark" style="left:'+s[0]+'%;top:'+s[1]+'%;width:'+s[2]+'px;height:'+s[2]+'px;animation-delay:'+s[3]+'s">'+SPARK_SVG+'</span>';
+        }).join('');
+      }
+      plans.forEach(function(pl){
+        var cap=document.createElement('div');cap.className='plan-cap';cap.setAttribute('aria-hidden','true');
+        pl.insertBefore(cap,pl.firstChild);
+      });
+    }else if(theme==='blackfriday'){
+      plans.forEach(function(pl){
+        var cap=document.createElement('div');cap.className='plan-cap';cap.setAttribute('aria-hidden','true');
+        pl.insertBefore(cap,pl.firstChild);
+      });
+    }
   }
   function applyPricing(){
     var offer=getActiveOffer(new Date());
@@ -2072,6 +2223,20 @@ body.reviews-on .reviews{display:block}
     ['en','el'].forEach(function(lang){
       var scope=document.querySelector('.lang-'+lang);if(!scope)return;
       var wrap=scope.querySelector('[data-offer-wrap]'),pill=scope.querySelector('[data-offer-pill]');
+      var heroOffer=scope.querySelector('[data-hero-offer]');
+      var pricingSec=scope.querySelector('[data-pricing-sec]');
+      if(heroOffer){
+        if(offer){
+          heroOffer.classList.add('on');
+          heroOffer.setAttribute('data-promo-theme',offer.theme);
+          var hTxt=lang==='el'?offer.heroEl:offer.heroEn;
+          heroOffer.innerHTML='<span class="ho-ic" aria-hidden="true">'+(PROMO_ICONS[offer.theme]||'')+'</span><span>'+hTxt+'</span><span class="ho-arr" aria-hidden="true">→</span>';
+        }else{
+          heroOffer.classList.remove('on');
+          heroOffer.removeAttribute('data-promo-theme');
+        }
+      }
+      if(pricingSec)decoratePricingSection(pricingSec,offer?offer.theme:null);
       if(wrap&&pill){
         if(offer){
           wrap.classList.add('on');
