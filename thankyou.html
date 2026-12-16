@@ -90,11 +90,11 @@
   document.title=titles[lang];
   document.querySelectorAll('[data-setlang]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.setlang===lang?'true':'false')});
  }
- var s=null;try{s=localStorage.getItem('smtm-lang')}catch(e){}
+ var s=null;try{s=sessionStorage.getItem('smtm-lang')}catch(e){}
  apply(s);
  document.querySelectorAll('[data-setlang]').forEach(function(b){b.addEventListener('click',function(){
   var l=b.dataset.setlang;apply(l);
-  try{localStorage.setItem('smtm-lang',l)}catch(e){}})});
+  try{sessionStorage.setItem('smtm-lang',l)}catch(e){}})});
  document.querySelectorAll('.yr').forEach(function(y){y.textContent=new Date().getFullYear()});
 })();
 </script>

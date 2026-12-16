@@ -177,11 +177,7 @@ window.SMTM = {
   </section>
 
 <section class="sec problem" id="truth-en" aria-label="The problem">
-  <div class="shell mani">
-    <h2 class="h2">You get paid.<br>What’s left for you?</h2>
-    <div class="mani-lines"><p>The rent goes out. Then the electricity bill and the supermarket shop. You manage to put a little aside, only to find the same money buys less each year.</p>
-    </div>
-  </div>
+  <h2 class="shell h2">You work. You pay. You die.</h2>
 </section>
 
 <section class="sec reality" id="agitate-en" aria-label="The reality">
@@ -240,7 +236,7 @@ window.SMTM = {
       <div class="mani-lines">
         <p>Your balance still says €10,000. How many months of rent will that cover?</p>
         <p>Move the slider to see the purchasing power of each balance in today’s euros.</p>
-        <p class="assumptions">This example assumes <span data-rent-base>€800</span> monthly rent today, 3% annual inflation, no bank interest and a hypothetical 7% annual investment return before fees and taxes. Actual returns vary and you can lose money.</p>
+
       </div>
       <div class="infl">
         <div class="race">
@@ -248,7 +244,7 @@ window.SMTM = {
             <div class="race-title">€10,000: Bank <span class="gold">vs</span> Market</div>
             <div class="race-yr-wrap">Drag years → <b class="race-yr" aria-live="polite">+15</b></div>
           </div>
-          <input class="race-slider" type="range" min="0" max="30" step="1" value="15" aria-label="Years into the future">
+          <div class="drag-hint"><input class="race-slider" type="range" min="0" max="30" step="1" value="0" aria-label="Years into the future"></div>
           <div class="race-cols">
             <div class="rcol rcol--lose">
               <div class="rcol-h">
@@ -284,7 +280,7 @@ window.SMTM = {
     <div class="alt-grid">
       <article class="alt-card">
         <h3 class="alt-quote">“I’ll learn to invest online.”</h3>
-        <p class="alt-body"><strong class="alt-pivot">But</strong> one video says to buy. The next says to sell. Both sound convincing. How do you judge either one before you know what to look for in a company’s accounts?</p>
+        <p class="alt-body"><strong class="alt-pivot">But</strong> one video says to buy. The next says to sell. Both sound convincing. How do you judge either one without the knowledge to weigh their advice?</p>
       </article>
       <article class="alt-card">
         <h3 class="alt-quote">“I’ll open my own shop.”</h3>
@@ -301,7 +297,7 @@ window.SMTM = {
 <section class="sec course" id="curriculum-en" aria-label="The system">
     <div class="shell">
       <div class="sec-head">
-        <h2 class="h2">That’s why I built<br>Show Me The Money.</h2>
+        <h2 class="h2">That’s why I built <br>Show Me The Money.</h2>
         <p class="lede">No guessing what comes next. I’m Anestis, and I’ll take you through one decision at a time, from your first practice run to a plan you can follow on your own.</p>
       </div>
 <div class="journey">
@@ -316,11 +312,11 @@ window.SMTM = {
 <button class="pin" style="left:46%;top:43%" data-stop="3" aria-label="4. Write your rules" aria-pressed="false">4</button>
 <button class="pin" style="left:78%;top:36%" data-stop="4" aria-label="5. The last stretch is yours" aria-pressed="false">X</button>
 </div>
- <div class="directions"><div aria-live="polite"><article><h3>Start where you are</h3><p>I’ll help you write down your goal, what you can afford to risk and what stays out of the market. Your first decision happens on paper.</p></article>
-<article hidden><h3>Spot the traps</h3><p>We’ll look at a stock that seems cheap. You’ll find the debts, fees and thin trading that can turn a bargain into a costly mistake.</p></article>
-<article hidden><h3>Find an opportunity</h3><p>I’ll show you how to read a company’s accounts and check whether its earnings support its dividend. You’ll build a shortlist you can explain.</p></article>
-<article hidden><h3>Write your rules</h3><p>Walk through an example with me. Decide your maximum loss, position size and exit before you make a trade. Bring your reasoning to the live session.</p></article>
-<article hidden><h3>The last stretch is yours</h3><p>You have a process you can repeat. You decide when to trade and when to sit out. €10,000 a month is a goal, never a guaranteed outcome. You can lose capital.</p></article>
+ <div class="directions"><div aria-live="polite"><article><h3>Start where you are</h3><p>We’ll set your weekly routine and decide how much you can risk before you think about returns.</p></article>
+<article hidden><h3>Spot the traps</h3><p>I’ll show you where liquidity dries up on ATHEX. Then we’ll compare brokers, fees and order types.</p></article>
+<article hidden><h3>Find an opportunity</h3><p>In ten minutes, narrow the market to five to ten stocks. Compare each one with its sector peers.</p></article>
+<article hidden><h3>Write your rules</h3><p>Build a signal in Google Sheets. Decide when to enter, how much to risk and when to exit.</p></article>
+<article hidden><h3>The last stretch is yours</h3><p>Read large orders and auction volume. Model the capital and compounding behind a €10,000 monthly goal. You make the decisions. Losses are possible.</p></article>
 </div>
  <div class="sail"><button data-prev aria-label="Previous step">←</button><span>1 / 5</span><button data-next>Next step →</button><a hidden href="#lessons-en">See the lessons ↓</a></div>
  </div></div>
@@ -478,12 +474,12 @@ window.SMTM = {
             </div>
           </div>
         </article>
-        <article class="leaf" data-index="7" aria-label="M08 The Institutional Playbook" style="--x:100.000%;--y:100%">
+        <article class="leaf" data-index="7" aria-label="M08 The Vault" style="--x:100.000%;--y:100%">
           <div class="paper">
             <div class="face front">
               <span class="engraving" aria-hidden="true"></span>
               <div class="lesson">
-                <h4>The Institutional Playbook</h4>
+                <h4>The Vault</h4>
                 <p>How large funds move in Athens and how to spot their footprints on the tape.</p>
                 <button type="button" data-turn>Module goal <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg></button>
               </div>
@@ -493,7 +489,7 @@ window.SMTM = {
               <div class="lesson">
                 <h4>Module goal</h4>
                 <p>Read institutional accumulation so you stop buying right when big players sell.</p>
-                <button type="button" data-turn><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg> The Institutional Playbook</button>
+                <button type="button" data-turn><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg> The Vault</button>
               </div>
               <span class="serial">M08</span>
             </div>
@@ -502,7 +498,7 @@ window.SMTM = {
       </div>
       <div class="paging">
         <button data-move="-1" type="button" aria-label="Previous module"><svg viewBox="0 0 36 16" width="36" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8H34L27 1M34 8L27 15"/></svg></button>
-        <button type="button" data-page="0" aria-label="M01 Mindset &amp; Preparation">01</button><button type="button" data-page="1" aria-label="M02 The Greek Market Map">02</button><button type="button" data-page="2" aria-label="M03 Getting Set Up">03</button><button type="button" data-page="3" aria-label="M04 The Ten-Minute Scan">04</button><button type="button" data-page="4" aria-label="M05 Greek Sectors">05</button><button type="button" data-page="5" aria-label="M06 Tactics &amp; Strategy">06</button><button type="button" data-page="6" aria-label="M07 Scaling &amp; The €10k Roadmap">07</button><button type="button" data-page="7" aria-label="M08 The Institutional Playbook">08</button>
+        <button type="button" data-page="0" aria-label="M01 Mindset &amp; Preparation">01</button><button type="button" data-page="1" aria-label="M02 The Greek Market Map">02</button><button type="button" data-page="2" aria-label="M03 Getting Set Up">03</button><button type="button" data-page="3" aria-label="M04 The Ten-Minute Scan">04</button><button type="button" data-page="4" aria-label="M05 Greek Sectors">05</button><button type="button" data-page="5" aria-label="M06 Tactics &amp; Strategy">06</button><button type="button" data-page="6" aria-label="M07 Scaling &amp; The €10k Roadmap">07</button><button type="button" data-page="7" aria-label="M08 The Vault">08</button>
         <button data-move="1" type="button" aria-label="Next module"><svg viewBox="0 0 36 16" width="36" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8H34L27 1M34 8L27 15"/></svg></button>
       </div>
       <span class="sr-only" role="status"></span>
@@ -672,16 +668,12 @@ window.SMTM = {
       <div class="plan plan--elite">
         <div class="plan-top">
           <div class="member-scene" aria-hidden="true"></div>
-          <div class="plan-heading"><div class="plan-name">Elite</div><span class="plan-note">Only 10 seats</span></div>
+          <div class="plan-heading"><div class="plan-name">Elite</div><span class="plan-note">Mentorship</span></div>
           <div class="price-line"><span class="was" data-was="elite">€299</span><div class="plan-price"><span data-price="elite">€199</span><sub>/mo</sub></div></div>
           <div class="deal" data-deal="elite">Save 33%</div>
           <p class="plan-desc">1-on-1 DMs &amp; monthly portfolio reviews.</p>
         </div>
         <div class="plan-action">
-          <div class="elite-check" data-elite-box>
-            <div class="elite-status" role="status" data-elite-status></div>
-            <div class="elite-dots" data-elite-dots aria-hidden="true"></div>
-          </div>
           <a class="btn btn--ghost btn--wide check-elite" href="#" data-cta="elite">Check eligibility</a>
           <p class="plan-lock"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.75 10V7a5.25 5.25 0 0 1 10.5 0v3"/><rect x="4" y="10" width="16" height="12" rx="1.8"/><path d="M12 15v2.5"/></svg><span>Join at <b data-price="elite">€199</b>/month and keep that rate for life, even if we raise prices.</span></p>
         </div>
@@ -709,7 +701,7 @@ window.SMTM = {
           <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Modules 1 to 7, 30 lessons</span></li>
           <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Lifetime access, watch any time</span></li>
           <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Your pace, your schedule</span></li>
-          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Not included"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Module 8: The Institutional Playbook</span></li>
+          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Not included"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Module 8: The Vault</span></li>
           <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Not included"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>The Google Sheets strategy template</span></li>
           <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Not included"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Position sizing &amp; fee calculators</span></li>
           <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Not included"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Free updates as lessons are added</span></li>
@@ -727,7 +719,7 @@ window.SMTM = {
           <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Modules 1 to 7, 30 lessons</span></li>
           <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Lifetime access, watch any time</span></li>
           <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Your pace, your schedule</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Module 8: The Institutional Playbook</span></li>
+          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Module 8: The Vault</span></li>
           <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>The Google Sheets strategy template</span></li>
           <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Position sizing &amp; fee calculators</span></li>
           <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Free updates as lessons are added</span></li>
@@ -911,11 +903,7 @@ window.SMTM = {
   </section>
 
 <section class="sec problem" id="truth-el" aria-label="Το πρόβλημα">
-  <div class="shell mani">
-    <h2 class="h2">Πληρώνεσαι.<br>Τι μένει για σένα;</h2>
-    <div class="mani-lines"><p>Μπαίνει ο μισθός. Φεύγει το νοίκι, το ρεύμα, το σούπερ μάρκετ. Κάτι καταφέρνεις να βάλεις στην άκρη. Κι όταν πας να το ξοδέψεις, με τα ίδια λεφτά αγοράζεις λιγότερα.</p>
-    </div>
-  </div>
+  <h2 class="shell h2">Δουλεύεις. Πληρώνεις. Πεθαίνεις.</h2>
 </section>
 
 <section class="sec reality" id="agitate-el" aria-label="Η πραγματικότητα">
@@ -974,7 +962,7 @@ window.SMTM = {
       <div class="mani-lines">
         <p>Στην οθόνη βλέπεις ακόμα €10.000. Πόσα νοίκια θα πληρώνουν σε λίγα χρόνια;</p>
         <p>Σύρε τον δείκτη για να δεις πόσα αξίζει κάθε ποσό σε σημερινά ευρώ.</p>
-        <p class="assumptions">Υποθετικό παράδειγμα με σημερινό νοίκι <span data-rent-base>€800</span>, ετήσιο πληθωρισμό 3%, μηδενικό τόκο στην τράπεζα και ετήσια απόδοση 7% πριν από φόρους και έξοδα. Η απόδοση δεν είναι εγγυημένη και μπορεί να χάσεις χρήματα.</p>
+
       </div>
       <div class="infl">
         <div class="race">
@@ -982,7 +970,7 @@ window.SMTM = {
             <div class="race-title">€10.000: Τράπεζα <span class="gold">vs</span> Αγορά</div>
             <div class="race-yr-wrap">Σύρε τα χρόνια → <b class="race-yr" aria-live="polite">+15</b></div>
           </div>
-          <input class="race-slider" type="range" min="0" max="30" step="1" value="15" aria-label="Χρόνια στο μέλλον">
+          <div class="drag-hint"><input class="race-slider" type="range" min="0" max="30" step="1" value="0" aria-label="Χρόνια στο μέλλον"></div>
           <div class="race-cols">
             <div class="rcol rcol--lose">
               <div class="rcol-h">
@@ -1018,7 +1006,7 @@ window.SMTM = {
     <div class="alt-grid">
       <article class="alt-card">
         <h3 class="alt-quote">«Θα μάθω να επενδύω από το ίντερνετ.»</h3>
-        <p class="alt-body"><strong class="alt-pivot">Αλλά</strong> στο ένα βίντεο σου λένε να αγοράσεις. Στο επόμενο να πουλήσεις. Και οι δύο ακούγονται πειστικοί. Πώς θα τους κρίνεις αν δεν ξέρεις ακόμα τι να κοιτάξεις στον ισολογισμό μιας εταιρείας;</p>
+        <p class="alt-body"><strong class="alt-pivot">Αλλά</strong> στο ένα βίντεο σου λένε να αγοράσεις. Στο επόμενο να πουλήσεις. Και οι δύο ακούγονται πειστικοί. Πώς θα τους κρίνεις αν δεν έχεις ακόμη τις απαραίτητες γνώσεις;</p>
       </article>
       <article class="alt-card">
         <h3 class="alt-quote">«Θα ανοίξω ένα δικό μου μαγαζί.»</h3>
@@ -1035,7 +1023,7 @@ window.SMTM = {
 <section class="sec course" id="curriculum-el" aria-label="Το σύστημα">
     <div class="shell">
       <div class="sec-head">
-        <h2 class="h2">Γι’ αυτό έφτιαξα το<br>Show Me The Money.</h2>
+        <h2 class="h2">Γι’ αυτό έφτιαξα το <br>Show Me The Money.</h2>
         <p class="lede">Είμαι ο Ανέστης. Σε κάθε βήμα θα σου δείχνω ακριβώς τι να κάνεις μετά. Ξεκινάμε μαζί στο χαρτί και φτάνουμε σε ένα πλάνο που μπορείς να εφαρμόζεις μόνος σου.</p>
       </div>
 <div class="journey">
@@ -1050,11 +1038,11 @@ window.SMTM = {
 <button class="pin" style="left:46%;top:43%" data-stop="3" aria-label="4. Βάζεις τους κανόνες σου" aria-pressed="false">4</button>
 <button class="pin" style="left:78%;top:36%" data-stop="4" aria-label="5. Το τελευταίο κομμάτι είναι δικό σου" aria-pressed="false">X</button>
 </div>
- <div class="directions"><div aria-live="polite"><article><h3>Ξεκινάμε από εκεί που είσαι</h3><p>Γράφουμε μαζί τον στόχο σου, πόσα αντέχεις να ρισκάρεις και ποια χρήματα δεν αγγίζεις. Η πρώτη σου άσκηση γίνεται στο χαρτί.</p></article>
-<article hidden><h3>Μαθαίνεις τις παγίδες</h3><p>Κοιτάμε μια μετοχή που μοιάζει φθηνή. Θα σου δείξω πώς τα χρέη, οι προμήθειες και η χαμηλή εμπορευσιμότητα μπορούν να σου κοστίσουν.</p></article>
-<article hidden><h3>Ξεχωρίζεις τις ευκαιρίες</h3><p>Ανοίγουμε τις οικονομικές καταστάσεις μιας εταιρείας και ελέγχουμε αν τα κέρδη της στηρίζουν το μέρισμα. Φτιάχνεις τη δική σου λίστα και ξέρεις γιατί επέλεξες κάθε εταιρεία.</p></article>
-<article hidden><h3>Βάζεις τους κανόνες σου</h3><p>Με ένα παράδειγμα, υπολογίζουμε το μέγεθος της θέσης, τι αντέχεις να χάσεις και πότε θα βγεις. Φέρε το πλάνο σου στο live για να το συζητήσουμε.</p></article>
-<article hidden><h3>Το τελευταίο κομμάτι είναι δικό σου</h3><p>Έχεις πια τη μέθοδό σου. Εσύ αποφασίζεις πότε θα κάνεις μια κίνηση και πότε θα περιμένεις. Τα €10.000 τον μήνα είναι στόχος, όχι εγγύηση. Μπορεί να χάσεις κεφάλαιο.</p></article>
+ <div class="directions"><div aria-live="polite"><article><h3>Ξεκινάμε από εκεί που είσαι</h3><p>Ορίζουμε μαζί το εβδομαδιαίο σου πρόγραμμα και πόσα αντέχεις να ρισκάρεις πριν σκεφτείς το κέρδος.</p></article>
+<article hidden><h3>Μαθαίνεις τις παγίδες</h3><p>Σου δείχνω πού λείπει η ρευστότητα στο ΧΑ. Μετά συγκρίνουμε χρηματιστηριακές, προμήθειες και τύπους εντολών.</p></article>
+<article hidden><h3>Ξεχωρίζεις τις ευκαιρίες</h3><p>Σε δέκα λεπτά ξεχωρίζεις πέντε με δέκα μετοχές. Συγκρίνεις καθεμία με τις υπόλοιπες του κλάδου της.</p></article>
+<article hidden><h3>Βάζεις τους κανόνες σου</h3><p>Στήνουμε μαζί ένα σύστημα στο Google Sheets. Ορίζεις πότε μπαίνεις, πόσα ρισκάρεις και πότε βγαίνεις.</p></article>
+<article hidden><h3>Το τελευταίο κομμάτι είναι δικό σου</h3><p>Μελετάς μεγάλες εντολές και δημοπρασίες. Υπολογίζεις τι κεφάλαιο και ανατοκισμό απαιτεί ο στόχος των €10.000 τον μήνα. Εσύ αποφασίζεις. Μπορεί να χάσεις χρήματα.</p></article>
 </div>
  <div class="sail"><button data-prev aria-label="Προηγούμενο βήμα">←</button><span>1 / 5</span><button data-next>Επόμενο βήμα →</button><a hidden href="#lessons-el">Δες τα μαθήματα ↓</a></div>
  </div></div>
@@ -1212,12 +1200,12 @@ window.SMTM = {
             </div>
           </div>
         </article>
-        <article class="leaf" data-index="7" aria-label="Ε08 Το Playbook των Θεσμικών" style="--x:100.000%;--y:100%">
+        <article class="leaf" data-index="7" aria-label="Ε08 Το Θησαυροφυλάκιο" style="--x:100.000%;--y:100%">
           <div class="paper">
             <div class="face front">
               <span class="engraving" aria-hidden="true"></span>
               <div class="lesson">
-                <h4>Το Playbook των Θεσμικών</h4>
+                <h4>Το Θησαυροφυλάκιο</h4>
                 <p>Πώς κινούνται τα μεγάλα κεφάλαια στην Αθήνα και πώς διαβάζεις τα ίχνη τους.</p>
                 <button type="button" data-turn>Στόχος ενότητας <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg></button>
               </div>
@@ -1227,7 +1215,7 @@ window.SMTM = {
               <div class="lesson">
                 <h4>Στόχος ενότητας</h4>
                 <p>Να εντοπίζεις πού συσσωρεύουν οι θεσμικοί, ώστε να μπαίνεις μαζί τους αντί να αγοράζεις στην κορυφή.</p>
-                <button type="button" data-turn><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg> Το Playbook των Θεσμικών</button>
+                <button type="button" data-turn><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg> Το Θησαυροφυλάκιο</button>
               </div>
               <span class="serial">Ε08</span>
             </div>
@@ -1236,7 +1224,7 @@ window.SMTM = {
       </div>
       <div class="paging">
         <button data-move="-1" type="button" aria-label="Προηγούμενη ενότητα"><svg viewBox="0 0 36 16" width="36" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8H34L27 1M34 8L27 15"/></svg></button>
-        <button type="button" data-page="0" aria-label="Ε01 Νοοτροπία &amp; Προετοιμασία">01</button><button type="button" data-page="1" aria-label="Ε02 Ο Χάρτης της Ελληνικής Αγοράς">02</button><button type="button" data-page="2" aria-label="Ε03 Το Στήσιμο">03</button><button type="button" data-page="3" aria-label="Ε04 Το Δεκάλεπτο Σκανάρισμα">04</button><button type="button" data-page="4" aria-label="Ε05 Οι Κλάδοι του ΧΑ">05</button><button type="button" data-page="5" aria-label="Ε06 Τακτικές &amp; Στρατηγική">06</button><button type="button" data-page="6" aria-label="Ε07 Κλιμάκωση &amp; Ο Δρόμος για τα €10k">07</button><button type="button" data-page="7" aria-label="Ε08 Το Playbook των Θεσμικών">08</button>
+        <button type="button" data-page="0" aria-label="Ε01 Νοοτροπία &amp; Προετοιμασία">01</button><button type="button" data-page="1" aria-label="Ε02 Ο Χάρτης της Ελληνικής Αγοράς">02</button><button type="button" data-page="2" aria-label="Ε03 Το Στήσιμο">03</button><button type="button" data-page="3" aria-label="Ε04 Το Δεκάλεπτο Σκανάρισμα">04</button><button type="button" data-page="4" aria-label="Ε05 Οι Κλάδοι του ΧΑ">05</button><button type="button" data-page="5" aria-label="Ε06 Τακτικές &amp; Στρατηγική">06</button><button type="button" data-page="6" aria-label="Ε07 Κλιμάκωση &amp; Ο Δρόμος για τα €10k">07</button><button type="button" data-page="7" aria-label="Ε08 Το Θησαυροφυλάκιο">08</button>
         <button data-move="1" type="button" aria-label="Επόμενη ενότητα"><svg viewBox="0 0 36 16" width="36" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8H34L27 1M34 8L27 15"/></svg></button>
       </div>
       <span class="sr-only" role="status"></span>
@@ -1406,16 +1394,12 @@ window.SMTM = {
       <div class="plan plan--elite">
         <div class="plan-top">
           <div class="member-scene" aria-hidden="true"></div>
-          <div class="plan-heading"><div class="plan-name">Elite</div><span class="plan-note">10 θέσεις μόνο</span></div>
+          <div class="plan-heading"><div class="plan-name">Elite</div><span class="plan-note">Καθοδήγηση</span></div>
           <div class="price-line"><span class="was" data-was="elite">€299</span><div class="plan-price"><span data-price="elite">€199</span><sub>/μήνα</sub></div></div>
           <div class="deal" data-deal="elite">Κερδίζεις 33%</div>
           <p class="plan-desc">Προσωπικά μηνύματα &amp; έλεγχος θέσεων.</p>
         </div>
         <div class="plan-action">
-          <div class="elite-check" data-elite-box>
-            <div class="elite-status" role="status" data-elite-status></div>
-            <div class="elite-dots" data-elite-dots aria-hidden="true"></div>
-          </div>
           <a class="btn btn--ghost btn--wide check-elite" href="#" data-cta="elite">Έλεγχος διαθεσιμότητας</a>
           <p class="plan-lock"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.75 10V7a5.25 5.25 0 0 1 10.5 0v3"/><rect x="4" y="10" width="16" height="12" rx="1.8"/><path d="M12 15v2.5"/></svg><span>Μπαίνεις με <b data-price="elite">€199</b>/μήνα και κρατάς αυτή την τιμή για πάντα, ακόμα κι αν αυξήσουμε τις τιμές.</span></p>
         </div>
@@ -1443,7 +1427,7 @@ window.SMTM = {
           <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Ενότητες 1 ως 7, 30 μαθήματα</span></li>
           <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Πρόσβαση για μια ζωή</span></li>
           <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Με τον δικό σου ρυθμό</span></li>
-          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Δεν περιλαμβάνεται"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Ενότητα 8: Το Playbook των Θεσμικών</span></li>
+          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Δεν περιλαμβάνεται"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Ενότητα 8: Το Θησαυροφυλάκιο</span></li>
           <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Δεν περιλαμβάνεται"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Το template στρατηγικής στο Google Sheets</span></li>
           <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Δεν περιλαμβάνεται"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Υπολογιστές θέσης &amp; προμηθειών</span></li>
           <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Δεν περιλαμβάνεται"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Δωρεάν ενημερώσεις με νέα μαθήματα</span></li>
@@ -1461,7 +1445,7 @@ window.SMTM = {
           <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Ενότητες 1 ως 7, 30 μαθήματα</span></li>
           <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Πρόσβαση για μια ζωή</span></li>
           <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Με τον δικό σου ρυθμό</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Ενότητα 8: Το Playbook των Θεσμικών</span></li>
+          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Ενότητα 8: Το Θησαυροφυλάκιο</span></li>
           <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Το template στρατηγικής στο Google Sheets</span></li>
           <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Υπολογιστές θέσης &amp; προμηθειών</span></li>
           <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Δωρεάν ενημερώσεις με νέα μαθήματα</span></li>

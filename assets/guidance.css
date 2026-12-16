@@ -71,3 +71,31 @@
 @media(max-width:600px){.cinema .subtitle{height:8.5em}}
 @media(max-width:360px){.cinema .subtitle{height:10em}}
 @media(max-height:520px){.cinema .subtitle{height:4.5em;min-height:0}}
+.problem,.course .sec-head,.questions .sec-head,.model .mani-lines{text-align:center;text-wrap:balance}
+.problem .h2{margin:auto}
+.course .sec-head,.questions .sec-head,.reality .model{display:block;max-width:920px;margin-inline:auto}
+.course .sec-head .lede,.questions .sec-head .lede,.model .mani-lines{max-width:58ch;margin:24px auto 38px}
+.course .sec-head br{display:none}
+.drag-hint{position:relative}
+.drag-hint input{display:block;margin:8px 0 24px}
+.race small{display:block;text-align:center;color:var(--dim);margin-top:14px;font-size:.94rem}
+@media(prefers-reduced-motion:no-preference){
+.drag-hint.demo:after{content:"";position:absolute;left:0;top:6px;background:var(--gold);width:22px;height:22px;border-radius:50%;pointer-events:none;animation:guide-thumb 2s ease-out 2 both}
+@keyframes guide-thumb{0%{opacity:.95}85%,100%{left:80%;opacity:0}}
+.spinner{animation:seat-spin .8s linear infinite}
+@keyframes seat-spin{to{transform:rotate(360deg)}}
+}
+.seat-modal{margin:auto;width:min(90vw,420px);padding:50px 22px;background:#092043;color:white;text-align:center;border:0;font-size:1.3rem}
+.seat-modal::backdrop{background:#010915cf}
+.seat-modal form{position:absolute;right:16px;top:6px;font-size:2rem}
+.seat-modal a{margin-top:22px}
+.spinner{margin:0 auto 24px;width:52px;height:52px;border:4px solid #30476a;border-top-color:var(--gold);border-radius:50%}
+.questions .counsel{display:block;max-width:720px;scroll-margin-top:110px}
+.counsel .concerns{position:static;text-align:center}
+.counsel .select-wrap,.counsel:not([data-stage="3"]) .responses,.counsel[data-stage="3"] .concerns,.counsel[data-stage="1"] :is(.concern-list,.back-level,label[id]),.counsel[data-stage="2"] :is(.levels,label:first-child){display:none}
+.counsel[data-stage="2"] .concern-list,.levels{display:grid;gap:0;margin:20px auto}
+.levels button,.counsel .concern-list button{padding:16px 8px;font-size:1.08rem;color:white;border-bottom:1px solid var(--hair);text-align:left}
+.levels button:after{content:"→";float:right;color:var(--gold)}
+.levels button:hover,.counsel .concern-list button:hover{color:var(--gold)}
+.year-dial .elapsed{mask-image:none;stroke-width:8}
+.year-figure{font-variant-numeric:tabular-nums}

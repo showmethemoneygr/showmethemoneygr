@@ -124,7 +124,7 @@
     document.body.classList.remove('en','el');document.body.classList.add(l);
     document.documentElement.lang=l==='el'?'el':'en';
     document.title=l==='el'?greekTitle:'The road towards €10,000 a month. | ShowMeTheMoney.gr';
-    try{localStorage.setItem('smtm-lang',l)}catch(e){}
+    try{sessionStorage.setItem('smtm-lang',l)}catch(e){}
     document.dispatchEvent(new Event('languagechange'));
     if(scroll){
       const hash=location.hash.replace(/-(el|en)$/, '-'+l);
@@ -136,7 +136,7 @@
   }
   var targetLang=location.hash.match(/-(el|en)$/);
   if(targetLang)setLang(targetLang[1]);
-  else try{if(localStorage.getItem('smtm-lang')==='en')setLang('en')}catch(e){}
+  else try{if(sessionStorage.getItem('smtm-lang')==='en')setLang('en')}catch(e){}
   addEventListener('hashchange',function(){
     const lang=location.hash.match(/-(el|en)$/)?.[1];
     if (!lang || lang===document.documentElement.lang) return;
@@ -239,10 +239,14 @@
   // A single turn represents the 365 days in the closing question.
   const elapsedObserver = new IntersectionObserver(entries=>{
     for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
       const dial=entry.target;
-      elapsedObserver.unobserve(dial);
-      if (reducedMotion.matches) continue;
+      if(reducedMotion.matches)continue;
+      if(!entry.isIntersecting || entry.intersectionRatio<.15){
+        cancelAnimationFrame(dial.frame);
+        dial.querySelector('.year-figure').textContent='0';
+        dial.querySelector('.elapsed').style.opacity=0;
+        continue;
+      }
       const number=dial.querySelector('.year-figure');
       const progress=dial.querySelector('.elapsed');
       const start=performance.now();
@@ -250,13 +254,13 @@
         const fraction=reducedMotion.matches ? 1 : Math.min(1,Math.max(0,(now-start)/2150));
         const days=365 * (1 - (1-fraction)**2);
         number.textContent=Math.floor(days);
-        dial.style.setProperty('--angle',(days/365*360)+'deg');
+        progress.setAttribute('stroke-dasharray',days+' 365');
         progress.style.opacity=1;
-        if (fraction<1) requestAnimationFrame(tick);
+        if (fraction<1) dial.frame=requestAnimationFrame(tick);
       }
-      requestAnimationFrame(tick);
+      dial.frame=requestAnimationFrame(tick);
     }
-  }, {threshold:.45});
+  }, {threshold:.15});
   document.querySelectorAll('.year-dial').forEach(dial=>elapsedObserver.observe(dial));
 
   var RACE_STR={
@@ -384,19 +388,44 @@
       }
     }
   }
-  for (const {table,experience,concern} of tables) {
-    experience.addEventListener('change',()=>respond(experience.value,concern.value));
-    concern.addEventListener('change',()=>respond(experience.value,concern.value));
-    table.querySelectorAll('[data-s2]').forEach(button=>{
-      button.addEventListener('click',()=>respond(experience.value,button.dataset.s2));
-    });
-    table.querySelector('[data-q-reset]').addEventListener('click',()=>{
-      const control=concern.offsetWidth ? concern : table.querySelector('[data-s2][aria-pressed=true]');
-      control.focus({preventScroll:true});
-      control.scrollIntoView({block:'center'});
-    });
+  function stage(n,active){
+    for(const {table} of tables){
+      table.dataset.stage=n;
+      if(table===active){
+        const target=table.querySelector(n===3?'.reply':n===2?'[data-s2]':'.levels button');
+        target.tabIndex=0;
+        target.focus({preventScroll:true});
+        table.scrollIntoView({block:'start',behavior:reducedMotion.matches?'instant':'smooth'});
+      }
+    }
   }
-  respond('zero','time',false);
+  for(const {table,experience,lang} of tables){
+    const levels=document.createElement('div');
+    levels.className='levels';
+    experience.parentElement.after(levels);
+    for(const option of experience.options){
+      const button=document.createElement('button');
+      button.textContent=option.textContent;
+      button.onclick=()=>{
+        for(const item of tables)item.experience.value=option.value;
+        stage(2,table);
+      };
+      levels.append(button);
+    }
+    const back=document.createElement('button');
+    back.className='quiz-reset back-level';
+    back.textContent=lang==='el'?'← Πίσω':'← Back';
+    back.onclick=()=>stage(1,table);
+    table.querySelector('.concerns').append(back);
+    table.querySelectorAll('[data-s2]').forEach(button=>{
+      button.onclick=()=>{
+        respond(experience.value,button.dataset.s2,false);
+        stage(3,table);
+      };
+    });
+    table.querySelector('[data-q-reset]').onclick=()=>stage(2,table);
+  }
+  stage(1);
 
   const charts=[...document.querySelectorAll('.prices')];
   function compareWage(value) {
@@ -430,51 +459,30 @@
   charts.forEach(chart=>chartObserver.observe(chart));
 
   /* Elite interactive eligibility & open-spots check -> then reveals Claim your spot button */
-  var ELITE_STR={
-    en:{checking:'Checking availability…',
-        open:function(n){return n+' of 10 spots open'},
-        full:'All 10 spots taken',
-        claim:'Claim your spot →',
-        wait:'Join waitlist →'},
-    el:{checking:'Έλεγχος θέσεων…',
-        open:function(n){return n+' από 10 θέσεις ελεύθερες'},
-        full:'Και οι 10 θέσεις κατειλημμένες',
-        claim:'Κλείσε τη θέση σου →',
-        wait:'Λίστα αναμονής →'}
-  };
   function initEliteCheck(scope,lang){
-    var btn=scope.querySelector('.check-elite'),
-        box=scope.querySelector('[data-elite-box]'),
-        st=scope.querySelector('[data-elite-status]'),
-        dots=scope.querySelector('[data-elite-dots]');
-    if(!btn||!box||!st||!dots)return;
-    var T=ELITE_STR[lang],checked=false;
-    var taken=Math.max(0,Math.min(10,(window.SMTM&&typeof SMTM.seatsTaken==='number')?SMTM.seatsTaken:1));
-    var free=10-taken;
-    btn.addEventListener('click',function(e){
-      if(checked)return;
-      e.preventDefault();checked=true;
-      btn.textContent=T.checking;btn.style.pointerEvents='none';
-      box.classList.add('on');
-      st.textContent=T.checking;
-      dots.innerHTML='';
-      for(var i=0;i<10;i++){dots.appendChild(document.createElement('span')).className='edot'}
-      var idx=0,items=dots.children;
-      var iv=setInterval(function(){
-        items[idx].classList.add(idx<taken?'taken':'open');
-        idx++;
-        if(idx>=10){
-          clearInterval(iv);
-          box.classList.add('done');
-          st.textContent=free>0?T.open(free):T.full;
-          btn.textContent=free>0?T.claim:T.wait;
-          btn.classList.remove('btn--ghost');btn.classList.add('btn--gold');
-          btn.style.pointerEvents='';
-          if(free>0&&MAP.elite){btn.href=MAP.elite;btn.target='_blank';btn.rel='noopener'}
-          else if(mail){btn.href='mailto:'+mail}
-        }
-      },95);
-    });
+    const btn=scope.querySelector('.check-elite'),el=lang==='el';
+    const modal=document.createElement('dialog');
+    modal.className='seat-modal';
+    modal.setAttribute('aria-label',el?'Θέση Elite':'Elite availability');
+    modal.innerHTML='<form method="dialog"><button aria-label="'+(el?'Κλείσιμο':'Close')+'">×</button></form><div class="spinner"></div><p role="status"></p><a class="btn btn--gold" data-cta="elite" target="_blank" rel="noopener"></a>';
+    scope.append(modal);
+    const status=modal.querySelector('p'),link=modal.querySelector('a'),spin=modal.querySelector('.spinner');
+    let timer;
+    modal.onclose=()=>clearTimeout(timer);
+    btn.onclick=e=>{
+      e.preventDefault();
+      spin.hidden=false;link.hidden=true;
+      status.textContent=el?'Έλεγχος διαθεσιμότητας…':'Checking availability…';
+      modal.showModal();
+      timer=setTimeout(()=>{
+        const open=Number.isInteger(SMTM.seatsTaken)&&SMTM.seatsTaken>=0&&SMTM.seatsTaken<10&&MAP.elite;
+        spin.hidden=true;
+        status.textContent=open?(el?'Βρήκαμε θέση για σένα!':'We found you a seat!'):(el?'Δεν υπάρχει διαθέσιμη θέση.':'No seats available.');
+        link.href=open?MAP.elite:'mailto:'+mail;
+        link.textContent=open?(el?'Κλείσε τη θέση σου →':'Claim your seat →'):(el?'Λίστα αναμονής':'Join waitlist');
+        link.hidden=false;
+      },reducedMotion.matches?0:1050);
+    };
   }
 
   function initScope(scope,lang){
@@ -521,7 +529,7 @@
         el('race-yr').textContent=T.yr(y);
         const amount=scope.querySelector("[data-money=rent]").valueAsNumber;
         RENT=amount>0 && amount<=1000000 ? amount : 800;
-        scope.querySelector("[data-rent-base]").textContent="€"+RENT.toLocaleString(locale);
+
         var infl=Math.pow(INF,y),rent=RENT*infl;
         var cashReal=START/infl,invNom=START*Math.pow(GROW,y);
         var investedReal=invNom/infl;
@@ -539,7 +547,20 @@
         // investment to discounted cash would count inflation twice.
         el('race-verdict').innerHTML=y===0 ? T.zero : T.verdict(y,tenths.format(invNom/START));
       }
-      S.addEventListener('input',render);render();
+      const hint=S.parentElement;
+      const observer=new IntersectionObserver(entries=>{
+        if(entries.some(e=>e.isIntersecting)){
+          hint.classList.add('demo');observer.disconnect();
+        }
+      });
+      observer.observe(hint);
+      const stop=()=>{observer.disconnect();hint.classList.remove('demo')};
+      S.addEventListener('pointerdown',stop);
+      S.addEventListener('input',e=>{if(e.isTrusted||+S.value)stop();render()});
+      const note=document.createElement('small');
+      note.textContent=lang==='el'?'Υποθετική απόδοση 7% με ετήσιο ανατοκισμό και πληθωρισμό 3%. Υπάρχει κίνδυνος απώλειας.':'Illustration with 7% compounded annually and 3% inflation. Losses are possible.';
+      race.append(note);
+      render();
     }
 
   }
