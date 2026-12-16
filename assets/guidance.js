@@ -124,8 +124,8 @@
       const result = correct ? (greek ? 'Σωστά!' : 'Exactly!') :
         (greek ? 'Με +'+percent+'% φτάνεις στα €'+amount+'.' : 'A '+percent+'% rise gets you to €'+amount+'.');
       example.querySelector('.explain').textContent = result + (greek ?
-        ' Για να κερδίσεις €20 από τα €80, χρειάζεσαι άνοδο 25%. Γι’ αυτό ξεκινάμε από το ρίσκο.' :
-        ' Earning €20 on €80 takes a 25% gain. That’s why we start with risk.');
+        ' Για να κερδίσεις €20 από τα €80, χρειάζεσαι άνοδο 25%. Γι’ αυτό σου δείχνω πρώτα πώς να μετράς το ρίσκο.' :
+        ' Earning €20 on €80 takes a 25% gain. That’s why I teach you how to measure risk first.');
     }
   }
   for (const button of document.querySelectorAll('.answers button')) {

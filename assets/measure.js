@@ -18,7 +18,7 @@
   return btn;
  });
  function translate(){
-  bar.querySelector('p').textContent=el()?'Να μετράμε ποιες ενότητες βλέπεις, τι δοκιμάζεις και αν ολοκληρώνεις αγορά; Τα ποσά που πληκτρολογείς μένουν στη συσκευή σου.':'May we measure which sections you see, what you try and whether you complete a purchase? Your calculator amounts stay on this device.';
+  bar.querySelector('p').textContent=el()?'Να μετράω ποιες ενότητες βλέπεις, τι δοκιμάζεις και αν ολοκληρώνεις αγορά; Τα ποσά που πληκτρολογείς μένουν στη συσκευή σου.':'May I measure which sections you see, what you try and whether you complete a purchase? Your calculator amounts stay on this device.';
   bar.querySelector('a').textContent=el()?'Πολιτική απορρήτου':'Privacy policy';
   yes.textContent=el()?'Ναι':'Allow';
   no.textContent=el()?'Όχι':'Decline';
