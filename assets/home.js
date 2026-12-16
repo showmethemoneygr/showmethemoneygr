@@ -286,7 +286,7 @@
         'zero:time':{ans:"Πόση ώρα χάνεις ψάχνοντας ποιο βίντεο αξίζει να δεις; Εδώ αυτή τη δουλειά την έχω κάνει εγώ. Ξεκινάμε από το μηδέν και κάθε μάθημα πατάει στο προηγούμενο. Ακόμα κι αν έχεις μόνο ένα τέταρτο σήμερα, αύριο ξέρεις ακριβώς πού συνεχίζεις.",tier:'core'},
         'zero:budget':{ans:"Για να μάθεις πώς κινείται μια μετοχή, πόσα χρήματα πρέπει να βάλεις; Ούτε ένα ευρώ. Μπορείς να σημειώσεις στο χαρτί τι θα αγόραζες σήμερα, σε ποια τιμή και γιατί. Αύριο η αγορά θα σου δείξει τι θα είχε συμβεί, χωρίς να έχεις βάλει σε κίνδυνο τα χρήματά σου.",tier:'free'},
         'zero:fear':{ans:"Λογικό να φοβάσαι. Θα έκανες το πρώτο σου μάθημα οδήγησης με Ferrari; Κι εγώ θα φοβόμουν.\n\nΓι’ αυτό κάνουμε πρώτα δοκιμές στο χαρτί, με πραγματικές τιμές. Έτσι βλέπεις τι θα σου κόστιζε ένα λάθος χωρίς να χάσεις ούτε ευρώ. Με αληθινά χρήματα, ακόμα και με €10, υπάρχει ρίσκο.",tier:'free'},
-        'zero:youtube':{ans:"Το καλό με το YouTube είναι ότι βρίσκεις τα πάντα. Το δύσκολο είναι πως δύο άνθρωποι που λένε ακριβώς τα αντίθετα μπορεί να ακούγονται εξίσου πειστικοί. Είναι σαν να φτιάχνεις ένα τεράστιο παζλ χωρίς να βλέπεις την εικόνα στο κουτί.\n\nΕδώ ξεκινάμε από το μηδέν και προχωράμε βήμα βήμα. Στο Ask Anesti μπορείς να με ρωτήσεις ακόμα και για κάτι που δεν καλύπτουν τα μαθήματα.",tier:'core'},
+        'zero:youtube':{ans:"Το καλό με το YouTube είναι ότι βρίσκεις τα πάντα. Το δύσκολο είναι πως δύο άνθρωποι που λένε ακριβώς τα αντίθετα μπορεί να ακούγονται εξίσου πειστικοί. Είναι σαν να φτιάχνεις ένα τεράστιο παζλ χωρίς να βλέπεις την εικόνα στο κουτί.\n\nΕδώ ξεκινάμε από το μηδέν και προχωράμε βήμα βήμα. Αν σε μπερδέψει μια έννοια, στο Core μπορείς να ρωτήσεις στο δημόσιο κανάλι «Ρώτα την Ομάδα» στο Discord. Για κάθε ερώτηση παίρνεις μία απάντηση.",tier:'core'},
         'zero:free':{ans:"Πριν πληρώσεις, έχει νόημα να δεις αν σου ταιριάζει ο τρόπος που εξηγώ. Μπες στο Free χωρίς κάρτα και δες ένα μάθημα. Αν μετά μπορείς να το εξηγήσεις με δικά σου λόγια σε έναν φίλο, θα ξέρεις αν συνεννοούμαστε.",tier:'free'},
 
         'tried:time':{ans:"Μια μετοχή που κοιτάς κάθε πέντε λεπτά μπορεί να σου φάει όλο το απόγευμα. Τι περιμένεις όμως να αλλάξει για να πάρεις απόφαση; Μαζί βάζουμε από την αρχή κανόνες για το τι κοιτάς και πότε αξίζει να ξανακοιτάξεις.",tier:'core'},
@@ -298,7 +298,7 @@
         'active:time':{ans:"Αν παρακολουθείς δεκαπέντε μετοχές, μάλλον ξέρεις πόσο εύκολα χάνεται ένα βράδυ. Πόσες από αυτές χρειάζονται πράγματι την προσοχή σου σήμερα; Θα δεις πώς ξεχωρίζω ποιες αξίζει να εξετάσω πιο προσεκτικά και ποιες αφήνω για άλλη μέρα.",tier:'core'},
         'active:budget':{ans:"Τα €100 μπορεί να φαίνονται λίγα. Σε χαρτοφυλάκιο €500, όμως, είναι το ένα πέμπτο των χρημάτων σου σε μία θέση. Θα δουλέψουμε με ποσοστά, ώστε να βλέπεις τι σημαίνει κάθε κίνηση για ολόκληρο το χαρτοφυλάκιό σου.",tier:'core'},
         'active:fear':{ans:"Σου έχει τύχει να θέλεις να πουλήσεις και να μη βρίσκεις αγοραστή στην τιμή που βλέπεις στην οθόνη; Στο ΧΑ αυτό μπορεί να σου κοστίσει. Θα δούμε μαζί πώς ελέγχεις τη ρευστότητα πριν μπεις και τι μπορεί να συμβεί αν χρειαστεί να βγεις γρήγορα.",tier:'core'},
-        'active:youtube':{ans:"Όταν ακούς κάποιον στο YouTube να λέει «εγώ αγοράζω», θα ήθελες να τον ρωτήσεις τι θα του άλλαζε γνώμη; Εδώ μπορείς να με ρωτήσεις ακριβώς αυτό. Στο Ask Anesti φέρνεις και απορίες για πράγματα που είδες αλλού, ακόμα κι αν δεν υπάρχουν στα μαθήματα.",tier:'core'},
+        'active:youtube':{ans:"Δύο βίντεο για την ίδια μετοχή. Ο ένας αγοράζει, ο άλλος πουλάει. Πόσο καιρό σκοπεύει να την κρατήσει ο καθένας; Μια τέτοια ερώτηση μπορεί να εξηγήσει τη διαφωνία.\n\nΣτο Core μπορείς να ρωτήσεις την ομάδα πώς επηρεάζει ο χρονικός ορίζοντας μια απόφαση. Αν θέλεις να συζητήσουμε ιδιωτικά τη δική σου θέση και να κάνεις συμπληρωματικές ερωτήσεις, αυτό γίνεται μόνο στο Elite.",tier:'core'},
         'active:free':{ans:"Αφού επενδύεις ήδη, έχεις μέτρο σύγκρισης. Δες ένα δωρεάν μάθημα με τη δική σου μέθοδο στο μυαλό. Πού συμφωνούμε; Πού θα έκανες κάτι διαφορετικά και γιατί; Έτσι μπορείς να με κρίνεις πριν πληρώσεις. Δεν χρειάζεσαι κάρτα.",tier:'free'},
       }
     },
@@ -309,7 +309,7 @@
         'zero:time':{ans:"How much time do you spend deciding which video is worth watching? I’ve done that part for you. We build from zero, one lesson at a time. Even if you’ve only got fifteen minutes today, you’ll know exactly where to pick up tomorrow.",tier:'core'},
         'zero:budget':{ans:"How much money do you need to see how a stock moves? Nothing. Write down what you’d buy today, the price and your reason. Tomorrow, the market will show you what would have happened without putting a cent of your savings at risk.",tier:'free'},
         'zero:fear':{ans:"Of course you’re nervous. Would you take your first driving lesson in a Ferrari? I’d be nervous too.\n\nThat’s why we practise on paper with real market prices. You see what a mistake would have cost without losing a cent. Once you use real money, even €10, there’s risk.",tier:'free'},
-        'zero:youtube':{ans:"The best thing about YouTube is that you can find everything. The catch is that two people saying opposite things can sound equally convincing. It’s like putting together a huge puzzle without seeing the picture on the box.\n\nHere we build from zero, step by step. In Ask Anesti you can ask me about things the lessons don’t cover, too.",tier:'core'},
+        'zero:youtube':{ans:"The best thing about YouTube is that you can find everything. The catch is that two people saying opposite things can sound equally convincing. It’s like putting together a huge puzzle without seeing the picture on the box.\n\nHere we build from zero, step by step. If a concept trips you up, Core gives you access to the public Ask the Team channel on Discord. Each question gets one answer.",tier:'core'},
         'zero:free':{ans:"You should know whether the way I explain things works for you before you pay. Join Free without a card and watch a lesson. Could you explain it to a friend in your own words afterwards? That’s a good way to tell whether we’re a fit.",tier:'free'},
 
         'tried:time':{ans:"Checking a stock every five minutes can eat up an entire afternoon. What would actually have to change for you to make a decision? We work that out together so you know what to check and when it’s worth looking again.",tier:'core'},
@@ -321,7 +321,7 @@
         'active:time':{ans:"If you follow fifteen stocks, you know how easily an evening disappears. How many actually need your attention today? I’ll show you how I narrow the list down to the companies worth a closer look and which ones I leave for another day.",tier:'core'},
         'active:budget':{ans:"€100 might sound small. In a €500 portfolio, that’s a fifth of your money in one position. We’ll work in percentages so you can see what each decision means for your whole portfolio.",tier:'core'},
         'active:fear':{ans:"Ever tried to sell and found no buyers at the price on your screen? On the Athens exchange, that can get expensive. We’ll look at how to check liquidity before you buy and what could happen if you need to get out quickly.",tier:'core'},
-        'active:youtube':{ans:"When someone on YouTube says “I’m buying,” do you ever wish you could ask what would change their mind? Here you can ask me exactly that. Bring questions from other videos to Ask Anesti, even if the topic never comes up in the lessons.",tier:'core'},
+        'active:youtube':{ans:"Two videos, one stock. One person buys, the other sells. How long does each plan to hold it? That one question might explain the disagreement.\n\nWith Core, you can ask the team how time horizons affect a decision. If you want to talk through your own position with me privately and ask follow-up questions, that’s exclusive to Elite.",tier:'core'},
         'active:free':{ans:"You already have something to compare my approach with. Watch a free lesson with your own method in mind. Where do we agree? What would you do differently, and why? You can judge my reasoning before you pay. No card needed.",tier:'free'},
       }
     }
@@ -333,7 +333,7 @@
     time:    ['access','support'],
     budget:  ['lock','plans'],
     fear:    ['risk','advice'],
-    youtube: ['advice','support'],
+    youtube: ['support','personal'],
     free:    ['access','plans']
   };
   const tables = [...document.querySelectorAll('[data-quiz]')].map(table => ({

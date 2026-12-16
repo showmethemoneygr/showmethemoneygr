@@ -25,7 +25,7 @@ for(const [type,labels] of Object.entries({
  section:'top truth agitate alternatives curriculum anestis reviews pricing faq final',
  map:'1 2 3 4 5',module:'1 2 3 4 5 6 7 8',chapter:'0 24 170',watched:'25 50 75 90',
  plan:'free core elite standard full',link:'free core elite oto-standard oto-full free-final',
- faq:'advice risk support access cancel lock plans',concern:'time budget fear youtube free',seconds:'15 60 180 300'
+ faq:'advice risk support personal access cancel lock plans',concern:'time budget fear youtube free',seconds:'15 60 180 300'
 })) for(const label of labels.split(' '))allowed.add(type+'.'+label);
 const uuid=v=>typeof v==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(v);
 const hash=s=>createHash('sha256').update(s).digest();
