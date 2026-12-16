@@ -104,12 +104,6 @@
       drag = null;
     }
     ['pointerup','pointercancel','lostpointercapture'].forEach(name => deck.addEventListener(name, finish));
-    scope.addEventListener('click', e => {
-      const link = e.target.closest('a[data-module]');
-      if (!link) return;
-      select(Number(link.dataset.module)-1);
-      library.focus({preventScroll:true});
-    });
     document.addEventListener('languagechange', () => {
       if (!library.offsetWidth) return;
       const back = showingGoal;

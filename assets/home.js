@@ -283,51 +283,51 @@
       ctaFree:'Δες τα δωρεάν μαθήματα →',
       ctaCore:'Δες τι περιλαμβάνει το Core →',
       combos:{
-        'zero:time':{ans:'Ξεκίνα με μία εταιρεία που ήδη ξέρεις. Στο δεκάλεπτο σκανάρισμα θα δεις ποια στοιχεία αξίζει να ελέγχεις πρώτα. Κράτησε τις απορίες σου για το εβδομαδιαίο live, για να μη χάνεις ώρες ψάχνοντας μόνος σου.',mods:'Ενότητα 3 (Το Στήσιμο) & Ενότητα 4 (Το Δεκάλεπτο Σκανάρισμα)',tier:'core'},
-        'zero:budget':{ans:'Μπορείς να δεις τα πρώτα μαθήματα δωρεάν, χωρίς κάρτα. Για εξάσκηση αρκεί χαρτί και μολύβι. Σημείωσε μια υποθετική αγορά και υπολόγισε τι θα πλήρωνες σε προμήθειες πριν βάλεις δικά σου χρήματα.',mods:'Ενότητα 3 (Το Στήσιμο) & Ενότητα 6 (Τακτικές & Στρατηγική)',tier:'free'},
-        'zero:fear':{ans:'Μπορείς να χάσεις χρήματα. Γι’ αυτό η πρώτη σου άσκηση γίνεται στο χαρτί. Πριν κοιτάξεις τι μπορεί να κερδίσεις, γράψε τι θα σε έκανε να αλλάξεις γνώμη και πόσο θα σου κόστιζε αν έπεφτες έξω.',mods:'Ενότητα 1 (Νοοτροπία & Προετοιμασία) & Ενότητα 6 (Τακτικές & Στρατηγική)',tier:'free'},
-        'zero:youtube':{ans:'Πάρε την τελευταία μετοχή που είδες στο YouTube. Μπορείς να εξηγήσεις με δικά σου λόγια πώς βγάζει χρήματα η εταιρεία και τι πληρώνεις για να αγοράσεις ένα κομμάτι της; Στα μαθήματα δουλεύουμε πάνω σε τέτοια ερωτήματα με παραδείγματα από το ΧΑ.',mods:'Ενότητα 2 (Ο Χάρτης της Ελληνικής Αγοράς) & Ενότητα 3 (Το Στήσιμο)',tier:'core'},
-        'zero:free':{ans:'Μπες στο Free χωρίς κάρτα και δες πώς εξηγώ τη διαδικασία. Αν μπορείς μετά να την περιγράψεις με δικά σου λόγια, θα ξέρεις αν σου ταιριάζει ο τρόπος που διδάσκω.',mods:'Δωρεάν μαθήματα + Ενότητα 1 (Νοοτροπία & Προετοιμασία)',tier:'free'},
+        'zero:time':{ans:"Πόση ώρα χάνεις ψάχνοντας ποιο βίντεο αξίζει να δεις; Εδώ αυτή τη δουλειά την έχω κάνει εγώ. Ξεκινάμε από το μηδέν και κάθε μάθημα πατάει στο προηγούμενο. Ακόμα κι αν έχεις μόνο ένα τέταρτο σήμερα, αύριο ξέρεις ακριβώς πού συνεχίζεις.",tier:'core'},
+        'zero:budget':{ans:"Για να μάθεις πώς κινείται μια μετοχή, πόσα χρήματα πρέπει να βάλεις; Ούτε ένα ευρώ. Μπορείς να σημειώσεις στο χαρτί τι θα αγόραζες σήμερα, σε ποια τιμή και γιατί. Αύριο η αγορά θα σου δείξει τι θα είχε συμβεί, χωρίς να έχεις βάλει σε κίνδυνο τα χρήματά σου.",tier:'free'},
+        'zero:fear':{ans:"Λογικό να φοβάσαι. Θα έκανες το πρώτο σου μάθημα οδήγησης με Ferrari; Κι εγώ θα φοβόμουν.\n\nΓι’ αυτό κάνουμε πρώτα δοκιμές στο χαρτί, με πραγματικές τιμές. Έτσι βλέπεις τι θα σου κόστιζε ένα λάθος χωρίς να χάσεις ούτε ευρώ. Με αληθινά χρήματα, ακόμα και με €10, υπάρχει ρίσκο.",tier:'free'},
+        'zero:youtube':{ans:"Το καλό με το YouTube είναι ότι βρίσκεις τα πάντα. Το δύσκολο είναι πως δύο άνθρωποι που λένε ακριβώς τα αντίθετα μπορεί να ακούγονται εξίσου πειστικοί. Είναι σαν να φτιάχνεις ένα τεράστιο παζλ χωρίς να βλέπεις την εικόνα στο κουτί.\n\nΕδώ ξεκινάμε από το μηδέν και προχωράμε βήμα βήμα. Στο Ask Anesti μπορείς να με ρωτήσεις ακόμα και για κάτι που δεν καλύπτουν τα μαθήματα.",tier:'core'},
+        'zero:free':{ans:"Πριν πληρώσεις, έχει νόημα να δεις αν σου ταιριάζει ο τρόπος που εξηγώ. Μπες στο Free χωρίς κάρτα και δες ένα μάθημα. Αν μετά μπορείς να το εξηγήσεις με δικά σου λόγια σε έναν φίλο, θα ξέρεις αν συνεννοούμαστε.",tier:'free'},
 
-        'tried:time':{ans:'Αν κάθε έρευνα καταλήγει σε είκοσι ανοιχτές καρτέλες, ξεκίνα από το δεκάλεπτο σκανάρισμα. Θα φτιάξεις μια μικρή λίστα εταιρειών και θα ορίσεις τι πρέπει να αλλάξει για να τις ξαναδείς.',mods:'Ενότητα 4 (Το Δεκάλεπτο Σκανάρισμα) & Ενότητα 6 (Τακτικές & Στρατηγική)',tier:'core'},
-        'tried:budget':{ans:'Διάλεξε μια παλιά σου συναλλαγή και βάλε δίπλα δίπλα το ποσό, τις προμήθειες αγοράς και πώλησης και τη ζημιά που είχες υπολογίσει. Θα δεις πόσο βαραίνει κάθε χρέωση σε έναν μικρό λογαριασμό.',mods:'Ενότητα 3 (Το Στήσιμο) & Ενότητα 6 (Τακτικές & Στρατηγική)',tier:'core'},
-        'tried:fear':{ans:'Φέρε στο μυαλό σου μια αγορά που μετάνιωσες. Είχες γράψει από πριν πότε θα έβγαινες; Θα δουλέψουμε πάνω σε κανόνες εξόδου και στο μέγεθος της θέσης. Οι κανόνες βοηθούν να σχεδιάσεις το ρίσκο, αλλά δεν εξαφανίζουν τις ζημιές.',mods:'Ενότητα 1 (Νοοτροπία & Προετοιμασία) & Ενότητα 6 (Τακτικές & Στρατηγική)',tier:'core'},
-        'tried:youtube':{ans:'Πάρε δύο αντίθετες απόψεις για την ίδια μετοχή. Με το σκανάρισμα και το πλάνο της Ενότητας 6 μπορείς να ελέγξεις τις παραδοχές καθεμιάς. Στο live μπορείς να με ρωτήσεις πού διαφωνεί η δική σου ανάλυση με τη δική μου.',mods:'Ενότητα 4 (Το Δεκάλεπτο Σκανάρισμα) & Ενότητα 6 (Τακτικές & Στρατηγική)',tier:'core'},
-        'tried:free':{ans:'Δες ένα δωρεάν μάθημα έχοντας μπροστά σου μια παλιά σου απόφαση. Τι θα ρωτούσες σήμερα πριν προχωρήσεις; Αν θες να συζητήσεις το σκεπτικό σου μαζί μου, το Core περιλαμβάνει το Ask Anesti.',mods:'Δωρεάν μαθήματα + Ενότητα 2 (Ο Χάρτης της Ελληνικής Αγοράς)',tier:'free'},
+        'tried:time':{ans:"Μια μετοχή που κοιτάς κάθε πέντε λεπτά μπορεί να σου φάει όλο το απόγευμα. Τι περιμένεις όμως να αλλάξει για να πάρεις απόφαση; Μαζί βάζουμε από την αρχή κανόνες για το τι κοιτάς και πότε αξίζει να ξανακοιτάξεις.",tier:'core'},
+        'tried:budget':{ans:"Αν από μια συναλλαγή κέρδισες €5 και πλήρωσες €4 σε προμήθειες, στην τσέπη σου έμεινε €1 πριν από φόρους. Όσο μικρότερο είναι το ποσό, τόσο περισσότερο μετράει αυτή η διαφορά. Θα σου δείξω πώς να κάνεις τον υπολογισμό πριν πατήσεις «αγορά».",tier:'core'},
+        'tried:fear':{ans:"Αν έχεις ήδη χάσει χρήματα, καταλαβαίνω γιατί διστάζεις. Κι εγώ έχω πληρώσει ακριβά τα λάθη μου. Πάρε μια παλιά σου αγορά. Όταν μπήκες, ήξερες τι θα σε έκανε να πουλήσεις; Αυτό θα δουλέψουμε μαζί στο χαρτί, χωρίς να χρειαστεί να ξαναρισκάρεις χρήματα.",tier:'core'},
+        'tried:youtube':{ans:"Μπορεί να έχεις μαζέψει πολλά σωστά κομμάτια του παζλ και πάλι να μη βγαίνει εικόνα. Ο ένας μιλάει για μέρισμα δεκαετίας κι ο άλλος για το αυριανό άνοιγμα. Φυσικά και διαφωνούν. Μαζί βάζουμε τα κομμάτια σε σειρά, από το μηδέν, για να ξέρεις πότε σε αφορά αυτό που ακούς.",tier:'core'},
+        'tried:free':{ans:"Κράτα στο μυαλό σου μια αγορά που σε μπέρδεψε. Δες ένα δωρεάν μάθημα και γύρνα σ’ εκείνη την απόφαση. Υπάρχει κάτι που θα έλεγχνες σήμερα και τότε σου είχε ξεφύγει; Έτσι θα κρίνεις αν σου προσφέρω κάτι καινούργιο. Το Free δεν ζητάει κάρτα.",tier:'free'},
 
-        'active:time':{ans:'Ξεκίνα από τη λίστα που ήδη παρακολουθείς. Στο δεκάλεπτο σκανάρισμα θα δεις πώς τη μικραίνω. Στα Daily Gems γράφω τι πρόσεξα στην αγορά της Αθήνας και γιατί το θεωρώ σημαντικό.',mods:'Ενότητα 4 (Το Δεκάλεπτο Σκανάρισμα) & Ενότητα 5 (Οι Κλάδοι του ΧΑ)',tier:'core'},
-        'active:budget':{ans:'Μια θέση μπορεί να φαίνεται μικρή σε ευρώ και να είναι μεγάλη για το χαρτοφυλάκιό σου. Στις Ενότητες 6 και 7 θα δουλέψεις με ποσοστά, προμήθειες και υποθετικές ζημιές καθώς αλλάζει το κεφάλαιό σου.',mods:'Ενότητα 6 (Τακτικές & Στρατηγική) & Ενότητα 7 (Κλιμάκωση & Ο Δρόμος για τα €10k)',tier:'core'},
-        'active:fear':{ans:'Σκέψου τι θα συνέβαινε αν ήθελες να πουλήσεις σε μια συνεδρίαση με ελάχιστες συναλλαγές. Δουλεύουμε πάνω στη ρευστότητα, στο μέγεθος της θέσης και στο πώς μια μεγάλη εντολή μπορεί να αλλάξει την τιμή εξόδου σου.',mods:'Ενότητα 6 (Τακτικές & Στρατηγική) & Ενότητα 8 (Το Playbook των Θεσμικών)',tier:'core'},
-        'active:youtube':{ans:'Αν έχεις ήδη μέθοδο, σύγκρινέ τη με το πώς διαβάζω τις κινήσεις των θεσμικών στο ΧΑ. Στο εβδομαδιαίο live μπορείς να φέρεις μια συγκεκριμένη αντίρρηση και να τη συζητήσουμε πάνω στο γράφημα.',mods:'Ενότητα 5 (Οι Κλάδοι του ΧΑ) & Ενότητα 8 (Το Playbook των Θεσμικών)',tier:'core'},
-        'active:free':{ans:'Δες τα δωρεάν μαθήματα και σύγκρινε τη διαδικασία με αυτή που ήδη ακολουθείς. Πριν αποφασίσεις, μπορείς να ανοίξεις εδώ και τους στόχους κάθε ενότητας για να δεις ποια κενά καλύπτει.',mods:'Δωρεάν μαθήματα + Ενότητα 5 (Οι Κλάδοι του ΧΑ)',tier:'free'}
+        'active:time':{ans:"Αν παρακολουθείς δεκαπέντε μετοχές, μάλλον ξέρεις πόσο εύκολα χάνεται ένα βράδυ. Πόσες από αυτές χρειάζονται πράγματι την προσοχή σου σήμερα; Θα δεις πώς ξεχωρίζω ποιες αξίζει να εξετάσω πιο προσεκτικά και ποιες αφήνω για άλλη μέρα.",tier:'core'},
+        'active:budget':{ans:"Τα €100 μπορεί να φαίνονται λίγα. Σε χαρτοφυλάκιο €500, όμως, είναι το ένα πέμπτο των χρημάτων σου σε μία θέση. Θα δουλέψουμε με ποσοστά, ώστε να βλέπεις τι σημαίνει κάθε κίνηση για ολόκληρο το χαρτοφυλάκιό σου.",tier:'core'},
+        'active:fear':{ans:"Σου έχει τύχει να θέλεις να πουλήσεις και να μη βρίσκεις αγοραστή στην τιμή που βλέπεις στην οθόνη; Στο ΧΑ αυτό μπορεί να σου κοστίσει. Θα δούμε μαζί πώς ελέγχεις τη ρευστότητα πριν μπεις και τι μπορεί να συμβεί αν χρειαστεί να βγεις γρήγορα.",tier:'core'},
+        'active:youtube':{ans:"Όταν ακούς κάποιον στο YouTube να λέει «εγώ αγοράζω», θα ήθελες να τον ρωτήσεις τι θα του άλλαζε γνώμη; Εδώ μπορείς να με ρωτήσεις ακριβώς αυτό. Στο Ask Anesti φέρνεις και απορίες για πράγματα που είδες αλλού, ακόμα κι αν δεν υπάρχουν στα μαθήματα.",tier:'core'},
+        'active:free':{ans:"Αφού επενδύεις ήδη, έχεις μέτρο σύγκρισης. Δες ένα δωρεάν μάθημα με τη δική σου μέθοδο στο μυαλό. Πού συμφωνούμε; Πού θα έκανες κάτι διαφορετικά και γιατί; Έτσι μπορείς να με κρίνεις πριν πληρώσεις. Δεν χρειάζεσαι κάρτα.",tier:'free'},
       }
     },
     en:{
       ctaFree:'See the free lessons →',
       ctaCore:'See what’s in Core →',
       combos:{
-        'zero:time':{ans:'Start with a company you recognise. The ten-minute scan shows you which figures to check first. Bring the bits that confuse you to the weekly live session instead of spending an evening searching for answers.',mods:'Module 3 (Getting Set Up) & Module 4 (The Ten-Minute Scan)',tier:'core'},
-        'zero:budget':{ans:'The first lessons are free, with no card required. You can practise with a pen and paper. Write down a hypothetical purchase and work out what the broker would charge before you commit any money.',mods:'Module 3 (Getting Set Up) & Module 6 (Tactics & Strategy)',tier:'free'},
-        'zero:fear':{ans:'You can lose money. Start on paper. Before you work out what you might earn, write down what would change your mind about the company and how much it could cost you to be wrong.',mods:'Module 1 (Mindset & Preparation) & Module 6 (Tactics & Strategy)',tier:'free'},
-        'zero:youtube':{ans:'Think about the last stock you saw on YouTube. Could you explain how the company earns money and what you’d pay to own a piece of it? We work through those questions using companies listed in Athens.',mods:'Module 2 (The Greek Market Map) & Module 3 (Getting Set Up)',tier:'core'},
-        'zero:free':{ans:'Join Free without a card and watch how I explain the process. See if you can describe it in your own words afterwards. That’s a good test of whether my teaching style suits you.',mods:'Free lessons + Module 1 (Mindset & Preparation)',tier:'free'},
+        'zero:time':{ans:"How much time do you spend deciding which video is worth watching? I’ve done that part for you. We build from zero, one lesson at a time. Even if you’ve only got fifteen minutes today, you’ll know exactly where to pick up tomorrow.",tier:'core'},
+        'zero:budget':{ans:"How much money do you need to see how a stock moves? Nothing. Write down what you’d buy today, the price and your reason. Tomorrow, the market will show you what would have happened without putting a cent of your savings at risk.",tier:'free'},
+        'zero:fear':{ans:"Of course you’re nervous. Would you take your first driving lesson in a Ferrari? I’d be nervous too.\n\nThat’s why we practise on paper with real market prices. You see what a mistake would have cost without losing a cent. Once you use real money, even €10, there’s risk.",tier:'free'},
+        'zero:youtube':{ans:"The best thing about YouTube is that you can find everything. The catch is that two people saying opposite things can sound equally convincing. It’s like putting together a huge puzzle without seeing the picture on the box.\n\nHere we build from zero, step by step. In Ask Anesti you can ask me about things the lessons don’t cover, too.",tier:'core'},
+        'zero:free':{ans:"You should know whether the way I explain things works for you before you pay. Join Free without a card and watch a lesson. Could you explain it to a friend in your own words afterwards? That’s a good way to tell whether we’re a fit.",tier:'free'},
 
-        'tried:time':{ans:'If every search ends with twenty tabs open, try the ten-minute scan. You’ll narrow the market to a shortlist and decide what would need to change before each company deserves another look.',mods:'Module 4 (The Ten-Minute Scan) & Module 6 (Tactics & Strategy)',tier:'core'},
-        'tried:budget':{ans:'Take an old trade and put the order size, both broker fees and your planned loss side by side. You’ll see how much of a small account those fees can eat up.',mods:'Module 3 (Getting Set Up) & Module 6 (Tactics & Strategy)',tier:'core'},
-        'tried:fear':{ans:'Think of a trade you regret. Had you written down when you’d exit before you bought? We work through exit rules and position sizing. A plan helps you understand the risk, though losses are still possible.',mods:'Module 1 (Mindset & Preparation) & Module 6 (Tactics & Strategy)',tier:'core'},
-        'tried:youtube':{ans:'Take two conflicting opinions about one stock. Use the scan and the Module 6 plan to check the assumptions behind each one. At the live session you can ask me where our analyses differ.',mods:'Module 4 (The Ten-Minute Scan) & Module 6 (Tactics & Strategy)',tier:'core'},
-        'tried:free':{ans:'Watch a free lesson with one of your past decisions in front of you. What would you ask before making it today? If you’d like to talk through your reasoning with me, Core includes Ask Anesti.',mods:'Free lessons + Module 2 (The Greek Market Map)',tier:'free'},
+        'tried:time':{ans:"Checking a stock every five minutes can eat up an entire afternoon. What would actually have to change for you to make a decision? We work that out together so you know what to check and when it’s worth looking again.",tier:'core'},
+        'tried:budget':{ans:"If you made €5 on a trade and paid €4 in fees, you kept €1 before tax. The smaller your account, the more that difference matters. I’ll show you how to do that calculation before you hit buy.",tier:'core'},
+        'tried:fear':{ans:"If you’ve lost money before, I get why you’re hesitant. I’ve paid dearly for my mistakes too. Think back to one of your trades. When you bought, did you know what would make you sell? We’ll work through that on paper without risking more money.",tier:'core'},
+        'tried:youtube':{ans:"You can have plenty of good puzzle pieces and still struggle to see the picture. One person is talking about ten years of dividends. The other is trading tomorrow’s open. Of course they disagree. We put the pieces in order from the ground up so you can tell which argument applies to you.",tier:'core'},
+        'tried:free':{ans:"Think of a trade that left you confused. Watch a free lesson, then go back to that decision. Is there something you’d check today that you missed back then? That’s a fair test of whether I can teach you something new. No card needed.",tier:'free'},
 
-        'active:time':{ans:'Bring your existing watchlist to the ten-minute scan and see how I narrow mine down. In Daily Gems I explain what caught my eye in Athens that day and why it matters.',mods:'Module 4 (The Ten-Minute Scan) & Module 5 (Greek Sectors)',tier:'core'},
-        'active:budget':{ans:'A position can look small in euros and still take up a large share of your portfolio. Modules 6 and 7 cover percentages, fees and possible losses as the size of your account changes.',mods:'Module 6 (Tactics & Strategy) & Module 7 (Scaling & The €10k Roadmap)',tier:'core'},
-        'active:fear':{ans:'Imagine trying to sell on a day when hardly anyone is trading. We look at liquidity, position size and how a large order can change the price you actually get when you sell.',mods:'Module 6 (Tactics & Strategy) & Module 8 (The Institutional Playbook)',tier:'core'},
-        'active:youtube':{ans:'If you already have a method, compare it with how I read institutional trading in Athens. Bring a specific disagreement to the weekly live session and we can look at the chart together.',mods:'Module 5 (Greek Sectors) & Module 8 (The Institutional Playbook)',tier:'core'},
-        'active:free':{ans:'Try the free lessons and compare the process with your own. You can also turn over the module notes on this page to check which gaps the full course would fill.',mods:'Free lessons + Module 5 (Greek Sectors)',tier:'free'}
+        'active:time':{ans:"If you follow fifteen stocks, you know how easily an evening disappears. How many actually need your attention today? I’ll show you how I narrow the list down to the companies worth a closer look and which ones I leave for another day.",tier:'core'},
+        'active:budget':{ans:"€100 might sound small. In a €500 portfolio, that’s a fifth of your money in one position. We’ll work in percentages so you can see what each decision means for your whole portfolio.",tier:'core'},
+        'active:fear':{ans:"Ever tried to sell and found no buyers at the price on your screen? On the Athens exchange, that can get expensive. We’ll look at how to check liquidity before you buy and what could happen if you need to get out quickly.",tier:'core'},
+        'active:youtube':{ans:"When someone on YouTube says “I’m buying,” do you ever wish you could ask what would change their mind? Here you can ask me exactly that. Bring questions from other videos to Ask Anesti, even if the topic never comes up in the lessons.",tier:'core'},
+        'active:free':{ans:"You already have something to compare my approach with. Watch a free lesson with your own method in mind. Where do we agree? What would you do differently, and why? You can judge my reasoning before you pay. No card needed.",tier:'free'},
       }
     }
   };
 
-  // Each row can lead the visitor to a module, a plan and relevant FAQs.
+  // Each row can lead the visitor to a plan and relevant FAQs.
   // Keep both translations in sync so switching languages preserves the answer.
   const relatedQuestions = {
     time:    ['access','support'],
@@ -347,19 +347,6 @@
       const data=QUIZ_DATA[lang];
       const result=data.combos[level+':'+concern];
       response.querySelector('[data-q-ans]').textContent=result.ans;
-      const modules=response.querySelector('[data-q-mods]');
-      modules.replaceChildren();
-      const ref=lang==='el'?/Ενότητα (\d)/g:/Module (\d)/g;
-      let start=0;
-      for (const part of result.mods.matchAll(ref)) {
-        const link=document.createElement('a');
-        link.textContent=part[0];
-        link.href='#lessons-'+lang;
-        link.dataset.module=part[1];
-        modules.append(result.mods.slice(start,part.index),link);
-        start=part.index+part[0].length;
-      }
-      modules.append(result.mods.slice(start));
       const cta=response.querySelector('[data-q-cta]');
       cta.textContent=result.tier==='free'?data.ctaFree:data.ctaCore;
       cta.href='#'+result.tier+'-'+lang;
