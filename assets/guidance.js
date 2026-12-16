@@ -107,3 +107,28 @@
   document.addEventListener('campaignchange',savings);
   move(0); savings();
 })();
+
+// Keep the practice answer in sync when the reader switches language.
+(() => {
+  const examples = document.querySelectorAll('.syllabus');
+  function answer(percent) {
+    const amount = 80 * (100 + percent) / 100;
+    for (const example of examples) {
+      const greek = example.closest('.lang').lang === 'el';
+      const correct = amount === 100;
+      example.classList.add('solved');
+      example.querySelector('[data-rise]').textContent = '+25%';
+      example.querySelectorAll('.answers button').forEach(button => {
+        button.setAttribute('aria-pressed', String(parseInt(button.textContent,10) === percent));
+      });
+      const result = correct ? (greek ? 'Σωστά!' : 'Exactly!') :
+        (greek ? 'Με +'+percent+'% φτάνεις στα €'+amount+'.' : 'A '+percent+'% rise gets you to €'+amount+'.');
+      example.querySelector('.explain').textContent = result + (greek ?
+        ' Για να κερδίσεις €20 από τα €80, χρειάζεσαι άνοδο 25%. Γι’ αυτό ξεκινάμε από το ρίσκο.' :
+        ' Earning €20 on €80 takes a 25% gain. That’s why we start with risk.');
+    }
+  }
+  for (const button of document.querySelectorAll('.answers button')) {
+    button.addEventListener('click',()=>answer(parseInt(button.textContent,10)));
+  }
+})();

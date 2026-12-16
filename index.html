@@ -32,7 +32,7 @@
 <script src="./assets/calendar.js?v=478f07c28759"></script>
 <link rel="stylesheet" href="./assets/site.css?v=edf8d2c84d66">
 <link rel="stylesheet" href="./assets/components.css?v=bc56d92a7986">
-<link rel="stylesheet" href="./assets/home.css?v=3b240b1ba5b5">
+<link rel="stylesheet" href="./assets/home.css?v=a03e0618eb75">
 <link rel="stylesheet" href="./assets/guidance.css?v=ebf8751f2bb5">
 
 <script type="application/ld+json">
@@ -86,7 +86,7 @@
         {"@type":"Question","name":"Θα μου λες τι να αγοράσω;","acceptedAnswer":{"@type":"Answer","text":"Όχι. Όλο το περιεχόμενο είναι εκπαιδευτικό και δεν αποτελεί επενδυτική συμβουλή. Μαθαίνεις να αξιολογείς μόνος σου οποιαδήποτε ελληνική μετοχή, με το σύστημα της Ενότητας 6, για να μην εξαρτάσαι από κανέναν."}},
         {"@type":"Question","name":"Υπάρχουν εγγυημένα κέρδη;","acceptedAnswer":{"@type":"Answer","text":"Όχι. Κανείς δεν μπορεί να σου εγγυηθεί κέρδη στο χρηματιστήριο. Οι αγορές έχουν ρίσκο και κάθε απόφαση είναι δική σου. Εδώ παίρνεις τη μέθοδο, τα νούμερα και τους κανόνες ρίσκου."}},
         {"@type":"Question","name":"Πόσο γρήγορα απαντάς στις ερωτήσεις;","acceptedAnswer":{"@type":"Answer","text":"Στο Ask Anesti απαντάω προσωπικά μέσα σε 24 ώρες τις εργάσιμες. Στο Elite απαντάω αυθημερόν, και με προσωπικά μηνύματα. Τις απαντήσεις τις γράφω ο ίδιος, χωρίς βοηθούς."}},
-        {"@type":"Question","name":"Μπορώ να ακυρώσω όποτε θέλω;","acceptedAnswer":{"@type":"Answer","text":"Ναι, με ένα κλικ μέσα από τον λογαριασμό σου. Χωρίς τηλέφωνα, χωρίς κρυφές χρεώσεις και χωρίς δεσμεύσεις."}},
+        {"@type":"Question","name":"Μπορώ να ακυρώσω όποτε θέλω;","acceptedAnswer":{"@type":"Answer","text":"Ναι, με ένα κλικ μέσα από τον λογαριασμό σου. Χωρίς τηλέφωνα και χωρίς δεσμεύσεις."}},
         {"@type":"Question","name":"Ποια η διαφορά του Core από την εφάπαξ αγορά;","acceptedAnswer":{"@type":"Answer","text":"Η εφάπαξ αγορά σου δίνει μόνο τα βίντεο μαθήματα για πάντα. Το Core περιλαμβάνει τα μαθήματα, τα καθημερινά Daily Gems, το εβδομαδιαίο live στα γραφήματα, την κοινότητα και το Ask Anesti."}},
         {"@type":"Question","name":"Πώς μπαίνω στα μαθήματα μόλις γραφτώ;","acceptedAnswer":{"@type":"Answer","text":"Μόλις ολοκληρώσεις την εγγραφή, παίρνεις αμέσως πρόσβαση στον κλειστό χώρο της κοινότητας και στις ενότητες. Αν ξεκινήσεις από το Free, μπαίνεις κατευθείαν στο δωρεάν κανάλι χωρίς κάρτα."}}
       ]
@@ -505,26 +505,22 @@ window.SMTM = {
       <span class="sr-only" role="status"></span>
     </div>
     <div class="shell syllabus">
-      <figure class="frame">
-          <div class="frame-in">
-            <img src="./assets/desk.webp" loading="lazy" alt="Anestis reading an ATHEX chart" width="900" height="900">
-            <figcaption class="frame-cap">My screen. Live on the ATHEX.</figcaption>
-          </div>
-        </figure>
-      <div class="pillars">
-      <article class="card" aria-label="PILLAR 01">
-        <h3 class="h3">Undervalued Greek stocks</h3>
-        <p>Profitable Athens-listed companies with almost zero analyst coverage. You learn to spot them in their financial reports before the crowd pays attention.</p>
-      </article>
-      <article class="card" aria-label="PILLAR 02">
-        <h3 class="h3">Annual dividends</h3>
-        <p>Many Greek companies pay strong cash dividends every year. You build a portfolio that deposits money into your account without selling shares.</p>
-      </article>
-      <article class="card" aria-label="PILLAR 03">
-        <h3 class="h3">Risk rules before buying</h3>
-        <p>Before putting a euro into any stock, you know how much you risk, where you exit if you are wrong, and how large the position should be.</p>
-      </article>
-    </div>
+      <svg class="rebound" viewBox="0 0 480 248" fill="none" aria-hidden="true">
+        <path d="M22 54H456" stroke="#8ca1bb" stroke-dasharray="4 6"/>
+        <path d="M24 54L57 82 78 72 116 126 141 110 180 169 202 158 230 202" stroke="#edf4ff" stroke-width="4" stroke-linejoin="round"/>
+        <path class="recovery" d="M230 202L272 148 294 164 356 98 377 114 448 54" pathLength="1" stroke-width="4" stroke-linejoin="round"/>
+        <g fill="#edf4ff"><circle cx="24" cy="54" r="6"/><circle cx="230" cy="202" r="6"/></g>
+        <g fill="#ffda84"><circle cx="448" cy="54" r="6"/><text x="448" y="34" text-anchor="end" data-rise>+?%</text></g>
+        <g fill="#edf4ff"><text x="22" y="34">€100</text><text x="230" y="237" text-anchor="middle">€80</text></g>
+      </svg>
+      <div class="challenge">
+        <h3 class="h2" id="loss-en">From €100 to €80.</h3>
+        <p id="gain-en">How much must the stock rise to get you back to €100?</p>
+        <div class="answers" role="group" aria-labelledby="loss-en gain-en">
+          <button type="button">+15%</button><button type="button">+20%</button><button type="button">+25%</button>
+        </div>
+        <p class="explain" role="status"></p>
+      </div>
       <div class="lesson-actions">
           <a class="btn btn--gold" href="#core-en">Join Core <span class="arr">→</span></a>
           <a class="free-link" href="#free-en">Start free →</a>
@@ -555,7 +551,7 @@ window.SMTM = {
   </section>
   <dialog class="cinema" aria-label="Your Mentor">
   <form method="dialog"><button aria-label="Close" type="submit">✕</button></form>
-  <video controls playsinline preload="none" poster="./assets/anestis-film.webp" lang="el" src="./assets/anestis.mp4?v=f1c988313167"></video>
+  <video controls playsinline preload="none" poster="./assets/anestis-film.webp" lang="el" src="./assets/anestis.mp4?v=59bd4f22bdf5"></video>
   <div class="movie-foot"><b>Anestis</b><a class="btn btn--gold" href="#core-en">Join Core <span class="arr">→</span></a></div>
 </dialog>
 
@@ -1225,26 +1221,22 @@ window.SMTM = {
       <span class="sr-only" role="status"></span>
     </div>
     <div class="shell syllabus">
-      <figure class="frame">
-          <div class="frame-in">
-            <img src="./assets/desk.webp" loading="lazy" alt="Ο Ανέστης διαβάζει γράφημα του ΧΑ" width="900" height="900">
-            <figcaption class="frame-cap">Η οθόνη μου. Ζωντανά στο ΧΑ.</figcaption>
-          </div>
-        </figure>
-      <div class="pillars">
-      <article class="card" aria-label="ΒΑΣΗ 01">
-        <h3 class="h3">Υποτιμημένες ελληνικές μετοχές</h3>
-        <p>Κερδοφόρες εταιρείες στην Αθήνα που δεν τις καλύπτει κανένα μεγάλο γραφείο αναλυτών. Μαθαίνεις να τις εντοπίζεις στους ισολογισμούς τους πριν ασχοληθεί το πλήθος.</p>
-      </article>
-      <article class="card" aria-label="ΒΑΣΗ 02">
-        <h3 class="h3">Ετήσια μερίσματα</h3>
-        <p>Πολλές ελληνικές εταιρείες μοιράζουν γερά μερίσματα κάθε χρόνο. Χτίζεις χαρτοφυλάκιο που βάζει μετρητά στον λογαριασμό σου χωρίς να πουλάς μετοχές.</p>
-      </article>
-      <article class="card" aria-label="ΒΑΣΗ 03">
-        <h3 class="h3">Κανόνες ρίσκου πριν αγοράσεις</h3>
-        <p>Πριν βάλεις ευρώ σε οποιαδήποτε μετοχή, ξέρεις πόσα ρισκάρεις, πού βγαίνεις αν κάνεις λάθος και πόσο μεγάλο πρέπει να είναι το ποσό.</p>
-      </article>
-    </div>
+      <svg class="rebound" viewBox="0 0 480 248" fill="none" aria-hidden="true">
+        <path d="M22 54H456" stroke="#8ca1bb" stroke-dasharray="4 6"/>
+        <path d="M24 54L57 82 78 72 116 126 141 110 180 169 202 158 230 202" stroke="#edf4ff" stroke-width="4" stroke-linejoin="round"/>
+        <path class="recovery" d="M230 202L272 148 294 164 356 98 377 114 448 54" pathLength="1" stroke-width="4" stroke-linejoin="round"/>
+        <g fill="#edf4ff"><circle cx="24" cy="54" r="6"/><circle cx="230" cy="202" r="6"/></g>
+        <g fill="#ffda84"><circle cx="448" cy="54" r="6"/><text x="448" y="34" text-anchor="end" data-rise>+?%</text></g>
+        <g fill="#edf4ff"><text x="22" y="34">€100</text><text x="230" y="237" text-anchor="middle">€80</text></g>
+      </svg>
+      <div class="challenge">
+        <h3 class="h2" id="loss-el">Από τα €100 στα €80.</h3>
+        <p id="gain-el">Πόσο πρέπει να ανέβει η μετοχή για να πάρεις πίσω τα €100;</p>
+        <div class="answers" role="group" aria-labelledby="loss-el gain-el">
+          <button type="button">+15%</button><button type="button">+20%</button><button type="button">+25%</button>
+        </div>
+        <p class="explain" role="status"></p>
+      </div>
       <div class="lesson-actions">
           <a class="btn btn--gold" href="#core-el">Πάρε το Core <span class="arr">→</span></a>
           <a class="free-link" href="#free-el">Ξεκίνα δωρεάν →</a>
@@ -1275,7 +1267,7 @@ window.SMTM = {
   </section>
   <dialog class="cinema" aria-label="Ο μέντοράς σου">
   <form method="dialog"><button aria-label="Κλείσιμο" type="submit">✕</button></form>
-  <video controls playsinline preload="none" poster="./assets/anestis-film.webp" lang="el" src="./assets/anestis.mp4?v=f1c988313167"></video>
+  <video controls playsinline preload="none" poster="./assets/anestis-film.webp" lang="el" src="./assets/anestis.mp4?v=59bd4f22bdf5"></video>
   <div class="movie-foot"><b>Ανέστης</b><a class="btn btn--gold" href="#core-el">Πάρε το Core <span class="arr">→</span></a></div>
 </dialog>
 
@@ -1574,9 +1566,9 @@ window.SMTM = {
 </div>
 
 </div><!-- /lang-el -->
-<script src="./assets/home.js?v=28e2005887bf"></script>
+<script src="./assets/home.js?v=1dc0f9ebc306"></script>
 <script src="./assets/nav.js?v=02b4dbd057f6"></script>
-<script src="./assets/guidance.js?v=b93988a358e4"></script>
+<script src="./assets/guidance.js?v=d768a2b6b517"></script>
 <script src="./assets/captions.js?v=c48601f15212"></script>
 <script src="./assets/folio.js?v=1d2a2c6eb510"></script>
 <script src="./assets/landscape.js?v=11930f69d5c2"></script>

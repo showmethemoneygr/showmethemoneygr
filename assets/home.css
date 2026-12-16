@@ -47,12 +47,19 @@
 .landscape,.panorama,.landscape canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .landscape{overflow:hidden;z-index:-1}
 .panorama{
-  background-image:var(--scene);background-size:100% 100%;background-repeat:no-repeat;
-  background-position:bottom center
+  background-image:var(--scene);background-size:100% auto;background-repeat:no-repeat;
+  background-position:bottom center;
+  top:auto;height:auto;aspect-ratio:var(--art-ratio,1374 / 569);
+  mask-image:linear-gradient(transparent,#000 5%)
+}
+[data-season=christmas]{--art-ratio:1942 / 809}
+:is([data-season=easter],[data-season=oxiday],[data-season=march25]){--art-ratio:1122 / 462}
+@media(min-width:901px){
+  .intro .opening{min-height:max(545px,41.67vw)}
+  .intro .problem{padding-block:clamp(42px,calc((100vh - max(590px,41.67vw) - 190px)/2),125px)}
 }
 @media(min-width:901px){
-  :is([data-season=weekend],[data-season=blackfriday],[data-season=autumn]) .panorama{width:118%;left:-9%}
-  [data-season=autumn] .panorama{width:127%;left:-19%}
+  [data-season=christmas] .panorama{background-image:url("./seasons/christmas-detail.webp")}
   :is([data-season=weekend],[data-season=blackfriday],[data-season=autumn],[data-season=newyear]) .headline h1{font-size:min(4.87vw,6.15rem)}
   :is([data-season=weekend],[data-season=newyear]) .headline .lede{max-width:min(39vw,32em)}
   .landscape::after{
@@ -99,7 +106,7 @@
   .headline h1{font-size:5.17vw}
 }
 @media(min-width:901px) and (max-width:1150px){
-  .panorama{height:88%;top:auto;mask-image:linear-gradient(transparent,black 12%)}
+
   .opening{min-height:545px;padding:35px 0 135px}
   .headline .lede{font-size:1rem}
   .buy{min-height:54px;font-size:1rem}
@@ -107,7 +114,7 @@
 @media(max-width:900px){
   :root{--nav-h:70px;--shell:89%}
   .opening{padding:52px 0 35vw}
-  .panorama{height:42vw;top:auto;background-size:100% 100%;mask-image:linear-gradient(transparent,#000 6%)}
+
   .headline{width:89%;margin:auto}
   .headline h1{font-size:min(8.7vw,4.55rem)}
   .headline .lede{max-width:32em;width:100%;font-size:1.06rem}
@@ -117,7 +124,7 @@
 @media(max-width:680px){
   :root{--nav-h:65px;--shell:90%}
   .opening{padding:45px 0 calc(48vw + 44px)}
-  .panorama{bottom:38px;height:47vw}
+  .panorama{bottom:38px}
   .headline{width:93%}
   .headline h1{font-size:9.65vw;line-height:1.14;letter-spacing:-.032em}
   .headline .lede{font-size:clamp(.96rem,4vw,1.08rem);max-width:34ch;line-height:1.5;margin-top:17px}
@@ -134,7 +141,7 @@
 
 @media(min-width:901px) and (max-aspect-ratio:1/1){
   .intro .opening{padding-bottom:36vw}
-  .intro .panorama{top:auto;height:42vw;mask-image:linear-gradient(transparent,#000 9%)}
+  .intro .panorama{mask-image:linear-gradient(transparent,#000 9%)}
   .intro .headline{width:80%}
 }
 
@@ -240,20 +247,27 @@ body:has(dialog[open]){overflow:hidden}
 .paging button[aria-pressed=true],.paging button:hover{color:var(--gold);text-decoration:underline;text-underline-offset:7px}
 .paging [data-move]{width:82px;display:grid;place-items:center;color:var(--gold)}
 [data-move="-1"] svg{transform:scaleX(-1)}
-.frame{position:relative}
-.frame img{width:100%;aspect-ratio:1.2;object-fit:cover;object-position:50% 22%}
-.frame-cap{position:absolute;inset:auto 0 0;padding:90px 26px 22px;background:linear-gradient(transparent,#010919ec);font-size:1rem}
-.syllabus{grid-template-columns:.85fr 1.15fr;row-gap:18px}
-.syllabus .frame{grid-row:span 2}
-.card{padding-block:21px}
-.card+.card{border-top:1px solid var(--hair)}
-.card .h3{font-size:clamp(1.3rem,1.9vw,1.6rem);font-weight:560}
-.card p{color:var(--dim);margin-top:9px}
+.syllabus{grid-template-columns:1fr 1fr;row-gap:14px;max-width:1110px}
+.rebound{grid-row:span 2;width:100%;font:600 24px var(--disp)}
+.recovery{stroke:#ffda84;stroke-dasharray:.026 .035;opacity:.55}
+.solved .recovery{opacity:1;stroke-dasharray:1;animation:recover .65s ease-out}
+@keyframes recover{from{stroke-dashoffset:1}}
+.challenge .h2{font-size:clamp(1.85rem,3vw,2.8rem)}
+.challenge p{font-size:1.14rem;margin-top:14px;line-height:1.45;text-wrap:pretty}
+.answers{display:flex;gap:10px;margin-top:22px}
+.answers button{flex:1;max-width:130px;min-height:52px;font-weight:600;border:1px solid var(--gold);color:var(--gold)}
+.answers button:is(:hover,:focus-visible){background:#233f63}
+.solved .answers button:last-child{background:var(--gold);color:var(--ink)}
+.solved .answers button[aria-pressed=true]:not(:last-child){border-color:#b2bfd0;color:#c6d2df;text-decoration:line-through}
+.challenge .explain{color:var(--gold-lt);min-height:3em;font-size:1rem}
 .lesson-actions{display:flex;align-items:center;gap:26px}
 @media(max-width:1040px){
   .deck{width:min(730px,78vw)}
   .course .sec-head,.syllabus{grid-template-columns:1fr;gap:28px;max-width:680px;margin-inline:auto}
-  .frame img{aspect-ratio:1.7}
+  .syllabus{text-align:center;gap:14px}
+  .rebound{grid-row:auto;max-width:410px;margin:auto}
+  .syllabus .lesson-actions,.answers{justify-content:center}
+  .challenge p{text-wrap:balance}
 }
 @media(max-width:720px){
   .deck{width:min(84%,430px);margin:32px auto 22px}

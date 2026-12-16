@@ -175,7 +175,8 @@
         var pricing=sticky.parentElement.querySelector('[data-pricing-sec]').getBoundingClientRect();
         var closing=sticky.parentElement.querySelector('.final').getBoundingClientRect();
         var chart=sticky.parentElement.querySelector(".model").getBoundingClientRect();
-        show=(chart.top>innerHeight || chart.bottom<0) && (pricing.top>innerHeight || pricing.bottom<0) && closing.top>innerHeight;
+        const practice=sticky.parentElement.querySelector('.syllabus').getBoundingClientRect();
+        show=[practice,chart,pricing].every(rect=>rect.top>innerHeight || rect.bottom<0) && closing.top>innerHeight;
       }
       sticky.classList.toggle('show',show);
     });
