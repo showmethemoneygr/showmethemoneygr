@@ -136,7 +136,11 @@
   }
   var targetLang=location.hash.match(/-(el|en)$/);
   if(targetLang)setLang(targetLang[1]);
-  else try{if(sessionStorage.getItem('smtm-lang')==='en')setLang('en')}catch(e){}
+  else if(document.referrer.startsWith(location.origin+'/')){
+    try{if(sessionStorage.getItem('smtm-lang')==='en')setLang('en')}catch(e){}
+  }else{
+    try{sessionStorage.removeItem('smtm-lang')}catch(e){}
+  }
   addEventListener('hashchange',function(){
     const lang=location.hash.match(/-(el|en)$/)?.[1];
     if (!lang || lang===document.documentElement.lang) return;
@@ -333,19 +337,12 @@
   };
   const tables = [...document.querySelectorAll('[data-quiz]')].map(table => ({
     table, lang:table.dataset.quiz,
-    experience:table.querySelector('[data-experience]'),
-    concern:table.querySelector('[data-concern]'),
     response:table.querySelector('.reply'),
     faq:table.querySelector('.faq'),
     rows:[...table.querySelectorAll('details')]
   }));
-  function respond(level, concern, animate=true) {
-    for (const {table, lang, experience, response, faq, rows, concern:choice} of tables) {
-      experience.value=level;
-      choice.value=concern;
-      table.querySelectorAll('[data-s2]').forEach(button=>{
-        button.setAttribute('aria-pressed', String(button.dataset.s2===concern));
-      });
+  function respond(level, concern) {
+    for (const {lang, response, faq, rows} of tables) {
       const data=QUIZ_DATA[lang];
       const result=data.combos[level+':'+concern];
       response.querySelector('[data-q-ans]').textContent=result.ans;
@@ -366,7 +363,7 @@
       cta.textContent=result.tier==='free'?data.ctaFree:data.ctaCore;
       cta.href='#'+result.tier+'-'+lang;
 
-      // Preserve all six questions, placing the two closest matches first.
+      // Preserve all questions, placing the two closest matches first.
       const order=relatedQuestions[concern];
       const matches=order.map(id=>rows.find(row=>row.dataset.topic===id));
       for (const row of rows) {
@@ -375,57 +372,37 @@
         row.classList.remove('is-open','is-closing');
       }
       faq.append(...matches,...rows.filter(row=>!matches.includes(row)));
-      if (animate && response.offsetWidth) {
-        const top=response.getBoundingClientRect().top;
-        const header=table.closest('.lang').querySelector('.nav');
-        if (top<header.getBoundingClientRect().bottom || top>innerHeight-120) {
-          table.scrollIntoView({block:'start'});
-        }
-      }
-      if (animate && !reducedMotion.matches && response.offsetWidth) {
-        response.animate([{opacity:.3,transform:'translateY(6px)'},{opacity:1,transform:'none'}],
-                         {duration:270,easing:'ease-out'});
-      }
     }
   }
-  function stage(n,active){
+
+  let level;
+  function stage(n, active){
     for(const {table} of tables){
-      table.dataset.stage=n;
-      if(table===active){
-        const target=table.querySelector(n===3?'.reply':n===2?'[data-s2]':'.levels button');
-        target.tabIndex=0;
-        target.focus({preventScroll:true});
-        table.scrollIntoView({block:'start',behavior:reducedMotion.matches?'instant':'smooth'});
+      for(const panel of table.querySelectorAll('[data-step]')){
+        panel.hidden=Number(panel.dataset.step)!==n;
       }
     }
+    const panel=active.querySelector('[data-step="'+n+'"]');
+    panel.querySelector('[tabindex]').focus({preventScroll:true});
+    if(!reducedMotion.matches)panel.animate([{opacity:.45},{opacity:1}],{duration:230});
+    active.scrollIntoView({block:'start',behavior:reducedMotion.matches?'instant':'smooth'});
   }
-  for(const {table,experience,lang} of tables){
-    const levels=document.createElement('div');
-    levels.className='levels';
-    experience.parentElement.after(levels);
-    for(const option of experience.options){
-      const button=document.createElement('button');
-      button.textContent=option.textContent;
+  for(const {table} of tables){
+    table.querySelectorAll('[data-level]').forEach(button=>{
       button.onclick=()=>{
-        for(const item of tables)item.experience.value=option.value;
+        level=button.dataset.level;
         stage(2,table);
       };
-      levels.append(button);
-    }
-    const back=document.createElement('button');
-    back.className='quiz-reset back-level';
-    back.textContent=lang==='el'?'← Πίσω':'← Back';
-    back.onclick=()=>stage(1,table);
-    table.querySelector('.concerns').append(back);
+    });
+    table.querySelector('.back-level').onclick=()=>stage(1,table);
     table.querySelectorAll('[data-s2]').forEach(button=>{
       button.onclick=()=>{
-        respond(experience.value,button.dataset.s2,false);
+        respond(level,button.dataset.s2);
         stage(3,table);
       };
     });
     table.querySelector('[data-q-reset]').onclick=()=>stage(2,table);
   }
-  stage(1);
 
   const charts=[...document.querySelectorAll('.prices')];
   function compareWage(value) {

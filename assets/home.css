@@ -15,6 +15,28 @@
 .sec-head .lede{margin-top:24px}
 .free-link{text-decoration:underline;text-underline-offset:5px;font-size:1rem}
 
+/* The opening and its closing line share the first screen. Keep the
+   price chart below the fold at wide and zoomed-out viewport sizes. */
+.intro{
+  min-height:calc(100vh + 2px);min-height:calc(100lvh + 2px);
+  display:flex;flex-direction:column;background:var(--ink)
+}
+.intro .opening{flex:2 0 auto}
+.intro .problem{
+  flex:1 0 auto;display:grid;place-items:center;
+  padding:clamp(62px,7vw,125px) 4vw;
+}
+.problem .h2{
+  width:100%;margin:0;text-align:center;
+  font-size:clamp(2.5rem,4.6vw,4.8rem)
+}
+.problem .h2 span{white-space:nowrap}
+@media(max-width:900px){
+  .intro .opening{min-height:calc(100svh - var(--nav-h));display:grid;align-content:center}
+  .intro .problem{padding-block:60px}
+  .problem .h2 span{display:block}
+}
+
 /* The illustrations are drawn in a 12:5 ratio with a clear centre.
    On phones the entire horizon moves below the text. */
 .opening{
@@ -84,7 +106,7 @@
 }
 @media(max-width:900px){
   :root{--nav-h:70px;--shell:89%}
-  .opening{display:block;padding:52px 0 35vw;min-height:0}
+  .opening{padding:52px 0 35vw}
   .panorama{height:42vw;top:auto;background-size:100% 100%;mask-image:linear-gradient(transparent,#000 6%)}
   .headline{width:89%;margin:auto}
   .headline h1{font-size:min(8.7vw,4.55rem)}
@@ -108,6 +130,12 @@
   .landscape{background:linear-gradient(var(--sky) 60%,var(--ink))}
   .sec{padding-block:58px;scroll-margin-top:-3px}
   .h2{font-size:clamp(1.88rem,7.5vw,2.5rem)}
+}
+
+@media(min-width:901px) and (max-aspect-ratio:1/1){
+  .intro .opening{padding-bottom:36vw}
+  .intro .panorama{top:auto;height:42vw;mask-image:linear-gradient(transparent,#000 9%)}
+  .intro .headline{width:80%}
 }
 
 /* The drawn dial and the clock hands share the print's original proportions. */
@@ -161,7 +189,7 @@ body:has(dialog[open]){overflow:hidden}
 
 /* Course prospectus. The neighbouring leaves remain within the same perspective. */
 .course{background:var(--ink-2)}
-.course .sec-head,.problem .mani{
+.course .sec-head{
   display:grid;grid-template-columns:1.16fr 1fr;align-items:center;gap:7%
 }
 .course .sec-head .lede{margin:0}
@@ -224,7 +252,7 @@ body:has(dialog[open]){overflow:hidden}
 .lesson-actions{display:flex;align-items:center;gap:26px}
 @media(max-width:1040px){
   .deck{width:min(730px,78vw)}
-  .course .sec-head,.problem .mani,.syllabus{grid-template-columns:1fr;gap:28px;max-width:680px;margin-inline:auto}
+  .course .sec-head,.syllabus{grid-template-columns:1fr;gap:28px;max-width:680px;margin-inline:auto}
   .frame img{aspect-ratio:1.7}
 }
 @media(max-width:720px){
@@ -248,8 +276,6 @@ body:has(dialog[open]){overflow:hidden}
 
 /* The four bars share the same baseline and scale. Moving the gold rule
    compares a wage change with the increase in each price. */
-.problem .mani-lines{color:var(--dim);font-size:1.18rem}
-.problem .h2{font-size:clamp(2.5rem,4.6vw,4.8rem)}
 .reality{padding-top:0}
 .cost-sheet{
   color:#061f48;background:#eef6ff;padding:clamp(52px,5.3vw,92px) 0;
@@ -392,30 +418,18 @@ body:has(dialog[open]){overflow:hidden}
 /* The concern selector and its related questions share one panel. */
 .questions{background:var(--ink-2)}
 .questions .shell{width:min(1070px,var(--shell));display:block}
-.counsel{display:grid;grid-template-columns:37% 1fr;gap:8%;align-items:start;margin:60px auto 0;scroll-margin-top:30px}
-.concerns{position:sticky;top:108px}
-.concerns label,.faq .h3{
-  display:block;font:580 1.32rem/1.27 var(--disp);letter-spacing:-.02em;margin-bottom:18px
+.counsel{max-width:720px;margin:42px auto 0;scroll-margin-top:32px}
+.counsel h3{font:580 1.32rem/1.27 var(--disp);letter-spacing:-.02em}
+.counsel [data-step]:not(.responses){text-align:center}
+.choices-list{display:grid;margin:18px auto 24px}
+.choices-list button{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  text-align:left;border-bottom:1px solid var(--hair);padding:16px 8px;
+  font-size:1.08rem;font-weight:500;line-height:1.45;transition:color .24s
 }
-.select-wrap{position:relative;margin-bottom:36px}
-.select-wrap::after{
-  content:"";pointer-events:none;position:absolute;top:calc(50% - 8px);right:20px;
-  width:10px;height:10px;border-right:2px solid #0a2951;border-bottom:2px solid #0a2951;transform:rotate(45deg)
-}
-.select-wrap select{
-  font:500 1.04rem/1.4 var(--body);appearance:none;color:#071b3a;background:var(--ice);
-  width:100%;padding:14px 43px 14px 16px;cursor:pointer;border:0;border-radius:2px;text-overflow:ellipsis
-}
-.small-choice{display:none}
-.concern-list{display:grid}
-.concern-list button{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--hair);
-  min-height:56px;line-height:1.35;padding:12px 0;font-weight:500;text-align:left;transition:color .24s
-}
-.concern-list button span{font-size:1.22rem;opacity:0;transform:translateX(-12px);transition:opacity .25s,transform .38s}
-.concern-list button:is(:hover,[aria-pressed=true]){color:var(--gold)}
-.concern-list button:is(:hover,[aria-pressed=true]) span{opacity:1;transform:none}
-.responses{min-width:0}
+.choices-list button span{color:var(--gold);transition:transform .25s}
+.choices-list button:is(:hover,:focus-visible){color:var(--gold)}
+.choices-list button:is(:hover,:focus-visible) span{transform:translateX(5px)}
 .quiz-ans{font-size:1.11rem;line-height:1.65;text-wrap:pretty}
 .quiz-mod-line{font-size:1rem;color:var(--dim);margin:20px 0 24px}
 .quiz-mod-line b{font-weight:560}
@@ -428,18 +442,14 @@ body:has(dialog[open]){overflow:hidden}
 .faq summary:hover{background:none}
 .faq-a{padding-left:0;font-size:1.03rem}
 @media(max-width:960px){
-  .counsel{grid-template-columns:1fr;gap:24px;margin-top:38px;max-width:640px}
-  .concerns{position:static;min-width:0}
-  .concerns label{font-size:1.1rem;margin-bottom:10px}
-  .concern-list{display:none}
-  .small-choice{display:block;margin-bottom:0}
-  .select-wrap:first-of-type{margin-bottom:22px}
+  .counsel{margin-top:32px}
+  .counsel h3{font-size:1.15rem}
   .quiz-ans{font-size:1.03rem}
   .faq summary{font-size:1rem}
   .quiz-actions{gap:20px}
   .quiz-reset{min-height:32px}
 }
-@media(max-height:660px){.concerns{position:static}}
+
 
 
 @media(max-width:1040px){
@@ -558,10 +568,9 @@ body:has(dialog[open]){overflow:hidden}
 .year-dial{
   width:100%;position:relative;aspect-ratio:1;display:flex;flex-direction:column;
   align-items:center;justify-content:center;color:var(--gold-lt);container-type:inline-size;
-  background:radial-gradient(circle,#061734 0 48%,transparent 70%);--angle:360deg
+  background:radial-gradient(circle,#061734 0 48%,transparent 70%)
 }
 .year-dial svg{width:100%;height:100%;position:absolute;inset:0;transform:rotate(-90deg)}
-.year-dial .elapsed{mask-image:conic-gradient(from 90deg,#000 var(--angle),transparent var(--angle))}
 .year-figure{font:600 27cqw/1.1 var(--display);letter-spacing:-.04em}
 .day-unit{font-size:6cqw}
 .final .lede{max-width:54ch;margin:24px 0;color:#fbfdff}

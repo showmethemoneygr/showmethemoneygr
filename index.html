@@ -29,11 +29,11 @@
 <link rel="preload" href="./assets/fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./assets/fonts/commissioner-greek.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./assets/fonts/serif-display.ttf" as="font" type="font/ttf" crossorigin>
-<script src="./assets/calendar.js"></script>
-<link rel="stylesheet" href="./assets/site.css">
-<link rel="stylesheet" href="./assets/components.css">
-<link rel="stylesheet" href="./assets/home.css">
-<link rel="stylesheet" href="./assets/guidance.css">
+<script src="./assets/calendar.js?v=478f07c28759"></script>
+<link rel="stylesheet" href="./assets/site.css?v=edf8d2c84d66">
+<link rel="stylesheet" href="./assets/components.css?v=bc56d92a7986">
+<link rel="stylesheet" href="./assets/home.css?v=3b240b1ba5b5">
+<link rel="stylesheet" href="./assets/guidance.css?v=ebf8751f2bb5">
 
 <script type="application/ld+json">
 {
@@ -124,8 +124,7 @@ window.SMTM = {
   showReviews: false,
 
   /* --- ELITE SEATS ---
-     The real number of Elite seats taken, 0 to 10. The live check animates
-     this number. Update it as seats fill. */
+     Manually maintained occupancy, 0 to 10. Update as seats fill. */
   seatsTaken: 1,
 
   contactEmail: "info.showmethemoneygr@gmail.com"
@@ -158,6 +157,7 @@ window.SMTM = {
   </div>
 </header>
 <main>
+<div class="intro">
   <section class="opening" id="top-en">
     <div class="landscape" aria-hidden="true">
       <div class="panorama"></div>
@@ -177,8 +177,9 @@ window.SMTM = {
   </section>
 
 <section class="sec problem" id="truth-en" aria-label="The problem">
-  <h2 class="shell h2">You work. You pay. You die.</h2>
+  <h2 class="h2"><span>You work.</span> <span>You pay.</span> <span>You die.</span></h2>
 </section>
+</div>
 
 <section class="sec reality" id="agitate-en" aria-label="The reality">
   <div class="cost-sheet">
@@ -242,7 +243,7 @@ window.SMTM = {
         <div class="race">
           <div class="race-top">
             <div class="race-title">€10,000: Bank <span class="gold">vs</span> Market</div>
-            <div class="race-yr-wrap">Drag years → <b class="race-yr" aria-live="polite">+15</b></div>
+            <div class="race-yr-wrap">Drag years → <b class="race-yr" aria-live="polite">+0</b></div>
           </div>
           <div class="drag-hint"><input class="race-slider" type="range" min="0" max="30" step="1" value="0" aria-label="Years into the future"></div>
           <div class="race-cols">
@@ -554,7 +555,7 @@ window.SMTM = {
   </section>
   <dialog class="cinema" aria-label="Your Mentor">
   <form method="dialog"><button aria-label="Close" type="submit">✕</button></form>
-  <video controls playsinline preload="none" poster="./assets/anestis-film.webp" lang="el" src="./assets/anestis.mp4"></video>
+  <video controls playsinline preload="none" poster="./assets/anestis-film.webp" lang="el" src="./assets/anestis.mp4?v=f1c988313167"></video>
   <div class="movie-foot"><b>Anestis</b><a class="btn btn--gold" href="#core-en">Join Core <span class="arr">→</span></a></div>
 </dialog>
 
@@ -747,35 +748,27 @@ window.SMTM = {
       <p class="lede">Tell me where you’re starting from and what’s holding you back.</p>
     </div></div>
     <div class="counsel" data-quiz="en">
-      <div class="concerns">
-        <label for="experience-en">Where are you right now?</label>
-        <div class="select-wrap">
-          <select id="experience-en" data-experience>
-              <option value="zero">Zero experience</option>
-              <option value="tried">Tried before, no system</option>
-              <option value="active">Already investing</option>
-          </select>
-        </div>
-        <label id="worry-label-en" for="worry-en">What holds you back most?</label>
-        <div class="select-wrap small-choice">
-          <select id="worry-en" data-concern>
-              <option value="time">No time</option>
-              <option value="budget">Small starting budget</option>
-              <option value="fear">Afraid of losing money</option>
-              <option value="youtube">I already watch YouTube</option>
-              <option value="free">Want to see it free first</option>
-          </select>
-        </div>
-        <div class="concern-list" role="group" aria-labelledby="worry-label-en">
-              <button type="button" data-s2="time" aria-pressed="true" aria-controls="answer-en">No time<span aria-hidden="true">→</span></button>
-              <button type="button" data-s2="budget" aria-pressed="false" aria-controls="answer-en">Small starting budget<span aria-hidden="true">→</span></button>
-              <button type="button" data-s2="fear" aria-pressed="false" aria-controls="answer-en">Afraid of losing money<span aria-hidden="true">→</span></button>
-              <button type="button" data-s2="youtube" aria-pressed="false" aria-controls="answer-en">I already watch YouTube<span aria-hidden="true">→</span></button>
-              <button type="button" data-s2="free" aria-pressed="false" aria-controls="answer-en">Want to see it free first<span aria-hidden="true">→</span></button>
+      <div data-step="1">
+        <h3 id="question-1-en" tabindex="-1">Where are you right now?</h3>
+        <div class="choices-list" role="group" aria-labelledby="question-1-en">
+          <button type="button" data-level="zero">Zero experience<span aria-hidden="true">→</span></button>
+          <button type="button" data-level="tried">Tried before, no system<span aria-hidden="true">→</span></button>
+          <button type="button" data-level="active">Already investing<span aria-hidden="true">→</span></button>
         </div>
       </div>
-      <div class="responses">
-        <div class="reply" id="answer-en" aria-live="polite" aria-atomic="true">
+      <div data-step="2" hidden>
+        <h3 id="question-2-en" tabindex="-1">What holds you back most?</h3>
+        <div class="choices-list" role="group" aria-labelledby="question-2-en">
+          <button type="button" data-s2="time">No time<span aria-hidden="true">→</span></button>
+          <button type="button" data-s2="budget">Small starting budget<span aria-hidden="true">→</span></button>
+          <button type="button" data-s2="fear">Afraid of losing money<span aria-hidden="true">→</span></button>
+          <button type="button" data-s2="youtube">I already watch YouTube<span aria-hidden="true">→</span></button>
+          <button type="button" data-s2="free">Want to see it free first<span aria-hidden="true">→</span></button>
+        </div>
+        <button class="quiz-reset back-level" type="button">← Back</button>
+      </div>
+      <div class="responses" data-step="3" hidden>
+        <div class="reply" tabindex="-1" id="answer-en" aria-live="polite" aria-atomic="true">
           <p class="quiz-ans" data-q-ans></p>
           <p class="quiz-mod-line"><b>Start inside:</b> <span data-q-mods></span></p>
           <div class="quiz-actions">
@@ -805,7 +798,7 @@ window.SMTM = {
         <circle cx="200" cy="200" r="194" stroke-width="1"/>
         <circle cx="200" cy="200" r="187" stroke-width="2"/>
         <circle cx="200" cy="200" r="165" stroke-width="29" pathLength="365" stroke-dasharray=".45 .55" opacity=".27"/>
-        <circle class="elapsed" cx="200" cy="200" r="165" stroke-width="29" pathLength="365" stroke-dasharray=".45 .55"/>
+        <circle class="elapsed" cx="200" cy="200" r="165" stroke-width="8" pathLength="365" stroke-dasharray="365 365"/>
         <circle cx="200" cy="200" r="142" stroke-width="1"/>
         <circle cx="200" cy="200" r="136" stroke-width="1" opacity=".6"/>
       </svg>
@@ -884,6 +877,7 @@ window.SMTM = {
   </div>
 </header>
 <main>
+<div class="intro">
   <section class="opening" id="top-el">
     <div class="landscape" aria-hidden="true">
       <div class="panorama"></div>
@@ -903,8 +897,9 @@ window.SMTM = {
   </section>
 
 <section class="sec problem" id="truth-el" aria-label="Το πρόβλημα">
-  <h2 class="shell h2">Δουλεύεις. Πληρώνεις. Πεθαίνεις.</h2>
+  <h2 class="h2"><span>Δουλεύεις.</span> <span>Πληρώνεις.</span> <span>Πεθαίνεις.</span></h2>
 </section>
+</div>
 
 <section class="sec reality" id="agitate-el" aria-label="Η πραγματικότητα">
   <div class="cost-sheet">
@@ -968,7 +963,7 @@ window.SMTM = {
         <div class="race">
           <div class="race-top">
             <div class="race-title">€10.000: Τράπεζα <span class="gold">vs</span> Αγορά</div>
-            <div class="race-yr-wrap">Σύρε τα χρόνια → <b class="race-yr" aria-live="polite">+15</b></div>
+            <div class="race-yr-wrap">Σύρε τα χρόνια → <b class="race-yr" aria-live="polite">+0</b></div>
           </div>
           <div class="drag-hint"><input class="race-slider" type="range" min="0" max="30" step="1" value="0" aria-label="Χρόνια στο μέλλον"></div>
           <div class="race-cols">
@@ -1280,7 +1275,7 @@ window.SMTM = {
   </section>
   <dialog class="cinema" aria-label="Ο μέντοράς σου">
   <form method="dialog"><button aria-label="Κλείσιμο" type="submit">✕</button></form>
-  <video controls playsinline preload="none" poster="./assets/anestis-film.webp" lang="el" src="./assets/anestis.mp4"></video>
+  <video controls playsinline preload="none" poster="./assets/anestis-film.webp" lang="el" src="./assets/anestis.mp4?v=f1c988313167"></video>
   <div class="movie-foot"><b>Ανέστης</b><a class="btn btn--gold" href="#core-el">Πάρε το Core <span class="arr">→</span></a></div>
 </dialog>
 
@@ -1473,35 +1468,27 @@ window.SMTM = {
       <p class="lede">Πες μου πού βρίσκεσαι και τι σε κρατάει πίσω.</p>
     </div></div>
     <div class="counsel" data-quiz="el">
-      <div class="concerns">
-        <label for="experience-el">Πού βρίσκεσαι σήμερα;</label>
-        <div class="select-wrap">
-          <select id="experience-el" data-experience>
-              <option value="zero">Μηδέν εμπειρία</option>
-              <option value="tried">Έχω δοκιμάσει, χωρίς σύστημα</option>
-              <option value="active">Επενδύω ήδη στο ΧΑ</option>
-          </select>
-        </div>
-        <label id="worry-label-el" for="worry-el">Τι σε κρατάει πίσω περισσότερο;</label>
-        <div class="select-wrap small-choice">
-          <select id="worry-el" data-concern>
-              <option value="time">Δεν έχω χρόνο</option>
-              <option value="budget">Μικρό ποσό για αρχή</option>
-              <option value="fear">Φοβάμαι μήπως χάσω</option>
-              <option value="youtube">Βλέπω ήδη YouTube</option>
-              <option value="free">Θέλω να δω δωρεάν πρώτα</option>
-          </select>
-        </div>
-        <div class="concern-list" role="group" aria-labelledby="worry-label-el">
-              <button type="button" data-s2="time" aria-pressed="true" aria-controls="answer-el">Δεν έχω χρόνο<span aria-hidden="true">→</span></button>
-              <button type="button" data-s2="budget" aria-pressed="false" aria-controls="answer-el">Μικρό ποσό για αρχή<span aria-hidden="true">→</span></button>
-              <button type="button" data-s2="fear" aria-pressed="false" aria-controls="answer-el">Φοβάμαι μήπως χάσω<span aria-hidden="true">→</span></button>
-              <button type="button" data-s2="youtube" aria-pressed="false" aria-controls="answer-el">Βλέπω ήδη YouTube<span aria-hidden="true">→</span></button>
-              <button type="button" data-s2="free" aria-pressed="false" aria-controls="answer-el">Θέλω να δω δωρεάν πρώτα<span aria-hidden="true">→</span></button>
+      <div data-step="1">
+        <h3 id="question-1-el" tabindex="-1">Πού βρίσκεσαι σήμερα;</h3>
+        <div class="choices-list" role="group" aria-labelledby="question-1-el">
+          <button type="button" data-level="zero">Μηδέν εμπειρία<span aria-hidden="true">→</span></button>
+          <button type="button" data-level="tried">Έχω δοκιμάσει, χωρίς σύστημα<span aria-hidden="true">→</span></button>
+          <button type="button" data-level="active">Επενδύω ήδη στο ΧΑ<span aria-hidden="true">→</span></button>
         </div>
       </div>
-      <div class="responses">
-        <div class="reply" id="answer-el" aria-live="polite" aria-atomic="true">
+      <div data-step="2" hidden>
+        <h3 id="question-2-el" tabindex="-1">Τι σε κρατάει πίσω περισσότερο;</h3>
+        <div class="choices-list" role="group" aria-labelledby="question-2-el">
+          <button type="button" data-s2="time">Δεν έχω χρόνο<span aria-hidden="true">→</span></button>
+          <button type="button" data-s2="budget">Μικρό ποσό για αρχή<span aria-hidden="true">→</span></button>
+          <button type="button" data-s2="fear">Φοβάμαι μήπως χάσω<span aria-hidden="true">→</span></button>
+          <button type="button" data-s2="youtube">Βλέπω ήδη YouTube<span aria-hidden="true">→</span></button>
+          <button type="button" data-s2="free">Θέλω να δω δωρεάν πρώτα<span aria-hidden="true">→</span></button>
+        </div>
+        <button class="quiz-reset back-level" type="button">← Πίσω</button>
+      </div>
+      <div class="responses" data-step="3" hidden>
+        <div class="reply" tabindex="-1" id="answer-el" aria-live="polite" aria-atomic="true">
           <p class="quiz-ans" data-q-ans></p>
           <p class="quiz-mod-line"><b>Ξεκίνα από:</b> <span data-q-mods></span></p>
           <div class="quiz-actions">
@@ -1531,7 +1518,7 @@ window.SMTM = {
         <circle cx="200" cy="200" r="194" stroke-width="1"/>
         <circle cx="200" cy="200" r="187" stroke-width="2"/>
         <circle cx="200" cy="200" r="165" stroke-width="29" pathLength="365" stroke-dasharray=".45 .55" opacity=".27"/>
-        <circle class="elapsed" cx="200" cy="200" r="165" stroke-width="29" pathLength="365" stroke-dasharray=".45 .55"/>
+        <circle class="elapsed" cx="200" cy="200" r="165" stroke-width="8" pathLength="365" stroke-dasharray="365 365"/>
         <circle cx="200" cy="200" r="142" stroke-width="1"/>
         <circle cx="200" cy="200" r="136" stroke-width="1" opacity=".6"/>
       </svg>
@@ -1587,11 +1574,11 @@ window.SMTM = {
 </div>
 
 </div><!-- /lang-el -->
-<script src="./assets/home.js"></script>
-<script src="./assets/nav.js"></script>
-<script src="./assets/guidance.js"></script>
-<script src="./assets/captions.js"></script>
-<script src="./assets/folio.js"></script>
-<script src="./assets/landscape.js"></script>
+<script src="./assets/home.js?v=28e2005887bf"></script>
+<script src="./assets/nav.js?v=02b4dbd057f6"></script>
+<script src="./assets/guidance.js?v=b93988a358e4"></script>
+<script src="./assets/captions.js?v=c48601f15212"></script>
+<script src="./assets/folio.js?v=1d2a2c6eb510"></script>
+<script src="./assets/landscape.js?v=11930f69d5c2"></script>
 </body>
 </html>
