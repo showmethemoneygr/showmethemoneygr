@@ -1,0 +1,128 @@
+/* Shared header and language controls for standalone pages */
+.wrap{display:flex;flex-direction:column;min-height:100dvh}
+.top,.wrap footer{
+  display:flex;align-items:center;justify-content:space-between;padding-inline:max(6%,(100% - 1240px) / 2);
+  background:var(--ink);color:var(--bone)
+}
+.top{height:var(--nav-h)}
+.lang-switch{display:flex;gap:6px}
+.langbtn{min-height:40px;padding:0 10px;font-weight:500;font-size:.95rem;color:var(--dim)}
+.langbtn:hover,.langbtn[aria-pressed=true]{color:var(--gold)}
+.langbtn[aria-pressed=true]{text-decoration:underline;text-underline-offset:6px}
+body.el .lang-el,body.en .lang-en{display:block}
+body.el .sub-en,body.en .sub-el{display:none}
+.wrap footer{margin-top:auto;padding-block:36px;gap:24px;flex-wrap:wrap}
+.foot-in{font-size:.93rem;color:var(--dim);flex-wrap:wrap;gap:1rem 2rem}
+body.el .foot-in.lang-el,body.en .foot-in.lang-en{display:flex}
+.foot-links{gap:12px 22px}
+.crumbs{font-size:.94rem;color:#546479;padding:38px 0}
+.crumbs a{color:#1356a2}
+.crumbs a:hover{text-decoration:underline}
+.crumbs span:first-of-type{margin-inline:7px}
+.wrap h1,.hero-lite .h1{font-family:var(--display);font-size:clamp(2.4rem,4.1vw,3.8rem);font-weight:600;line-height:1.14;letter-spacing:-.035em}
+.wrap h2,.trow h2{font-size:clamp(1.42rem,2.35vw,1.95rem);letter-spacing:-.02em;font-weight:600;line-height:1.23}
+.wrap .note{font-size:.95rem;line-height:1.6}
+.wrap .btn{min-height:50px}
+
+/* Article and policies */
+.legal,.letter{background:#fafbfc;color:#142440}
+.legal>.lang,.letter>.crumbs,.letter article{width:min(88%,1120px);margin-inline:auto}
+.legal>.lang{max-width:790px}
+.legal>div.lang,.letter article{padding-bottom:84px;line-height:1.78;font-size:clamp(1.06rem,1.4vw,1.16rem)}
+.legal h2,.letter h2{margin:2em 0 .65em}
+.legal ul,.letter ul{padding-left:1.4rem;margin-top:1rem}
+.legal li,.letter li{margin:.52em 0}
+.legal li::marker,.letter li::marker{color:#0d519a}
+.legal p a,.legal li a,.letter p a:not(.btn){color:#0c55aa;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.legal .upd,.letter .credit,.letter .note{color:#485870}
+.legal .upd{margin:14px 0 36px}
+.legal .box{padding:22px 0;border-block:1px solid #c6d1df}
+.fill{background:#fff0c5}
+.letter article>*:not(.letter-intro){margin-inline:auto;max-width:735px}
+.letter-intro{display:grid;grid-template-columns:1.28fr 1fr;align-items:center;gap:6%;margin-bottom:70px}
+.letter-intro img{width:100%;aspect-ratio:1;object-fit:cover}
+.letter .lede{color:#2c4260;font-size:clamp(1.19rem,1.73vw,1.43rem);line-height:1.5;margin-top:24px}
+.credit{font-size:.95rem}
+.letter .pull{font-family:var(--display);font-size:clamp(1.5rem,2.65vw,2.1rem);line-height:1.39;font-weight:530;letter-spacing:-.015em;margin-block:1.55em}
+.letter .cta{margin-block:64px 36px;background:#0a2141;color:var(--bone);padding:clamp(24px,4vw,48px)}
+.letter .cta h2{margin-top:0}
+.letter .sig{font:600 1.42rem var(--disp)}
+.letter .sig span{display:block;font:400 1rem var(--body);margin-top:5px}
+.letter .note{margin-top:30px}
+
+/* Tools */
+.navlinks a[aria-current=page]{color:var(--gold)}
+.hero-lite{
+  padding:calc(var(--nav-h) + clamp(56px,6vw,108px)) 0 80px;
+  position:relative;isolation:isolate
+}
+.hero-lite::before{
+  content:"";position:absolute;inset:var(--nav-h) 0 auto;height:clamp(320px,25vw,460px);z-index:-1;
+  background:linear-gradient(90deg,var(--ink) 6%,#050e1ee6 36%,#050e1e0a 82%),
+    linear-gradient(0deg,var(--ink) 0%,transparent 58%),
+    url("./seasons/athens.webp") right 60%/auto max(43vw,450px) no-repeat
+}
+.hero-lite .h1{font-size:clamp(2.5rem,5.5vw,5rem)}
+.hero-lite .lede{max-width:48ch;margin-top:25px}
+.tlist{margin:80px 0 50px}
+.trow{display:grid;grid-template-columns:10% 1fr 20%;align-items:baseline;gap:14px;border-top:1px solid var(--hair);padding:34px 0}
+.trow:last-child{border-bottom:1px solid var(--hair)}
+.tinfo p{max-width:62ch;color:var(--dim);margin-top:12px;font-size:1.065rem}
+.tnum{font:500 1.4rem var(--disp)}
+.tstat{justify-self:end;color:var(--gold-lt)}
+.actions,.cta-row{display:flex;flex-wrap:wrap;gap:16px}
+.foot .brand{color:var(--bone)}
+.disclaimer{border:0;border-top:1px solid var(--hair);padding:24px 0 0}
+
+/* After checkout */
+.welcome>.lang{width:min(88%,820px);margin-inline:auto}
+.welcome>.crumbs{color:var(--dim)}
+.welcome .crumbs a,.welcome .note a{color:var(--gold-lt)}
+.welcome .note a{overflow-wrap:anywhere;text-decoration:underline}
+.welcome>div.lang{padding-bottom:60px}
+.tick{display:none}
+.welcome .lede{margin-top:20px;font-size:1.23rem}
+.steps{list-style:none;counter-reset:step;margin:48px 0}
+.steps li{counter-increment:step;display:grid;grid-template-columns:60px 1fr;padding:22px 0;border-top:1px solid var(--hair)}
+.steps li:before{grid-row:1/3;content:counter(step,decimal-leading-zero);font:550 1.32rem var(--disp);color:var(--gold)}
+.steps li b{font:560 1.32rem/1.3 var(--disp)}
+.steps li span{grid-column:2;margin-top:6px;color:var(--dim)}
+.welcome .note{margin-top:30px;color:var(--dim)}
+
+/* Missing page */
+.missing main{
+  padding:10vh max(6%,(100% - 1240px) / 2);flex:1;display:flex;align-items:center;
+  background:linear-gradient(90deg,#050e1ef5 12%,#050e1e96 51%,transparent),url("./seasons/athens.webp") right center/cover
+}
+.missing h1{font-size:clamp(6rem,14vw,13rem)}
+.missing .msg{font-size:1.4rem;margin-block:18px 36px}
+.error-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@media(max-width:850px){
+  .letter-intro{grid-template-columns:1fr;gap:32px;margin-bottom:34px}
+  .letter-intro img{aspect-ratio:1.55;object-position:50% 24%}
+  .top,.wrap footer{padding-inline:5%}
+  .trow{grid-template-columns:50px 1fr}
+  .tstat{grid-column:2;justify-self:start}
+  .hero-lite .lede{max-width:58%}
+}
+@media(max-width:620px){
+  .langbtn{padding:0 6px;font-size:.85rem}
+  .top{gap:12px}
+  .wrap h1{font-size:2.18rem}
+  .crumbs{padding:26px 0 34px}
+  .trow{grid-template-columns:28px 1fr;gap:12px}
+  .tinfo p{font-size:1rem}
+  .tnum{font-size:1rem}
+  .steps li{grid-template-columns:45px 1fr}
+  .hero-lite::before{height:295px;background:linear-gradient(180deg,#050e1e8c 12%,var(--ink) 95%),url("./seasons/athens.webp") right 38%/cover no-repeat}
+  .hero-lite .lede{max-width:100%}
+  .hero-lite .h1{text-shadow:0 1px 10px #050e1e}
+  .tlist{margin:52px 0 32px}
+  .actions,.cta-row{display:grid}
+  .missing h1{font-size:6rem}
+  .missing .msg{font-size:1.12rem}
+  .missing main{background-position:80% 50%}
+  .foot-top{gap:18px}
+  .foot{padding-bottom:40px}
+}

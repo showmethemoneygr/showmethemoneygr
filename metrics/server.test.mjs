@@ -1,0 +1,52 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {randomUUID,createHmac} from 'node:crypto';
+import {setTimeout as delay} from 'node:timers/promises';
+import {fileURLToPath} from 'node:url';
+
+test('private reporting and signed attribution',async t=>{
+ const dir=mkdtempSync(tmpdir()+'/smtm-');
+ const port=18000+Math.floor(Math.random()*26000);
+ const origin='http://127.0.0.1:'+port;
+ const token=randomUUID(),secret=randomUUID(),visit=randomUUID();
+ const service=spawn(process.execPath,[fileURLToPath(new URL('./server.mjs',import.meta.url))],{
+  env:{...process.env,SMTM_DIR:dir,SMTM_ADMIN_TOKEN:token,LEMON_WEBHOOK_SECRET:secret,PORT:String(port),SITE_ORIGIN:origin}
+ });
+ t.after(()=>{service.kill();rmSync(dir,{recursive:true,force:true})});
+ const api=origin+'/insights/';
+ for(let i=0;i<60;i++){
+  try{if((await fetch(api)).ok)break}catch{}
+  await delay(50);
+ }
+ assert.equal(service.exitCode,null);
+ assert.equal((await fetch(api+'report')).status,401);
+ assert.equal((await fetch(origin+'/metrics.sqlite')).status,404);
+ assert.match(await (await fetch(origin)).text(),/measure\.js/);
+ assert.equal((await fetch(origin+'/assets/fonts/serif-display.ttf')).headers.get('content-type'),'font/ttf');
+ const stats=async()=> (await fetch(api+'report',{headers:{Authorization:'Bearer '+token}})).json();
+ const send=(events,source=origin)=>fetch(api+'events',{method:'POST',headers:{Origin:source,'Content-Type':'application/json'},body:JSON.stringify({visit,events})});
+ assert.equal((await send(['visit'],'https://example.org')).status,403);
+ assert.equal((await send(['paid'])).status,400);
+ assert.equal((await send(['visit','map.3','checkout','checkout'])).status,204);
+ const order={meta:{event_name:'order_created',custom_data:{visit}},data:{id:'123',type:'orders',attributes:{status:'paid',test_mode:true}}};
+ function notify(key=secret){
+  const body=JSON.stringify(order);
+  return fetch(api+'lemon',{method:'POST',body,headers:{'X-Signature':createHmac('sha256',key).update(body).digest('hex')}});
+ }
+ assert.equal((await notify('wrong')).status,401);
+ await notify();
+ assert.equal((await stats()).orders,0);
+ order.data.attributes.test_mode=false;
+ order.meta.custom_data.visit=randomUUID();
+ await notify();
+ assert.equal((await stats()).orders,0);
+ order.meta.custom_data.visit=visit;
+ await notify();await notify();
+ const report=await stats();
+ assert.equal(report.orders,1);
+ assert.deepEqual(report.rows.find(r=>r.event==='map.3'),{event:'map.3',visits:1,clicks:1,paid:1});
+ assert.ok(!JSON.stringify(report).includes(visit));
+});

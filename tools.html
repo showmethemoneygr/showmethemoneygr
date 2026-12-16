@@ -2,119 +2,16 @@
 <html lang="el">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#070C16">
+<meta name="theme-color" content="#050e1e">
 <title>Εργαλεία ΧΑ | ShowMeTheMoney.gr</title>
 <meta name="description" content="Υπολογιστής προμηθειών, μεγέθους θέσης και μερισμάτων για το Χρηματιστήριο Αθηνών.">
 <link rel="canonical" href="https://showmethemoney.gr/tools.html">
 <link rel="icon" href="./logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..112,400..900&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --ink:#070C16;--ink-2:#0A1120;--surface:rgba(255,255,255,.028);--surface-2:rgba(255,255,255,.055);
-  --hair:rgba(255,255,255,.09);--hair-gold:rgba(201,162,75,.28);--gold:#C9A24B;--gold-lt:#E9D096;
-  --bone:#F2EEE6;--dim:#A7B4C6;--dimmer:#75839A;--shell:min(1340px,92vw);--r:10px;
-  --disp:"Archivo","Helvetica Neue",sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
-  --ease:cubic-bezier(.22,.61,.36,1);--ease-out:cubic-bezier(.16,1,.3,1)
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{background:var(--ink);color:var(--bone);font-family:var(--body);font-size:17px;line-height:1.68;
-  min-height:100svh;display:flex;flex-direction:column;overflow-x:clip;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-::selection{background:var(--gold);color:#12100A}
-:focus-visible{outline:2px solid var(--gold-lt);outline-offset:4px;border-radius:2px}
-.lang{display:none}
-body.en>.lang-en{display:flex;flex-direction:column;min-height:100svh}
-body.el>.lang-el{display:flex;flex-direction:column;min-height:100svh}
-.shell{width:var(--shell);margin-inline:auto}
-
-/* exact navbar match with index.html */
-.nav{position:sticky;top:0;z-index:80;background:rgba(7,12,22,.9);backdrop-filter:blur(18px) saturate(1.3);border-bottom:1px solid var(--hair)}
-.nav-in{display:flex;align-items:center;gap:1.8rem;padding:.92rem 0}
-.brand{display:flex;align-items:center;gap:.78rem;margin-right:auto}
-.brand-disc{width:42px;height:42px;display:grid;place-items:center;flex:none;transition:transform .3s var(--ease-out)}
-.brand:hover .brand-disc{transform:scale(1.05)}
-.brand-disc img{width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(0,0,0,.55))}
-.brand-txt{font-family:var(--disp);font-weight:800;font-stretch:82%;text-transform:uppercase;font-size:.94rem;line-height:1;letter-spacing:.015em;white-space:nowrap}
-.brand-txt span{display:block;font-family:var(--mono);font-weight:400;font-size:.55rem;letter-spacing:.26em;color:var(--gold);margin-top:.32rem}
-.navlinks{display:flex;align-items:center;gap:clamp(1.15rem,1.75vw,1.9rem)}
-.navlinks a{color:var(--dim);font-size:.77rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;
-  position:relative;padding:.25rem 0;transition:color .22s var(--ease)}
-.navlinks a.active,.navlinks a:hover{color:var(--gold-lt)}
-.navlinks a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1.5px;background:var(--gold);
-  transform:scaleX(0);transform-origin:0 50%;transition:transform .28s var(--ease-out)}
-.navlinks a.active::after,.navlinks a:hover::after{transform:scaleX(1)}
-@media(max-width:1180px){.navlinks{display:none}}
-.lang-btn{font-family:var(--mono);min-height:40px;font-size:.7rem;letter-spacing:.12em;color:var(--dim);
-  border:1px solid var(--hair);border-radius:99px;padding:.5rem .85rem;transition:color .22s,border-color .22s}
-.lang-btn:hover{color:var(--gold-lt);border-color:var(--hair-gold)}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
-  font-family:var(--disp);font-weight:800;font-stretch:92%;text-transform:uppercase;
-  font-size:.87rem;letter-spacing:.045em;line-height:1;padding:1.05rem 1.7rem;border-radius:var(--r);border:1px solid transparent;
-  transition:transform .28s var(--ease-out),box-shadow .28s var(--ease-out),background .25s,color .25s,border-color .25s}
-.btn--gold{background:linear-gradient(180deg,var(--gold-lt),var(--gold)) border-box;color:#14110A;
-  box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 14px 34px -16px rgba(201,162,75,.85)}
-.btn--gold:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.42) inset,0 20px 42px -14px rgba(201,162,75,.92)}
-.btn--ghost{border:1px solid var(--hair);color:var(--bone);background:var(--surface)}
-.btn--ghost:hover{transform:translateY(-2px);border-color:var(--hair-gold);color:var(--gold-lt);background:var(--surface-2)}
-.btn--sm{padding:.72rem 1.15rem;font-size:.78rem;min-height:40px;white-space:nowrap}
-
-@media(max-width:560px){
-  .nav-in{gap:.6rem}
-  .brand-disc,.brand-disc img{width:36px;height:36px}
-  .brand-txt{font-size:.72rem;letter-spacing:0}
-  .brand-txt span{font-size:.46rem;letter-spacing:.18em;margin-top:.22rem}
-  .lang-btn{padding:.45rem .62rem;font-size:.62rem}
-  .nav .btn--sm{padding:.62rem .8rem;font-size:.68rem;letter-spacing:.03em}
-}
-@media(max-width:400px){.brand-txt{display:none}.nav .btn--sm{font-size:.7rem}}
-
-/* editorial tools layout matching index.html */
-.hero-lite{position:relative;padding:clamp(4rem,8vw,6.8rem) 0 clamp(4rem,8vw,6.8rem);flex:1}
-.hero-lite::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse 62% 50% at 50% 24%,rgba(201,162,75,.075) 0%,transparent 70%)}
-.hero-lite>.shell{position:relative;z-index:1}
-.eyebrow{font-family:var(--mono);font-size:.66rem;letter-spacing:.19em;text-transform:uppercase;color:var(--dimmer);display:block;margin-bottom:1.1rem}
-.h1{font-family:var(--disp);font-weight:800;font-stretch:88%;text-transform:uppercase;
-  font-size:clamp(2.1rem,4.6vw,3.75rem);line-height:1.03;letter-spacing:.004em;color:var(--bone);max-width:18ch;margin-bottom:1.25rem}
-.gold{color:var(--gold)}
-.lede{font-size:clamp(1rem,1.15vw,1.1rem);color:var(--dim);max-width:56ch;line-height:1.75}
-
-/* hairline list matching .mods aesthetic */
-.tlist{margin-top:clamp(2.8rem,5vw,4rem);border-top:1px solid var(--hair);max-width:980px}
-.trow{display:grid;grid-template-columns:64px 1fr auto;gap:1.5rem;align-items:baseline;padding:1.85rem .5rem;border-bottom:1px solid var(--hair)}
-.tnum{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;color:var(--gold)}
-.tinfo h2{font-family:var(--disp);font-weight:800;font-stretch:92%;text-transform:uppercase;font-size:clamp(1.06rem,1.7vw,1.32rem);color:var(--bone);margin-bottom:.38rem}
-.tinfo p{font-size:.96rem;color:var(--dim);line-height:1.65;max-width:62ch}
-.tstat{font-family:var(--mono);font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dimmer);white-space:nowrap}
-@media(max-width:720px){
-  .trow{grid-template-columns:1fr;gap:.55rem;padding:1.5rem .25rem}
-  .tstat{margin-top:.25rem}
-}
-
-.actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:2.8rem}
-@media(max-width:520px){.actions .btn{width:100%}}
-
-/* matching footer */
-.foot{border-top:1px solid var(--hair);padding:3.2rem 0;font-size:.86rem;color:var(--dimmer)}
-.foot-top{display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between;align-items:center;margin-bottom:1.8rem}
-.foot-links{display:flex;flex-wrap:wrap;gap:1.7rem}
-.foot-links a{transition:color .22s}
-.foot-links a:hover{color:var(--gold-lt)}
-.foot-socials{display:flex;align-items:center;gap:.6rem}
-.soc-link{width:38px;height:38px;border-radius:50%;border:1px solid var(--hair);background:var(--surface);
-  display:grid;place-items:center;color:var(--dim);transition:color .22s var(--ease),border-color .22s var(--ease),background .22s,transform .22s var(--ease-out)}
-.soc-link:hover{color:var(--gold-lt);border-color:var(--hair-gold);background:var(--surface-2);transform:translateY(-2px)}
-.disclaimer{border:1px solid var(--hair);border-radius:var(--r);padding:1.35rem 1.5rem;font-size:.79rem;line-height:1.65}
-.disclaimer p+p{margin-top:.65rem}
-</style>
+<link rel="stylesheet" href="./assets/site.css">
+<link rel="stylesheet" href="./assets/pages.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
  {"@type":"ListItem","position":1,"name":"Αρχική","item":"https://showmethemoney.gr/"},
@@ -128,25 +25,26 @@ body.el>.lang-el{display:flex;flex-direction:column;min-height:100svh}
 <header class="nav">
   <div class="shell nav-in">
     <a class="brand" href="./index.html#top-el">
-      <span class="brand-disc"><img src="./logo.png" alt="Show Me The Money" width="42" height="42"></span>
-      <span class="brand-txt">Show Me The Money<span>ΧΑ GR</span></span>
+      <span class="brand-disc"><img src="./logo.png" width="48" height="48" alt="Show Me The Money"></span>
+      <span class="brand-txt">Show Me The <b>Money</b><span>ΧΑ GR</span></span>
     </a>
-    <nav class="navlinks">
+    <button class="menu-toggle" aria-controls="nav-el" aria-expanded="false" aria-label="Μενού" type="button"><span></span><span></span></button>
+    <nav class="navlinks" id="nav-el">
       <a href="./index.html#truth-el">ΤΟ ΠΡΟΒΛΗΜΑ</a>
       <a href="./index.html#curriculum-el">ΤΟ ΣΥΣΤΗΜΑ</a>
       <a href="./index.html#anestis-el">Ο ΜΕΝΤΟΡΑΣ</a>
-      <a class="active" href="./tools.html">ΕΡΓΑΛΕΙΑ</a>
+      <a aria-current="page" href="./tools.html">ΕΡΓΑΛΕΙΑ</a>
       <a href="./index.html#pricing-el">ΕΓΓΡΑΦΗ</a>
       <a href="./index.html#faq-el">ΕΡΩΤΗΣΕΙΣ</a>
+      <a class="menu-free" href="./index.html#free-el">ΞΕΚΙΝΑ ΔΩΡΕΑΝ</a>
     </nav>
-    <button class="lang-btn" data-setlang="en">EN</button>
-    <a class="btn btn--gold btn--sm" href="./index.html#pricing-el">ΞΕΚΙΝΑ ΔΩΡΕΑΝ</a>
+    <button class="lang-btn" data-setlang="en"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20Z"/></svg>EN</button>
+    <a class="btn btn--gold btn--sm" href="./index.html#core-el">Πάρε το Core <span class="arr">→</span></a>
   </div>
 </header>
 
-<main class="hero-lite">
+<main class="hero-lite" aria-label="Εργαλεία">
   <div class="shell">
-    <span class="eyebrow">Εργαλεία</span>
     <h1 class="h1">Εργαλεία για το <span class="gold">ΧΑ.</span></h1>
     <p class="lede">Τα ετοιμάζουμε για τα μέλη της κοινότητας. Μόλις ανοίξουν, θα μπουν σε αυτή τη σελίδα.</p>
 
@@ -180,7 +78,7 @@ body.el>.lang-el{display:flex;flex-direction:column;min-height:100svh}
     </div>
 
     <div class="actions">
-      <a class="btn btn--gold" href="./index.html#pricing-el">Μπες δωρεάν →</a>
+      <a class="btn btn--gold" href="./index.html#free-el">Μπες δωρεάν →</a>
       <a class="btn btn--ghost" href="./index.html">← Πίσω στην αρχική</a>
     </div>
   </div>
@@ -191,7 +89,7 @@ body.el>.lang-el{display:flex;flex-direction:column;min-height:100svh}
     <div class="foot-top">
       <a class="brand" href="./index.html#top-el">
         <span class="brand-disc"><img src="./logo.png" alt=""></span>
-        <span class="brand-txt">Show Me The Money<span>ΧΑ GR</span></span>
+        <span class="brand-txt">Show Me The <b>Money</b><span>ΧΑ GR</span></span>
       </a>
       <nav class="foot-links">
         <a href="./index.html">Αρχική</a><a href="./index.html#curriculum-el">Το Σύστημα</a><a href="./index.html#pricing-el">Εγγραφή</a>
@@ -222,25 +120,26 @@ body.el>.lang-el{display:flex;flex-direction:column;min-height:100svh}
 <header class="nav">
   <div class="shell nav-in">
     <a class="brand" href="./index.html#top-en">
-      <span class="brand-disc"><img src="./logo.png" alt="Show Me The Money" width="42" height="42"></span>
-      <span class="brand-txt">Show Me The Money<span>ATHEX GR</span></span>
+      <span class="brand-disc"><img src="./logo.png" width="48" height="48" alt="Show Me The Money"></span>
+      <span class="brand-txt">Show Me The <b>Money</b><span>ATHEX GR</span></span>
     </a>
-    <nav class="navlinks">
+    <button class="menu-toggle" aria-controls="nav-en" aria-expanded="false" aria-label="Menu" type="button"><span></span><span></span></button>
+    <nav class="navlinks" id="nav-en">
       <a href="./index.html#truth-en">THE PROBLEM</a>
       <a href="./index.html#curriculum-en">THE SYSTEM</a>
       <a href="./index.html#anestis-en">YOUR MENTOR</a>
-      <a class="active" href="./tools.html">TOOLS</a>
+      <a aria-current="page" href="./tools.html">TOOLS</a>
       <a href="./index.html#pricing-en">JOIN</a>
       <a href="./index.html#faq-en">FAQ</a>
+      <a class="menu-free" href="./index.html#free-en">START FREE</a>
     </nav>
-    <button class="lang-btn" data-setlang="el">ΕΛ</button>
-    <a class="btn btn--gold btn--sm" href="./index.html#pricing-en">START FREE</a>
+    <button class="lang-btn" data-setlang="el"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20Z"/></svg>ΕΛ</button>
+    <a class="btn btn--gold btn--sm" href="./index.html#core-en">Join Core <span class="arr">→</span></a>
   </div>
 </header>
 
-<main class="hero-lite">
+<main class="hero-lite" aria-label="Tools">
   <div class="shell">
-    <span class="eyebrow">Tools</span>
     <h1 class="h1">Tools for the <span class="gold">ATHEX.</span></h1>
     <p class="lede">We are building these for members inside the community first. Once they open, they live here.</p>
 
@@ -274,7 +173,7 @@ body.el>.lang-el{display:flex;flex-direction:column;min-height:100svh}
     </div>
 
     <div class="actions">
-      <a class="btn btn--gold" href="./index.html#pricing-en">Join free →</a>
+      <a class="btn btn--gold" href="./index.html#free-en">Join free →</a>
       <a class="btn btn--ghost" href="./index.html">← Back to home</a>
     </div>
   </div>
@@ -285,7 +184,7 @@ body.el>.lang-el{display:flex;flex-direction:column;min-height:100svh}
     <div class="foot-top">
       <a class="brand" href="./index.html#top-en">
         <span class="brand-disc"><img src="./logo.png" alt=""></span>
-        <span class="brand-txt">Show Me The Money<span>ATHEX GR</span></span>
+        <span class="brand-txt">Show Me The <b>Money</b><span>ATHEX GR</span></span>
       </a>
       <nav class="foot-links">
         <a href="./index.html">Home</a><a href="./index.html#curriculum-en">The System</a><a href="./index.html#pricing-en">Join</a>
@@ -332,5 +231,6 @@ body.el>.lang-el{display:flex;flex-direction:column;min-height:100svh}
   document.querySelectorAll('.yr').forEach(function(y){y.textContent=new Date().getFullYear()});
 })();
 </script>
+<script src="./assets/nav.js"></script>
 </body>
 </html>
