@@ -1,5 +1,5 @@
 // Indicative online order examples from the Module 3 calculator. Rates are percentages.
-const brokers = [
+export const brokers = [
   ['generic', 'Γρήγορη εκτίμηση', 'Quick estimate'],
   ['piraeus', 'Πειραιώς Securities', 'Piraeus Securities', .35, 5],
   ['eurobank', 'Eurobank Equities', 'Eurobank Equities', .35, 6,
@@ -75,7 +75,7 @@ export function numberFrom(text) {
   return Number(raw.replace(/[.,](?=\d{3}[.,])/g, '').replace(',', '.'));
 }
 
-function init() {
+function initFees() {
   const el = id => document.getElementById(id);
   const form = el('trade');
   const broker = el('broker');
@@ -86,7 +86,7 @@ function init() {
   const fmt = n => formatter.format(Math.abs(n) < .005 ? 0 : n);
   const money = n => greek() ? fmt(n) + ' €' : (n <= -.005 ? '−' : '') + '€' + fmt(Math.abs(n));
   const pct = n => fmt(n) + '%';
-  let selected = brokers[0], result;
+  let selected = brokers[0], result, inputs;
 
   function breakdown(r) {
     const table = el('breakdown').querySelector('table');
@@ -154,6 +154,7 @@ function init() {
       }
       if (!optional) args[key] = n;
     }
+    inputs = args;
     result = error ? null : calculate(args);
     el('invalid').hidden = !!result;
     for (const id of ['summary','match','breakdown']) el(id).hidden = !result;
@@ -226,6 +227,26 @@ function init() {
   document.addEventListener('languagechange', translate);
   translate();
   el('fees').hidden = false;
+
+  return {
+    read: () => result && {inputs, fees:result.fees, broker:selected[0]},
+    load(id, previous) {
+      broker.value = id;
+      broker.dispatchEvent(new Event('change'));
+      if (previous) {
+        for (const [key,value] of Object.entries(previous.inputs)) {
+          if (key === 'amount' || key === 'sellAmount') continue;
+          if (typeof value === 'boolean') el(key).checked = value;
+          else el(key).value = decimal(value);
+        }
+      } else if (id === 'custom') {
+        el('commPct').value = decimal(selected[3]);
+        el('commMin').value = decimal(selected[4]);
+        el('vatOn').checked = false;
+      }
+      update();
+    }
+  };
 }
 
-if (typeof document !== 'undefined') init();
+export const calculator = typeof document === 'undefined' ? null : initFees();

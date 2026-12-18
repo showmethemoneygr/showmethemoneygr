@@ -7,12 +7,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#050e1e">
 <title>Υπολογιστής προμηθειών ΧΑ | ShowMeTheMoney.gr</title>
-<meta name="description" content="Υπολόγισε δωρεάν τις προμήθειες αγοράς και πώλησης στο Χρηματιστήριο Αθηνών, το καθαρό αποτέλεσμα και την άνοδο που καλύπτει τα έξοδά σου.">
+<meta name="description" content="Σύγκρινε δύο broker με τη δωρεάν λίστα ελέγχου. Υπολόγισε δωρεάν τις προμήθειες αγοράς και πώλησης στο Χρηματιστήριο Αθηνών, το καθαρό αποτέλεσμα και την άνοδο που καλύπτει τα έξοδά σου.">
 <link rel="canonical" href="https://showmethemoney.gr/tools.html">
 <link rel="icon" href="./logo.png">
 <link rel="stylesheet" href="./assets/site.css">
 <link rel="stylesheet" href="./assets/pages.css">
 <link rel="stylesheet" href="./assets/fees.css">
+<link rel="stylesheet" href="./assets/checklist.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
  {"@type":"ListItem","position":1,"name":"Αρχική","item":"https://showmethemoney.gr/"},
@@ -68,7 +69,12 @@
 
 <main class="hero-lite">
   <div class="shell">
-    <h1 class="h1"><span class="sub-el">Υπολογιστής προμηθειών ΧΑ</span><span class="sub-en">ATHEX fee calculator</span></h1>
+    <nav class="tool-nav" aria-label="Εργαλεία">
+      <a href="#calculator" aria-current="page"><span class="sub-el">Υπολογιστής προμηθειών</span><span class="sub-en">Fee calculator</span></a>
+      <a href="#checklist"><span class="sub-el">Σύγκριση broker</span><span class="sub-en">Broker checklist</span></a>
+    </nav>
+    <div id="calculator-view">
+    <h1 class="h1" tabindex="-1"><span class="sub-el">Υπολογιστής προμηθειών ΧΑ</span><span class="sub-en">ATHEX fee calculator</span></h1>
     <p class="lede"><span class="sub-el">Πόσο πρέπει να ανέβει η μετοχή σου για να καλύψεις τα έξοδα αγοράς και πώλησης; Δες το δωρεάν, χωρίς εγγραφή.</span><span class="sub-en">How far does your stock need to rise to cover the cost of buying and selling? Find out for free, no sign-up needed.</span></p>
     <noscript>Ενεργοποίησε τη JavaScript για να κάνεις τον υπολογισμό. Enable JavaScript to use the calculator.</noscript>
     <div class="fee-layout" id="fees" hidden>
@@ -166,6 +172,10 @@
           <p class="hint" id="roundNote"><span class="sub-el">Στρογγυλοποιώ κάθε ποσό ξεχωριστά, οπότε το άθροισμα μπορεί να διαφέρει κατά λίγα λεπτά.</span><span class="sub-en">I round each figure separately, so the sum may differ by a few cents.</span></p>
           <p class="hint" id="minNote" hidden><span class="sub-el">* Ισχύει η ελάχιστη χρέωση ανά εντολή.</span><span class="sub-en">* Minimum fee per order applies.</span></p>
         </details>
+        <div id="save-quote" hidden>
+          <button class="btn btn--gold" type="button"></button>
+          <a href="#checklist"><span class="sub-el">Επιστροφή χωρίς αποθήκευση</span><span class="sub-en">Return without saving</span></a>
+        </div>
       </section>
     </div>
     <p class="fee-note"><span class="sub-el">Οι χρεώσεις είναι ενδεικτικές. Έλεγξε το πινακίδιο της χρηματιστηριακής σου και άλλαξε τις τιμές αν χρειάζεται.</span><span class="sub-en">These are estimates. Check your broker’s trade confirmation and adjust the rates to match.</span></p>
@@ -176,6 +186,32 @@
       <p><span class="sub-el">Οι προεπιλογές για ηλεκτρονικές εντολές βασίζονται σε παραδείγματα του 2025–2026. Ο φόρος πώλησης έχει προεπιλογή 0,10% (Ν. 5073/2023). Ο ΦΠΑ και ο φόρος υπεραξίας είναι προαιρετικά σενάρια. Για την υπεραξία, έλεγξε μεταξύ άλλων το ποσοστό συμμετοχής σου (όριο 0,5%) και την ημερομηνία απόκτησης (Ν. 4172/2013, άρθρο 42).</span><span class="sub-en">Online order presets are examples from 2025–2026. Sale tax defaults to 0.10% (Law 5073/2023). VAT and capital gains tax are optional scenarios. For capital gains, check your ownership stake (0.5% threshold) and purchase date among other conditions (Law 4172/2013, Article 42).</span></p>
       <p><span class="sub-el">Το εργαλείο αφορά μετοχές του ΧΑ. Δεν περιλαμβάνει ετήσιες χρεώσεις, συνάλλαγμα ή τη διαφορά τιμής αγοράς και πώλησης. Τα ποσά μένουν στη συσκευή σου.</span><span class="sub-en">This tool is for ATHEX shares. Annual charges, currency conversion and bid–ask spreads are excluded. Your amounts stay on this device.</span></p>
     </details>
+    </div>
+
+    <div id="checklist-view" hidden>
+      <h1 class="h1" tabindex="-1"><span class="sub-el">Σύγκριση broker</span><span class="sub-en">Compare brokers</span></h1>
+      <p class="lede"><span class="sub-el">Διάλεξε δύο broker. Αν δεν είσαι σίγουρος για κάτι, πάτα «Δεν ξέρω».</span><span class="sub-en">Pick two brokers. If you haven’t checked something yet, choose “Unsure”.</span></p>
+      <div class="comparison">
+        <div class="steps-panel">
+          <div class="progress-copy">
+            <span id="check-count" role="status"></span>
+            <button type="button" id="clear-checks"><span class="sub-el">Επαναφορά</span><span class="sub-en">Reset</span></button>
+          </div>
+          <progress id="check-progress"></progress>
+          <div id="topics"></div>
+          <select id="topic-picker"></select>
+        </div>
+        <section class="worksheet" aria-labelledby="topic-heading">
+          <div id="choices" class="two-brokers"></div>
+          <div id="topic-content"></div>
+          <div class="sheet-actions">
+            <button type="button" id="back-step"><span class="sub-el">← Πίσω</span><span class="sub-en">← Back</span></button>
+            <button type="button" class="btn btn--gold" id="next-step"></button>
+          </div>
+        </section>
+      </div>
+      <p class="check-note"><span class="sub-el">Οι απαντήσεις μένουν μέχρι να κλείσεις την καρτέλα. Οι υπολογισμοί κόστους χάνονται με την ανανέωση.</span><span class="sub-en">Your answers stay in this tab until you close it. Fee estimates clear when you refresh.</span></p>
+    </div>
     <h2 class="more-tools"><span class="sub-el">Επόμενα εργαλεία</span><span class="sub-en">More tools coming soon</span></h2>
     <div class="lang lang-el">
     <div class="tlist">
@@ -317,6 +353,6 @@
 })();
 </script>
 <script src="./assets/nav.js"></script>
-<script type="module" src="./assets/fees.js"></script>
+<script type="module" src="./assets/checklist.js"></script>
 </body>
 </html>
