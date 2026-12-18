@@ -6,12 +6,13 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#050e1e">
-<title>Εργαλεία ΧΑ | ShowMeTheMoney.gr</title>
-<meta name="description" content="Υπολογιστής προμηθειών, μεγέθους θέσης και μερισμάτων για το Χρηματιστήριο Αθηνών.">
+<title>Υπολογιστής προμηθειών ΧΑ | ShowMeTheMoney.gr</title>
+<meta name="description" content="Υπολόγισε δωρεάν τις προμήθειες αγοράς και πώλησης στο Χρηματιστήριο Αθηνών, το καθαρό αποτέλεσμα και την άνοδο που καλύπτει τα έξοδά σου.">
 <link rel="canonical" href="https://showmethemoney.gr/tools.html">
 <link rel="icon" href="./logo.png">
 <link rel="stylesheet" href="./assets/site.css">
 <link rel="stylesheet" href="./assets/pages.css">
+<link rel="stylesheet" href="./assets/fees.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
  {"@type":"ListItem","position":1,"name":"Αρχική","item":"https://showmethemoney.gr/"},
@@ -20,7 +21,6 @@
 </head>
 <body class="el">
 
-<!-- ============================================================ GREEK ============================================================ -->
 <div class="lang lang-el">
 <header class="nav">
   <div class="shell nav-in">
@@ -42,24 +42,145 @@
     <a class="btn btn--gold btn--sm" href="./index.html#core-el">Πάρε το Core <span class="arr">→</span></a>
   </div>
 </header>
+</div>
+<div class="lang lang-en">
+<header class="nav">
+  <div class="shell nav-in">
+    <a class="brand" href="./index.html#top-en">
+      <span class="brand-disc"><img src="./logo.png" width="48" height="48" alt="Show Me The Money"></span>
+      <span class="brand-txt">Show Me The <b>Money</b><span>ATHEX GR</span></span>
+    </a>
+    <button class="menu-toggle" aria-controls="nav-en" aria-expanded="false" aria-label="Menu" type="button"><span></span><span></span></button>
+    <nav class="navlinks" id="nav-en">
+      <a href="./index.html#truth-en">THE PROBLEM</a>
+      <a href="./index.html#curriculum-en">THE SYSTEM</a>
+      <a href="./index.html#anestis-en">YOUR MENTOR</a>
+      <a aria-current="page" href="./tools.html">TOOLS</a>
+      <a href="./index.html#pricing-en">JOIN</a>
+      <a href="./index.html#faq-en">FAQ</a>
+      <a class="menu-free" href="./index.html#free-en">START FREE</a>
+    </nav>
+    <button class="lang-btn" data-setlang="el"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20Z"/></svg>ΕΛ</button>
+    <a class="btn btn--gold btn--sm" href="./index.html#core-en">Join Core <span class="arr">→</span></a>
+  </div>
+</header>
+</div>
 
-<main class="hero-lite" aria-label="Εργαλεία">
+<main class="hero-lite">
   <div class="shell">
-    <h1 class="h1">Εργαλεία για το <span class="gold">ΧΑ.</span></h1>
-    <p class="lede">Τα ετοιμάζω πρώτα για τα μέλη της κοινότητάς μου. Μόλις είναι έτοιμα, θα τα βρεις εδώ.</p>
+    <h1 class="h1"><span class="sub-el">Υπολογιστής προμηθειών ΧΑ</span><span class="sub-en">ATHEX fee calculator</span></h1>
+    <p class="lede"><span class="sub-el">Πόσο πρέπει να ανέβει η μετοχή σου για να καλύψεις τα έξοδα αγοράς και πώλησης; Δες το δωρεάν, χωρίς εγγραφή.</span><span class="sub-en">How far does your stock need to rise to cover the cost of buying and selling? Find out for free, no sign-up needed.</span></p>
+    <noscript>Ενεργοποίησε τη JavaScript για να κάνεις τον υπολογισμό. Enable JavaScript to use the calculator.</noscript>
+    <div class="fee-layout" id="fees" hidden>
+      <form id="trade" novalidate>
+        <div class="fee-title">
+          <h2><span class="sub-el">Η συναλλαγή σου</span><span class="sub-en">Your trade</span></h2>
+          <button type="reset"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg><span class="sub-el">Επαναφορά</span><span class="sub-en">Reset</span></button>
+        </div>
+        <div class="fee-pair">
+          <div class="fee-field">
+            <label for="amount"><span class="sub-el">Αξία αγοράς</span><span class="sub-en">Buy value</span></label>
+            <div class="amount-field"><input id="amount" inputmode="decimal" autocomplete="off" maxlength="20" value="1000" aria-describedby="amount-unit amount-error"><span id="amount-unit">€</span></div>
+            <small id="amount-error" class="fee-invalid" hidden></small>
+          </div>
+          <div class="fee-field">
+            <label for="sellAmount"><span class="sub-el">Αξία πώλησης</span><span class="sub-en">Sale value</span></label>
+            <div class="amount-field"><input id="sellAmount" inputmode="decimal" autocomplete="off" maxlength="20" value="" aria-describedby="sellAmount-unit sellAmount-error"><span id="sellAmount-unit">€</span></div>
+            <small id="sellAmount-error" class="fee-invalid" hidden></small>
+          </div>
+        </div>
+        <p class="hint"><span class="sub-el">Άφησε την πώληση κενή για να δεις τι θα πλήρωνες αν πουλούσες στην ίδια τιμή.</span><span class="sub-en">Leave the sale blank to see what you’d pay if you sold at the same price.</span></p>
+        <div class="fee-field broker">
+          <label for="broker"><span class="sub-el">Χρηματιστηριακή</span><span class="sub-en">Broker</span></label>
+          <select id="broker" aria-describedby="brokerNote"></select>
+          <p id="brokerNote" class="hint" hidden></p>
+        </div>
+        <div id="flatRow">
+          <div class="fee-field">
+            <label for="flatPct"><span class="sub-el">Συνολική χρέωση αγοράς και πώλησης</span><span class="sub-en">Combined buy and sell fee</span></label>
+            <div class="amount-field"><input id="flatPct" inputmode="decimal" autocomplete="off" maxlength="20" value="1,02" aria-describedby="flatPct-unit flatPct-error"><span id="flatPct-unit">%</span></div>
+            <small id="flatPct-error" class="fee-invalid" hidden></small>
+          </div>
+          <p class="hint"><span class="sub-el">Το ποσοστό εφαρμόζεται στην αξία αγοράς. Για ανάλυση χρεώσεων, διάλεξε χρηματιστηριακή.</span><span class="sub-en">This rate applies to the purchase value. Choose a broker for itemised fees.</span></p>
+        </div>
+        <div id="brokerRates" hidden>
+          <div class="fee-pair">
+            <div class="fee-field">
+              <label for="commPct"><span class="sub-el">Προμήθεια ανά εντολή</span><span class="sub-en">Commission per order</span></label>
+              <div class="amount-field"><input id="commPct" inputmode="decimal" autocomplete="off" maxlength="20" value="0,35" aria-describedby="commPct-unit commPct-error"><span id="commPct-unit">%</span></div>
+              <small id="commPct-error" class="fee-invalid" hidden></small>
+            </div>
+            <div class="fee-field">
+              <label for="commMin"><span class="sub-el">Ελάχιστη χρέωση</span><span class="sub-en">Minimum per order</span></label>
+              <div class="amount-field"><input id="commMin" inputmode="decimal" autocomplete="off" maxlength="20" value="5" aria-describedby="commMin-unit commMin-error"><span id="commMin-unit">€</span></div>
+              <small id="commMin-error" class="fee-invalid" hidden></small>
+            </div>
+          </div>
+          <details id="advanced">
+            <summary><span class="sub-el">Χρεώσεις ΧΑ, φόροι και ΦΠΑ</span><span class="sub-en">Exchange fees, taxes and VAT</span></summary>
+            <div class="fee-pair">
+              <div class="fee-field">
+                <label for="exchPct"><span class="sub-el">ΧΑ και εκκαθάριση</span><span class="sub-en">Exchange and clearing</span></label>
+                <div class="amount-field"><input id="exchPct" inputmode="decimal" autocomplete="off" maxlength="20" value="0,08" aria-describedby="exchPct-unit exchPct-error"><span id="exchPct-unit">%</span></div>
+                <small id="exchPct-error" class="fee-invalid" hidden></small>
+              </div>
+              <div class="fee-field">
+                <label for="saleTax"><span class="sub-el">Φόρος πώλησης</span><span class="sub-en">Sale tax</span></label>
+                <div class="amount-field"><input id="saleTax" inputmode="decimal" autocomplete="off" maxlength="20" value="0,10" aria-describedby="saleTax-unit saleTax-error"><span id="saleTax-unit">%</span></div>
+                <small id="saleTax-error" class="fee-invalid" hidden></small>
+              </div>
+            </div>
+            <p class="hint"><span class="sub-el">Η χρέωση ΧΑ ισχύει ανά εντολή. Βάλε 0 αν περιλαμβάνεται ήδη στην προμήθεια.</span><span class="sub-en">Exchange fees apply to each order. Enter 0 if your commission already includes them.</span></p>
+            <label class="tax-option"><input type="checkbox" id="vatOn"><span class="sub-el">ΦΠΑ 24% στην προμήθεια</span><span class="sub-en">24% VAT on commission</span></label>
+            <label class="tax-option"><input type="checkbox" id="cgtOn"><span class="sub-el">Φόρος υπεραξίας 15% στο κέρδος</span><span class="sub-en">15% capital gains tax on profit</span></label>
+            <p id="cgtNote" class="hint" hidden><span class="sub-el">Εφαρμόζεται στη θετική διαφορά πώλησης και αγοράς, πριν από τις χρεώσεις. Έλεγξε αν ισχύει για σένα με τον λογιστή σου.</span><span class="sub-en">Applied to positive gains before fees. Check whether it applies to you with your tax adviser.</span></p>
+          </details>
+        </div>
+      </form>
 
+      <section class="receipt" aria-labelledby="fee-total">
+        <div class="coin-art" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h2 id="fee-total"><span class="sub-el">Χρεώσεις και φόροι</span><span class="sub-en">Fees and taxes</span></h2>
+        <div role="status" aria-atomic="true">
+          <p id="invalid" hidden></p>
+          <div id="summary">
+            <div id="totalFees"></div>
+            <div class="ratio"><span id="feePct"></span> <span class="sub-el">της αξίας αγοράς</span><span class="sub-en">of the purchase value</span></div>
+            <dl class="amounts">
+              <div id="cashOut-row"><dt><span class="sub-el">Πληρώνεις στην αγορά</span><span class="sub-en">Cash needed to buy</span></dt><dd id="cashOut"></dd></div>
+              <div id="breakEven-row"><dt><span class="sub-el">Πώληση χωρίς ζημιά</span><span class="sub-en">Break-even sale value</span></dt><dd id="breakEven"></dd></div>
+              <div id="rise-row"><dt><span class="sub-el">Απαιτούμενη άνοδος</span><span class="sub-en">Rise needed to break even</span></dt><dd id="rise"></dd></div>
+              <div id="net-row"><dt><span class="sub-el">Καθαρό αποτέλεσμα</span><span class="sub-en">Net profit or loss</span></dt><dd id="net" tabindex="-1"></dd></div>
+            </dl>
+          </div>
+        </div>
+        <button id="match" type="button"><span class="sub-el">Δοκίμασε πώληση χωρίς ζημιά</span><span class="sub-en">Use break-even as sale value</span></button>
+        <details id="breakdown">
+          <summary><span class="sub-el">Ανάλυση χρεώσεων</span><span class="sub-en">Fee breakdown</span></summary>
+          <p class="hint" id="flatNote"><span class="sub-el">Μοιράζω τη χρέωση στα δύο. Λόγω στρογγυλοποίησης, τα ποσά μπορεί να διαφέρουν κατά ένα λεπτό.</span><span class="sub-en">I split the cost equally between buying and selling. Rounding can leave a one-cent difference.</span></p>
+          <table>
+            <thead><tr><th scope="col"><span class="sub-el">Χρέωση</span><span class="sub-en">Charge</span></th><th scope="col"><span class="sub-el">Αγορά</span><span class="sub-en">Buy</span></th><th scope="col"><span class="sub-el">Πώληση</span><span class="sub-en">Sell</span></th></tr></thead>
+            <tbody></tbody>
+            <tfoot><tr><th scope="row"><span class="sub-el">Σύνολο</span><span class="sub-en">Total</span></th><td></td><td></td></tr></tfoot>
+          </table>
+          <p class="hint" id="roundNote"><span class="sub-el">Στρογγυλοποιώ κάθε ποσό ξεχωριστά, οπότε το άθροισμα μπορεί να διαφέρει κατά λίγα λεπτά.</span><span class="sub-en">I round each figure separately, so the sum may differ by a few cents.</span></p>
+          <p class="hint" id="minNote" hidden><span class="sub-el">* Ισχύει η ελάχιστη χρέωση ανά εντολή.</span><span class="sub-en">* Minimum fee per order applies.</span></p>
+        </details>
+      </section>
+    </div>
+    <p class="fee-note"><span class="sub-el">Οι χρεώσεις είναι ενδεικτικές. Έλεγξε το πινακίδιο της χρηματιστηριακής σου και άλλαξε τις τιμές αν χρειάζεται.</span><span class="sub-en">These are estimates. Check your broker’s trade confirmation and adjust the rates to match.</span></p>
+    <details class="method">
+      <summary><span class="sub-el">Πώς γίνεται ο υπολογισμός;</span><span class="sub-en">How are fees calculated?</span></summary>
+      <p><span class="sub-el">Υπολογίζω μία αγορά και μία πώληση των ίδιων μετοχών. Για κάθε εντολή κρατάω το μεγαλύτερο ποσό ανάμεσα στην ποσοστιαία προμήθεια και την ελάχιστη χρέωση. Οι χρεώσεις του ΧΑ ισχύουν και στις δύο εντολές, ενώ ο φόρος πώλησης μόνο στη δεύτερη.</span><span class="sub-en">I assume one purchase and one sale of the same shares. On each order, I use the higher of the percentage commission and the minimum charge. Exchange fees apply on both sides and sale tax only on the sale.</span></p>
+      <p><span class="sub-el">Η αξία πώλησης χωρίς ζημιά καλύπτει και τις δύο εντολές. Τη στρογγυλοποιώ προς τα πάνω στο επόμενο λεπτό. Στη γρήγορη εκτίμηση χρησιμοποιώ μόνο το συνολικό ποσοστό που βάζεις.</span><span class="sub-en">The break-even sale covers the costs of both orders. I round it up to the nearest cent. In the quick estimate I use only the combined percentage you enter.</span></p>
+      <p><span class="sub-el">Οι προεπιλογές για ηλεκτρονικές εντολές βασίζονται σε παραδείγματα του 2025–2026. Ο φόρος πώλησης έχει προεπιλογή 0,10% (Ν. 5073/2023). Ο ΦΠΑ και ο φόρος υπεραξίας είναι προαιρετικά σενάρια. Για την υπεραξία, έλεγξε μεταξύ άλλων το ποσοστό συμμετοχής σου (όριο 0,5%) και την ημερομηνία απόκτησης (Ν. 4172/2013, άρθρο 42).</span><span class="sub-en">Online order presets are examples from 2025–2026. Sale tax defaults to 0.10% (Law 5073/2023). VAT and capital gains tax are optional scenarios. For capital gains, check your ownership stake (0.5% threshold) and purchase date among other conditions (Law 4172/2013, Article 42).</span></p>
+      <p><span class="sub-el">Το εργαλείο αφορά μετοχές του ΧΑ. Δεν περιλαμβάνει ετήσιες χρεώσεις, συνάλλαγμα ή τη διαφορά τιμής αγοράς και πώλησης. Τα ποσά μένουν στη συσκευή σου.</span><span class="sub-en">This tool is for ATHEX shares. Annual charges, currency conversion and bid–ask spreads are excluded. Your amounts stay on this device.</span></p>
+    </details>
+    <h2 class="more-tools"><span class="sub-el">Επόμενα εργαλεία</span><span class="sub-en">More tools coming soon</span></h2>
+    <div class="lang lang-el">
     <div class="tlist">
       <div class="trow">
         <span class="tnum">01</span>
-        <div class="tinfo">
-          <h2>Υπολογιστής Προμηθειών ΧΑ</h2>
-          <p>Δείχνει τι χρεώνει ο broker σου σε κάθε πράξη στην Ελλάδα και πόσο πρέπει να ανέβει η μετοχή για να μην είσαι μείον.</p>
-        </div>
-        <span class="tstat">Ετοιμάζεται</span>
-      </div>
-
-      <div class="trow">
-        <span class="tnum">02</span>
         <div class="tinfo">
           <h2>Υπολογιστής Μεγέθους Θέσης</h2>
           <p>Βάζεις το κεφάλαιο, την τιμή αγοράς και το όριο εξόδου σου, και σου βγάζει ακριβώς πόσα κομμάτια να πάρεις.</p>
@@ -68,7 +189,7 @@
       </div>
 
       <div class="trow">
-        <span class="tnum">03</span>
+        <span class="tnum">02</span>
         <div class="tinfo">
           <h2>Υπολογιστής Μερισμάτων ΧΑ</h2>
           <p>Υπολογίζει τα καθαρά ευρώ που μένουν στον λογαριασμό σου κάθε χρόνο μετά τον ελληνικό φόρο μερισμάτων 5%.</p>
@@ -81,9 +202,37 @@
       <a class="btn btn--gold" href="./index.html#free-el">Μπες δωρεάν →</a>
       <a class="btn btn--ghost" href="./index.html">← Πίσω στην αρχική</a>
     </div>
+</div>
+<div class="lang lang-en">
+    <div class="tlist">
+      <div class="trow">
+        <span class="tnum">01</span>
+        <div class="tinfo">
+          <h2>Position Sizing Calculator</h2>
+          <p>Put in your account size, entry price, and exit price to get the exact number of shares before you click buy.</p>
+        </div>
+        <span class="tstat">In progress</span>
+      </div>
+
+      <div class="trow">
+        <span class="tnum">02</span>
+        <div class="tinfo">
+          <h2>ATHEX Dividend Calculator</h2>
+          <p>Calculates how much cash lands in your account each year after the 5% Greek dividend tax.</p>
+        </div>
+        <span class="tstat">In progress</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn--gold" href="./index.html#free-en">Join free →</a>
+      <a class="btn btn--ghost" href="./index.html">← Back to home</a>
+    </div>
+</div>
+
   </div>
 </main>
-
+<div class="lang lang-el">
 <footer class="foot">
   <div class="shell">
     <div class="foot-top">
@@ -114,71 +263,7 @@
   </div>
 </footer>
 </div>
-
-<!-- ============================================================ ENGLISH ============================================================ -->
 <div class="lang lang-en">
-<header class="nav">
-  <div class="shell nav-in">
-    <a class="brand" href="./index.html#top-en">
-      <span class="brand-disc"><img src="./logo.png" width="48" height="48" alt="Show Me The Money"></span>
-      <span class="brand-txt">Show Me The <b>Money</b><span>ATHEX GR</span></span>
-    </a>
-    <button class="menu-toggle" aria-controls="nav-en" aria-expanded="false" aria-label="Menu" type="button"><span></span><span></span></button>
-    <nav class="navlinks" id="nav-en">
-      <a href="./index.html#truth-en">THE PROBLEM</a>
-      <a href="./index.html#curriculum-en">THE SYSTEM</a>
-      <a href="./index.html#anestis-en">YOUR MENTOR</a>
-      <a aria-current="page" href="./tools.html">TOOLS</a>
-      <a href="./index.html#pricing-en">JOIN</a>
-      <a href="./index.html#faq-en">FAQ</a>
-      <a class="menu-free" href="./index.html#free-en">START FREE</a>
-    </nav>
-    <button class="lang-btn" data-setlang="el"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20Z"/></svg>ΕΛ</button>
-    <a class="btn btn--gold btn--sm" href="./index.html#core-en">Join Core <span class="arr">→</span></a>
-  </div>
-</header>
-
-<main class="hero-lite" aria-label="Tools">
-  <div class="shell">
-    <h1 class="h1">Tools for the <span class="gold">ATHEX.</span></h1>
-    <p class="lede">I’m building these for my community first. You’ll find them here as soon as they’re ready.</p>
-
-    <div class="tlist">
-      <div class="trow">
-        <span class="tnum">01</span>
-        <div class="tinfo">
-          <h2>ATHEX Fee Calculator</h2>
-          <p>Shows what a Greek broker charges on each trade and how far a stock has to move before you break even.</p>
-        </div>
-        <span class="tstat">In progress</span>
-      </div>
-
-      <div class="trow">
-        <span class="tnum">02</span>
-        <div class="tinfo">
-          <h2>Position Sizing Calculator</h2>
-          <p>Put in your account size, entry price, and exit price to get the exact number of shares before you click buy.</p>
-        </div>
-        <span class="tstat">In progress</span>
-      </div>
-
-      <div class="trow">
-        <span class="tnum">03</span>
-        <div class="tinfo">
-          <h2>ATHEX Dividend Calculator</h2>
-          <p>Calculates how much cash lands in your account each year after the 5% Greek dividend tax.</p>
-        </div>
-        <span class="tstat">In progress</span>
-      </div>
-    </div>
-
-    <div class="actions">
-      <a class="btn btn--gold" href="./index.html#free-en">Join free →</a>
-      <a class="btn btn--ghost" href="./index.html">← Back to home</a>
-    </div>
-  </div>
-</main>
-
 <footer class="foot">
   <div class="shell">
     <div class="foot-top">
@@ -209,15 +294,15 @@
   </div>
 </footer>
 </div>
-
 <script>
 (function(){
-  var titles={el:'Εργαλεία ΧΑ | ShowMeTheMoney.gr',en:'ATHEX Tools | ShowMeTheMoney.gr'};
+  var titles={el:'Υπολογιστής προμηθειών ΧΑ | ShowMeTheMoney.gr',en:'ATHEX Fee Calculator | ShowMeTheMoney.gr'};
   function apply(l){
     var lang=l==='en'?'en':'el';
     document.body.className=lang;
     document.documentElement.lang=lang;
     document.title=titles[lang];
+    document.dispatchEvent(new Event('languagechange'));
   }
   var s=null;try{s=sessionStorage.getItem('smtm-lang')}catch(e){}
   apply(s);
@@ -225,12 +310,13 @@
     b.addEventListener('click',function(){
       var l=b.dataset.setlang;apply(l);
       try{sessionStorage.setItem('smtm-lang',l)}catch(e){}
-      scrollTo({top:0,behavior:'instant'});
+      document.querySelector('.lang-'+l+' .lang-btn').focus({preventScroll:true});
     });
   });
   document.querySelectorAll('.yr').forEach(function(y){y.textContent=new Date().getFullYear()});
 })();
 </script>
 <script src="./assets/nav.js"></script>
+<script type="module" src="./assets/fees.js"></script>
 </body>
 </html>

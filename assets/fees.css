@@ -1,0 +1,146 @@
+/* Use the Athens engraving and type from the rest of the site. */
+.hero-lite{padding-top:calc(var(--nav-h) + clamp(36px,4.8vw,76px))}
+.hero-lite::before{
+  background:linear-gradient(90deg,var(--ink) 30%,#03122fea 46%,transparent 80%),
+    linear-gradient(0deg,var(--ink),transparent 56%),
+    url('seasons/athens.webp') right 59%/auto max(39vw,420px) no-repeat;
+  height:clamp(330px,28vw,460px)
+}
+.hero-lite .h1{font-size:clamp(2.35rem,4.5vw,4.45rem);max-width:74%}
+.hero-lite .lede{margin-top:18px;max-width:min(58ch,61%)}
+.fee-layout{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(30px,6vw,100px);align-items:start;margin-top:clamp(36px,4vw,68px);
+  line-height:1.4;font-variant-numeric:tabular-nums
+}
+.fee-layout [hidden],.fee-layout[hidden]{display:none}
+.fee-layout h2{font:620 clamp(1.35rem,2vw,1.7rem)/1.2 var(--disp);letter-spacing:-.025em}
+.fee-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:8px}
+.fee-title button,#match,summary{color:var(--gold);font-weight:520;transition:color .2s}
+.fee-title button{display:flex;align-items:center;gap:7px;font-size:.94rem;min-height:42px}
+.fee-title button:hover,#match:hover,summary:hover{color:var(--gold-lt)}
+.fee-title button svg{transition:transform .4s var(--ease-out)}
+.fee-title button:hover svg{transform:rotate(-60deg)}
+.fee-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.fee-field label{font-size:1rem;font-weight:530;display:block;margin-bottom:8px}
+.fee-field input,#broker{
+  display:block;width:100%;border:1px solid #829ec270;border-radius:3px;
+  padding:0 16px;height:54px;color:var(--bone);background:var(--ink-2);
+  font:500 1.12rem var(--body);font-variant-numeric:tabular-nums;
+  transition:border-color .18s,background .18s
+}
+.amount-field,.broker{position:relative}
+.amount-field input{padding-right:40px}
+.amount-field span{position:absolute;top:50%;right:16px;transform:translateY(-50%);color:var(--gold-lt);pointer-events:none}
+.amount-field input::placeholder{font-size:1rem;color:var(--dimmer);font-weight:400}
+#broker{appearance:none;padding-right:45px;cursor:pointer;font-size:1.05rem;color-scheme:dark}
+.broker::after{content:"";position:absolute;top:51px;right:22px;width:8px;height:8px;transform:rotate(45deg);border:solid var(--gold);border-width:0 2px 2px 0;pointer-events:none}
+.fee-field input:hover,#broker:hover{border-color:var(--dimmer)}
+.fee-field input:focus,#broker:focus{outline:2px solid var(--gold);outline-offset:0;background:#102b50}
+.amount-field input[aria-invalid=true]{border-color:#ffb7a7}
+.fee-invalid,#invalid,.loss{color:#ffb7a7}
+.fee-invalid{display:block;margin-top:7px}
+#invalid{margin-top:24px}
+.hint,.fee-note,.method p{
+  color:var(--dimmer);font-size:.94rem;line-height:1.5;margin-top:9px
+}
+.broker,#flatRow,#brokerRates{margin-top:22px}
+.tax-option{display:flex;align-items:center;gap:12px;cursor:pointer;min-height:42px}
+.tax-option input{width:20px;height:20px;flex:none;accent-color:var(--gold);cursor:pointer}
+#advanced{margin-top:20px;border-top:1px solid var(--hair)}
+#advanced .hint{margin-bottom:12px}
+#advanced .fee-pair{margin-top:8px}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;padding:16px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;font-weight:400;line-height:1}
+details[open]>summary::after{content:"−"}
+/* A single trade statement, with the same struck coins as the savings lesson. */
+.receipt{
+  --pad:clamp(26px,3vw,46px);position:relative;background:var(--ink-2);
+  padding:var(--pad);color:var(--bone);overflow-wrap:anywhere
+}
+.receipt h2{font-size:1.22rem;color:var(--dim);max-width:72%}
+.coin-art{display:flex;align-items:flex-end;position:absolute;right:var(--pad);top:var(--pad);gap:3px}
+.coin-art i{display:flex;flex-direction:column-reverse;gap:0}
+.coin-art span{width:42px;aspect-ratio:64/25;background:url(coin.svg) center/contain no-repeat}
+.coin-art span+span{margin-bottom:-11px}
+.coin-art i{animation:stack-in .55s var(--ease-out) both}
+.coin-art i:nth-child(2){animation-delay:70ms}
+.coin-art i:nth-child(3){animation-delay:140ms}
+@keyframes stack-in{from{transform:translateY(6px);opacity:0}}
+#totalFees{
+  font:660 clamp(2.5rem,4.5vw,4.2rem)/1.18 var(--disp);letter-spacing:-.04em;
+  margin:12px 0 6px;color:var(--gold);width:fit-content;max-width:100%;font-variant-numeric:tabular-nums
+}
+.receipt:has(#totalFees.wide) .coin-art{display:none}
+#totalFees.wide{font-size:clamp(1.45rem,2.3vw,2.75rem)}
+.ratio{color:var(--dim)}
+.amounts{margin:25px 0 6px;padding-top:13px;border-top:1px solid var(--hair)}
+.amounts>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 18px;padding:8px 0}
+.amounts dt{color:var(--dim)}
+.amounts dd{font-weight:620;margin-left:auto;font-size:1.12rem}
+#net-row{border-top:1px solid var(--hair);margin-top:10px;padding-top:15px}
+#net:not(.loss){color:var(--gold-lt)}
+#match{font-size:.97rem;text-decoration:underline;text-underline-offset:5px;padding:8px 0 11px;text-align:left}
+#breakdown{border-top:1px solid var(--hair);margin:15px 0 -14px}
+#breakdown .hint{margin:0 0 14px}
+#breakdown table{width:100%;border-collapse:collapse;font-size:.94rem;line-height:1.45;margin-bottom:14px}
+#breakdown th,#breakdown td{font-weight:400;text-align:right;padding:7px 0 7px 10px}
+#breakdown th:first-child{padding-left:0;text-align:left}
+#breakdown tbody{color:var(--dim);border-block:1px solid var(--hair)}
+#breakdown tfoot th,#breakdown tfoot td{font-weight:620}
+.fee-note{margin-top:30px}
+.method{max-width:760px}
+.method summary{justify-content:start;width:fit-content;font-size:1rem}
+.method p{font-size:1rem;color:var(--dim)}
+.more-tools{margin-top:80px;font:600 clamp(1.8rem,3.2vw,2.8rem)/1.2 var(--display);letter-spacing:-.025em}
+.tlist{margin-top:32px}
+@media(max-width:1120px){
+  .coin-art{gap:2px;transform:scale(.8);transform-origin:top right}
+  .fee-layout{gap:4vw}
+}
+@media(max-width:850px){
+  .hero-lite .shell{max-width:640px}
+  .hero-lite .h1{max-width:90%}
+  .hero-lite .lede{max-width:72%}
+  .fee-layout{grid-template-columns:minmax(0,1fr);gap:28px}
+  .hero-lite::before{background-size:auto,auto,auto 335px;background-position:center,center,right 48%;height:310px}
+}
+@media(max-width:620px){
+  .hero-lite{padding-top:calc(var(--nav-h) + 30px)}
+  .hero-lite::before{background:linear-gradient(0deg,var(--ink),#03122f69 90%),url('seasons/athens.webp') right center/auto 260px no-repeat;height:245px}
+  .hero-lite .h1{font-size:clamp(2rem,8vw,2.7rem);max-width:100%;text-wrap:initial}
+  .hero-lite .lede{max-width:100%;margin-top:14px;line-height:1.45}
+  .fee-layout{margin-top:26px;font-size:1rem}
+  .fee-title{margin-bottom:12px}
+  .fee-pair{gap:12px}
+  .fee-field label{font-size:.94rem}
+  .fee-field input,#broker{height:49px;padding-left:11px;font-size:1rem}
+  .broker::after{top:47px}
+  .amount-field span{right:11px}
+  .amount-field input{padding-right:29px}
+  .amount-field input::placeholder{font-size:.88rem}
+  .receipt{--pad:22px}
+  .receipt h2{font-size:1.05rem}
+  .hint,.fee-note,#breakdown table{font-size:.89rem}
+  .coin-art{transform:scale(.67)}
+  .more-tools{margin-top:60px}
+}
+#brokerRates:not([hidden]),#flatRow:not([hidden]),#net-row:not([hidden]),
+details[open]>:not(summary){animation:stack-in .26s var(--ease-out)}
+#breakdown:has(#flatNote:not([hidden])) #roundNote{display:none}
+#breakdown td{white-space:nowrap}
+#breakdown{container-type:inline-size}
+@container (max-width:420px){
+  #breakdown .large-amounts,#breakdown .large-amounts :is(tbody,tfoot){display:block}
+  #breakdown .large-amounts thead{position:absolute;clip-path:inset(100%);height:1px;overflow:hidden}
+  #breakdown .large-amounts tr{display:grid;padding-block:6px}
+  #breakdown .large-amounts td{display:flex;justify-content:space-between;padding:3px 0}
+  .large-amounts td:first-of-type::before{content:"Αγορά"}
+  .large-amounts td:last-of-type::before{content:"Πώληση"}
+  :lang(en) .large-amounts td:first-of-type::before{content:"Buy"}
+  :lang(en) .large-amounts td:last-of-type::before{content:"Sell"}
+}
+@media(prefers-reduced-motion:reduce){
+  .coin-art i{animation:none}
+}
