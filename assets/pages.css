@@ -37,7 +37,10 @@ body.el .foot-in.lang-el,body.en .foot-in.lang-en{display:flex}
 .legal .upd,.letter .credit,.letter .note{color:#485870}
 .legal .upd{margin:14px 0 36px}
 .legal .box{padding:22px 0;border-block:1px solid #c6d1df}
-.fill{background:#fff0c5}
+.legal-links{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:18px}
+.legal-links a{color:#0c55aa;text-decoration:underline;text-underline-offset:4px;padding-block:4px}
+.legal h2.current-section{color:#0c55aa}
+.legal .box{overflow-wrap:anywhere}
 .letter article>*:not(.letter-intro){margin-inline:auto;max-width:735px}
 .letter-intro{display:grid;grid-template-columns:1.28fr 1fr;align-items:center;gap:6%;margin-bottom:70px}
 .letter-intro img{width:100%;aspect-ratio:1;object-fit:cover}

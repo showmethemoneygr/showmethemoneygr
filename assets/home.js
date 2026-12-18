@@ -96,7 +96,7 @@
   /* language */
   const greekTitle = document.title;
   function rememberPosition(from, to){
-    const landmarks = 'section, .journey, .library, .syllabus, .prices, .model, .counsel, .reply, .tier-picker, .questions details, footer';
+    const landmarks = 'section, .journey, .library, .syllabus, .prices, .model, .counsel, .reply, .tier-picker, .core-value, .lock-demo, .questions details, footer';
     const before = [...from.querySelectorAll(landmarks)];
     const after = to.querySelectorAll(landmarks);
     const index = before.findLastIndex(element => element.offsetHeight && element.getBoundingClientRect().top <= innerHeight * .32);
@@ -115,6 +115,7 @@
       const slider=to.querySelector('.race-slider');
       slider.value=from.querySelector('.race-slider').value;
       slider.dispatchEvent(new Event('input'));
+      to.querySelector('.core-value details').open=from.querySelector('.core-value details').open;
       const answers=from.querySelectorAll('.questions details');
       to.querySelectorAll('.questions details').forEach((detail,index)=>{
         detail.open=answers[index].open && !answers[index].classList.contains('is-closing');
@@ -298,7 +299,7 @@
         'active:time':{ans:"Αν παρακολουθείς δεκαπέντε μετοχές, μάλλον ξέρεις πόσο εύκολα χάνεται ένα βράδυ. Πόσες από αυτές χρειάζονται πράγματι την προσοχή σου σήμερα; Θα δεις πώς ξεχωρίζω ποιες αξίζει να εξετάσω πιο προσεκτικά και ποιες αφήνω για άλλη μέρα.",tier:'core'},
         'active:budget':{ans:"Τα €100 μπορεί να φαίνονται λίγα. Σε χαρτοφυλάκιο €500, όμως, είναι το ένα πέμπτο των χρημάτων σου σε μία θέση. Θα σου δείξω πώς υπολογίζω τα ποσοστά για να βλέπεις τι σημαίνει κάθε κίνηση για ολόκληρο το χαρτοφυλάκιό σου.",tier:'core'},
         'active:fear':{ans:"Σου έχει τύχει να θέλεις να πουλήσεις και να μη βρίσκεις αγοραστή στην τιμή που βλέπεις στην οθόνη; Στο ΧΑ αυτό μπορεί να σου κοστίσει. Θα σου δείξω πώς ελέγχω τη ρευστότητα πριν αγοράσω και τι μπορεί να συμβεί αν χρειαστεί να βγεις γρήγορα.",tier:'core'},
-        'active:youtube':{ans:"Δύο βίντεο για την ίδια μετοχή. Ο ένας αγοράζει, ο άλλος πουλάει. Πόσο καιρό σκοπεύει να την κρατήσει ο καθένας; Μια τέτοια ερώτηση μπορεί να εξηγήσει τη διαφωνία.\n\nΣτο Core μπορείς να ρωτήσεις την ομάδα μου πώς επηρεάζει ο χρονικός ορίζοντας μια απόφαση. Αν θέλεις να συζητήσουμε ιδιωτικά τη δική σου θέση και να κάνεις συμπληρωματικές ερωτήσεις, αυτό γίνεται μόνο στο Elite.",tier:'core'},
+        'active:youtube':{ans:"Δύο βίντεο για την ίδια μετοχή. Ο ένας αγοράζει, ο άλλος πουλάει. Πόσο καιρό σκοπεύει να την κρατήσει ο καθένας; Μια τέτοια ερώτηση μπορεί να εξηγήσει τη διαφωνία.\n\nΣτο Core μπορείς να ρωτήσεις την ομάδα μου πώς επηρεάζει ο χρονικός ορίζοντας μια απόφαση. Αν θέλεις να συζητήσουμε ιδιωτικά ένα παράδειγμα συναλλαγής και να κάνεις συμπληρωματικές ερωτήσεις, αυτό γίνεται μόνο στο Elite.",tier:'core'},
         'active:free':{ans:"Αφού επενδύεις ήδη, έχεις μέτρο σύγκρισης. Δες ένα δωρεάν μάθημα με τη δική σου μέθοδο στο μυαλό. Πού συμφωνούμε; Πού θα έκανες κάτι διαφορετικά και γιατί; Έτσι μπορείς να με κρίνεις πριν πληρώσεις. Δεν χρειάζεσαι κάρτα.",tier:'free'},
       }
     },
@@ -321,7 +322,7 @@
         'active:time':{ans:"If you follow fifteen stocks, you know how easily an evening disappears. How many actually need your attention today? I’ll show you how I narrow the list down to the companies worth a closer look and which ones I leave for another day.",tier:'core'},
         'active:budget':{ans:"€100 might sound small. In a €500 portfolio, that’s a fifth of your money in one position. I’ll show you how I use percentages to see what each decision means for your whole portfolio.",tier:'core'},
         'active:fear':{ans:"Ever tried to sell and found no buyers at the price on your screen? On the Athens exchange, that can get expensive. I’ll show you how I check liquidity before I buy and what can happen if you need to get out quickly.",tier:'core'},
-        'active:youtube':{ans:"Two videos, one stock. One person buys, the other sells. How long does each plan to hold it? That one question might explain the disagreement.\n\nWith Core, you can ask my team how time horizons affect a decision. If you want to talk through your own position with me privately and ask follow-up questions, that’s exclusive to Elite.",tier:'core'},
+        'active:youtube':{ans:"Two videos, one stock. One person buys, the other sells. How long does each plan to hold it? That one question might explain the disagreement.\n\nWith Core, you can ask my team how time horizons affect a decision. If you want to discuss a trade example with me privately and ask follow-up questions, that’s exclusive to Elite.",tier:'core'},
         'active:free':{ans:"You already have something to compare my approach with. Watch a free lesson with your own method in mind. Where do we agree? What would you do differently, and why? You can judge my reasoning before you pay. No card needed.",tier:'free'},
       }
     }

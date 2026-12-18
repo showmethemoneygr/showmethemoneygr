@@ -65,10 +65,25 @@
     }
     out.textContent=result;
   }
+  const comparisonFields=['[data-hypo]','[data-years]','[data-hours]'];
+  function compareTuition(scope, price){
+    const panel=scope.querySelector('.core-value');
+    const hours=Number(panel.querySelector('[data-hours]').value);
+    panel.querySelector('[data-daily]').textContent='€'+(price/30).toLocaleString(
+      scope.lang==='el'?'el-GR':'en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+    const rows=[...panel.querySelectorAll('.costs b')];
+    const amounts=rows.map(row=>row.hasAttribute('data-hourly') ? hours*Number(row.dataset.hourly) : price);
+    const max=Math.max(...amounts);
+    rows.forEach((row,index)=>{
+      if(row.hasAttribute('data-hourly')) row.textContent='€'+amounts[index];
+      row.parentElement.style.setProperty('--fraction',amounts[index]/max);
+    });
+  }
   function savings(){
     for(const scope of scopes){
       const el=scope.lang==='el';
       const price=Number(scope.querySelector('.buy b').textContent.slice(1));
+      compareTuition(scope,price);
       const rate=scope.querySelector('[data-hypo]');
       if(rate.dataset.base!==String(price)){
         rate.dataset.base=price;
@@ -91,7 +106,7 @@
     });
     const details=scope.querySelector('.personal');
     details.ontoggle=()=>{if(scope.offsetWidth) scopes.forEach(s=>s.querySelector('.personal').open=details.open)};
-    for (const selector of ['[data-hypo]','[data-years]']) {
+    for (const selector of comparisonFields) {
       const field=scope.querySelector(selector);
       field.onchange=()=>{scopes.forEach(s=>s.querySelector(selector).value=field.value);savings()};
     }
@@ -104,6 +119,15 @@
       video.play().catch(()=>{});
     });
   }
+  // History navigation can restore the controls after the initial render.
+  window.addEventListener('pageshow',()=>requestAnimationFrame(()=>{
+    const current=scopes.find(scope=>scope.lang===document.documentElement.lang);
+    for (const selector of comparisonFields) {
+      const value=current.querySelector(selector).value;
+      for (const scope of scopes) scope.querySelector(selector).value=value;
+    }
+    savings();
+  }));
   document.addEventListener('campaignchange',savings);
   move(0); savings();
 })();
