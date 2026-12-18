@@ -48,31 +48,6 @@ body.reviews-on .reviews{display:block}
 .rev-n{font-weight:600;font-size:.92rem;line-height:1.3}
 .rev-m{font-size:.92rem;color:var(--dimmer);margin-top:.25rem}
 
-@keyframes quizIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.plan-heading{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap}
-.price-line{display:flex;align-items:baseline;gap:.75rem;margin:.65rem 0 .45rem;min-height:3.3rem}
-.was{font-weight:500;position:relative;white-space:nowrap}
-.was::after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:2px;background:#d7e0efb8;transform:rotate(-7deg)}
-.plan-price{font-family:var(--disp);font-weight:800;font-size:clamp(3rem,3.8vw,3.45rem);line-height:1;color:var(--bone)}
-.plan-price sub{font-size:.94rem;font-weight:500;letter-spacing:.04em;color:var(--dim);vertical-align:baseline;margin-left:2px}
-.deal{width:fit-content;color:var(--gold-lt);margin-top:.15rem}
-.plan-desc{font-size:.92rem;line-height:1.45}
-
-/* Included and excluded benefits */
-.plan-cmp{list-style:none;display:grid;gap:.65rem;align-content:start;font-size:.92rem;font-weight:500;
-  padding-top:1.2rem;border-top:1px solid var(--hair)}
-.plan-cmp li{display:flex;gap:.75rem;align-items:flex-start;line-height:1.45}
-.cmp-ic{flex:none;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;margin-top:.16rem}
-.feat-yes{color:var(--bone)}
-.feat-yes .cmp-ic{color:var(--tick)}
-.plan--elite .feat-elite .cmp-ic{color:var(--tick-elite)}
-.feat-no{color:#b0c0d5}
-.feat-no .cmp-ic{color:var(--cross)}
-.plan-action{display:flex;flex-direction:column;margin-bottom:1.55rem}
-.downlink{display:block;text-align:center;margin-top:2rem;padding:.6rem 0;font-size:.92rem;color:var(--dim);text-decoration:underline;
-  text-underline-offset:5px;text-decoration-color:var(--hair-gold);transition:color .25s}
-.downlink:hover{color:var(--gold-lt)}
-
 /* faq: smooth accordion matching modules */
 .acc-wrap{overflow:hidden}
 .faq{border-top:1px solid var(--hair)}
@@ -85,21 +60,3 @@ body.reviews-on .reviews{display:block}
   transition:transform .32s var(--ease-out)}
 .faq details.is-open summary::after,.faq details[open]:not(.is-closing) summary::after{content:"\2212";transform:rotate(180deg)}
 .faq-a{padding:0 .8rem 1.75rem;color:var(--dim);font-size:.97rem;max-width:74ch;line-height:1.7}
-
-/* One-time purchases */
-.oto-name{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:1.26rem;letter-spacing:.04em}
-.oto-priceline{display:flex;align-items:baseline;gap:.75rem;margin:.7rem 0 .4rem;min-height:3.1rem}
-.oto-price{font-family:var(--disp);font-weight:800;font-size:3.1rem;line-height:1;color:var(--bone)}
-.oto-sub{color:var(--dim)}
-
-.oto-modal-note{text-align:center;font-size:.8rem;color:var(--dimmer);margin-top:1.5rem}
-
-/* Elite availability */
-.elite-check{margin-bottom:.8rem;display:none;text-align:center}
-.elite-check.on{display:block;animation:quizIn .3s var(--ease-out)}
-.elite-status{font-weight:550;color:var(--dim);margin-bottom:.38rem}
-.elite-check.done .elite-status{color:var(--gold-lt)}
-.elite-dots{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
-.edot{height:7px;border-radius:99px;background:rgba(255,255,255,.1);transition:background .25s var(--ease),transform .25s var(--ease)}
-.edot.taken{background:#3A4659}
-.edot.open{background:var(--gold);}

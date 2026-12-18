@@ -65,25 +65,13 @@
     }
     out.textContent=result;
   }
-  const comparisonFields=['[data-hypo]','[data-years]','[data-hours]'];
-  function compareTuition(scope, price){
-    const panel=scope.querySelector('.core-value');
-    const hours=Number(panel.querySelector('[data-hours]').value);
-    panel.querySelector('[data-daily]').textContent='€'+(price/30).toLocaleString(
-      scope.lang==='el'?'el-GR':'en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
-    const rows=[...panel.querySelectorAll('.costs b')];
-    const amounts=rows.map(row=>row.hasAttribute('data-hourly') ? hours*Number(row.dataset.hourly) : price);
-    const max=Math.max(...amounts);
-    rows.forEach((row,index)=>{
-      if(row.hasAttribute('data-hourly')) row.textContent='€'+amounts[index];
-      row.parentElement.style.setProperty('--fraction',amounts[index]/max);
-    });
-  }
+  const comparisonFields=['[data-hypo]','[data-years]'];
   function savings(){
     for(const scope of scopes){
       const el=scope.lang==='el';
-      const price=Number(scope.querySelector('.buy b').textContent.slice(1));
-      compareTuition(scope,price);
+      const price=Number(scope.querySelector('.plan--core [data-price]').textContent.slice(1));
+      scope.querySelector('[data-daily]').textContent='€'+(price/30).toLocaleString(
+        el?'el-GR':'en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
       const rate=scope.querySelector('[data-hypo]');
       if(rate.dataset.base!==String(price)){
         rate.dataset.base=price;

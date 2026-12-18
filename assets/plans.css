@@ -1,0 +1,153 @@
+/* Each tier has an illustrated pass and one purchase action. */
+.pricing-sec{background:var(--ink);padding-bottom:0}
+.plans{max-width:1120px;padding-bottom:clamp(72px,8vw,132px)}
+.plans .h2{text-align:center}
+.tier-picker{
+  display:flex;justify-content:center;align-items:stretch;gap:clamp(22px,4.3vw,76px);
+  margin:clamp(32px,4vw,58px) auto clamp(46px,5vw,76px)
+}
+.tier-picker button{
+  font:530 clamp(1.12rem,1.65vw,1.36rem)/1.24 var(--disp);color:var(--dimmer);
+  min-height:44px;min-width:44px;padding:12px 4px;position:relative;scroll-margin-top:28px;transition:color .24s
+}
+.tier-picker button::after{
+  content:'';height:2px;background:currentColor;position:absolute;inset:auto 0 0;
+  transform:scaleX(0);transition:transform .31s var(--ease-out)
+}
+.tier-picker button:hover{color:var(--bone)}
+.tier-picker [aria-pressed=true]{color:var(--gold)}
+.tier-picker [aria-pressed=true]::after{transform:scaleX(1)}
+.plan{display:grid;grid-template-columns:1.14fr 1fr;gap:9%;align-items:center}
+.pass{container-type:inline-size;align-self:start;margin-top:24px}
+.pass-print{
+  position:relative;isolation:isolate;display:grid;aspect-ratio:820/500;border-radius:3.2cqw;
+  background:var(--ink) var(--art) left center/cover no-repeat;
+  box-shadow:0 2px 1px #cba45e99,0 32px 52px -20px #000b;
+  overflow:hidden;transform:perspective(1300px) rotateY(6deg) rotateZ(-3deg);
+  transition:transform .65s var(--ease-out)
+}
+.pass-print::before,.pass-print::after{position:absolute;content:"";inset:0;pointer-events:none}
+.pass-print::before{
+  background:url(pass.svg) center/100% 100% no-repeat;
+  border-radius:inherit;box-shadow:inset 0 0 0 1px #ffd27a9c
+}
+.pass-print::after{
+  background:linear-gradient(115deg,#fff0 34%,#fff2 48%,#fff1 52%,#fff0 65%) 100% 0/300% 100% no-repeat;
+  transition:background-position 1s var(--ease)
+}
+.plan--free{--art:url(seasons/summer.webp)}
+.plan--core{--art:url(seasons/athens.webp)}
+.plan--elite{--art:url(seasons/blackfriday.webp)}
+.plan--standard{--art:url(seasons/autumn.webp)}
+.plan--full{--art:url(seasons/weekend.webp)}
+.pass-title{
+  position:absolute;inset:16% 3% auto 34%;text-align:center;
+  color:var(--gold-lt);text-shadow:0 2px 2px #000a
+}
+.pass-title span{display:flex;justify-content:center;align-items:center;gap:1.1cqw;font:600 3.25cqw var(--disp);color:#fff}
+.pass-title img{width:6.6cqw;height:6.6cqw}
+.pass-title h3{font:600 14.6cqw/1.05 var(--display);letter-spacing:-.045em;margin-top:3.4cqw}
+.plan--standard h3{font-size:10.7cqw;margin-top:5.8cqw}
+.plan--full .pass-title{left:40%}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .pass:hover .pass-print{transform:perspective(1300px) rotateY(-3deg) rotateZ(0)}
+  .pass:hover .pass-print::after{background-position:0 0}
+}
+.price-line{display:flex;align-items:baseline;gap:6px;font:450 1.22rem var(--body);color:var(--dim);flex-wrap:wrap}
+.plan-price{font:620 clamp(3.1rem,5vw,4.3rem)/1 var(--disp);color:var(--bone);letter-spacing:-.035em}
+.price-line s{align-self:center;font-size:1.45rem;color:var(--dimmer);margin-left:18px;text-decoration-thickness:1.5px}
+.plan-cmp{display:grid;gap:14px;margin:30px 0 22px;list-style:none;font:460 clamp(1.07rem,1.36vw,1.19rem)/1.42 var(--body)}
+.plan-cmp li{display:flex;align-items:baseline;gap:15px}
+.plan-cmp li::before{
+  content:'';display:block;flex:none;width:12px;height:6px;border:solid var(--gold);border-width:0 0 2px 2px;
+  transform:translateY(-3px) rotate(-45deg)
+}
+.plan-details .btn{width:100%;margin-top:26px;min-height:60px;font-size:1.1rem}
+.plan-details .btn span{font-size:1.32em;transition:transform .24s}
+.plan-details .btn:hover span{transform:translateX(4px)}
+.order-info{margin:11px auto 0;text-align:center;color:var(--dimmer);font-size:.94rem}
+.order-info a{margin-left:8px;text-decoration:underline;text-underline-offset:3px}
+.order-info a:hover{color:var(--gold-lt)}
+.lifetime{font-size:1rem;color:var(--dim)}
+.lock-demo summary,.plan-lock{display:flex;align-items:center;gap:10px;line-height:1.4;color:var(--gold-lt);font-size:1rem;min-height:44px}
+.lock-demo summary{list-style:none;cursor:pointer}
+.lock-demo summary::-webkit-details-marker{display:none}
+.lock-demo summary::after{
+  content:'';width:8px;height:8px;flex:none;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+  margin:0 4px 4px auto;transform:rotate(45deg);transition:transform .25s
+}
+.lock-demo[open] summary::after{transform:rotate(225deg);margin-bottom:-4px}
+.lock-demo svg,.plan-lock svg{flex:none;color:var(--gold)}
+@supports (interpolate-size:allow-keywords){
+  @media(prefers-reduced-motion:no-preference){
+    .lock-demo{interpolate-size:allow-keywords}
+    .lock-demo::details-content{
+      height:0;overflow:clip;transition:height .26s var(--ease),content-visibility .26s allow-discrete
+    }
+    .lock-demo[open]::details-content{height:auto}
+  }
+}
+.lock-example{
+  display:flex;flex-direction:column;gap:16px;margin:12px 0 0;
+  padding:22px 0;border-block:1px solid var(--hair)
+}
+.lock-example label{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:1rem}
+.lock-example select{
+  font:500 1rem var(--body);cursor:pointer;color:var(--ink);background:var(--ice);
+  border-radius:var(--r);border:0;padding:9px;min-height:44px
+}
+.saving-result{font-weight:550;color:var(--gold-lt)}
+
+/* Hourly private tuition listings, beside the monthly group programme. */
+.core-value{color:#10284b;background:var(--ice);padding-block:clamp(58px,6.5vw,98px)}
+.tuition{max-width:1120px;display:grid;grid-template-columns:1.14fr 1fr;gap:9%;align-items:center}
+.day-price{display:flex;align-items:center;gap:6%}
+.day-price .engraving{width:32%;--x:100%;--y:0%}
+.day-price h3{font:600 clamp(2rem,3.3vw,3.25rem)/1.15 var(--display);letter-spacing:-.04em}
+.day-price p{margin-top:14px;font-size:1.08rem}
+.tutor-rates h3{font:600 1.46rem var(--disp);margin-bottom:12px}
+.tutor-rates a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 0;font-size:1.17rem;font-weight:600;line-height:1.38}
+.tutor-rates a+a{border-top:1px solid #15386a38}
+.tutor-rates a:last-child{padding-bottom:0}
+.tutor-rates small{display:block;margin-top:3px;font-size:1rem;font-weight:420;color:#344c69;text-wrap:pretty}
+.tutor-rates a svg{display:inline-block;color:#155a9b;transition:transform .25s}
+.tutor-rates a:hover svg{transform:translate(2px,-2px)}
+.tutor-rates a:hover{color:#004e96}
+.tutor-rates strong{font:620 1.85rem var(--disp);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tutor-rates strong span{font:450 1rem var(--body);margin-left:3px}
+@media(max-width:1080px){
+  .plan,.tuition{gap:6%;grid-template-columns:1fr 1fr}
+  .pass{margin-top:40px}
+  .day-price h3{font-size:3.3vw}
+}
+@media(max-width:830px){
+  .plan,.tuition{grid-template-columns:1fr;max-width:510px;margin-inline:auto;gap:42px}
+  .pass{width:85%;margin:0 auto}
+  .pass-print{transform:rotate(-2deg)}
+  .price-line{justify-content:center}
+  .day-price h3{font-size:clamp(1.9rem,6.7vw,2.5rem)}
+  .tutor-rates h3{font-size:1.3rem}
+  .tier-picker{gap:0;flex-wrap:wrap;justify-content:space-between;max-width:500px}
+  .tier-picker button{padding:12px 3px;font-size:clamp(.96rem,4vw,1.2rem);scroll-margin-top:10px}
+}
+@media(max-width:560px){
+  .plan{gap:32px}
+  .plans .h2{font-size:clamp(1.65rem,7.6vw,2.35rem)}
+  .plan-cmp li{text-wrap:pretty}
+  .tier-picker{margin:22px auto 32px}
+  .pass{width:86%;max-width:330px}
+  .price-line{font-size:1.07rem}
+  .price-line s{font-size:1.23rem}
+  .plan-cmp{margin:24px 0 16px;gap:12px;font-size:1rem}
+  .plan-details .btn{margin-top:20px;min-height:54px}
+  .order-info{font-size:.9rem}
+  .order-info a{display:inline-block;min-width:44px;padding:8px 0;margin-block:-8px}
+  .tutor-rates a{font-size:1.1rem}
+  .tutor-rates strong{font-size:1.6rem}
+  .day-price p{margin-top:8px;font-size:1rem;text-wrap:balance}
+  .day-price .engraving{width:27%}
+}
+@media(prefers-reduced-motion:reduce){
+  .pass-print,.pass-print::after,.tier-picker button::after,.lock-demo summary::after,
+  .plan-details .btn span,.tutor-rates a svg{transition:none}
+}

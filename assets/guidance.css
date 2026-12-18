@@ -26,22 +26,15 @@
 .personal summary{cursor:pointer;width:fit-content;font-weight:600;padding:10px 0;color:#104579}
 .money-inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:12px 0}
 .money-inputs label{font-weight:550}
-.money-inputs input,.lock-demo select{font:500 1.04rem var(--body);color:#081f42;background:white;padding:10px 12px;border:1px solid #839bb5;border-radius:3px}
+.money-inputs input{font:500 1.04rem var(--body);color:#081f42;background:white;padding:10px 12px;border:1px solid #839bb5;border-radius:3px}
 .money-inputs input{display:block;width:100%;margin-top:6px}
 .money-result{font-weight:600}
 .personal small{color:#304c72}
-.lock-demo{margin-top:42px;padding:32px 5%;background:var(--ink-2);text-align:center}
-.lock-demo h3{font:600 clamp(1.5rem,2.3vw,2rem)/1.2 var(--display)}
-.lock-demo>div{display:flex;justify-content:center;align-items:center;gap:12px 32px;flex-wrap:wrap;margin:24px 0 18px}
-.lock-demo select{margin-left:8px;background:var(--ice);cursor:pointer}
-.saving-result{color:var(--gold-lt);font-size:1.2rem;font-weight:570}
-.lock-demo small{color:var(--dim)}
 @media(max-width:960px){
 .journey{grid-template-columns:1fr;max-width:640px;margin:32px auto 0;gap:24px}
 .directions article{min-height:190px}
 .money-inputs{grid-template-columns:1fr}
 .money-inputs label{display:grid;grid-template-columns:1fr 42%;align-items:center;gap:4px}
-.lock-demo label{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left}
 }
 @media(max-width:600px){
 .pin{height:33px;width:33px;font-size:1rem}
@@ -50,10 +43,8 @@
 .sail{gap:6px;font-size:.95rem}
 .chapters{gap:0 15px}
 .chapters button{font-size:.85rem}
-.lock-demo{padding:24px 14px}
-.lock-demo select{font-size:1rem;padding-inline:6px}
 }
-.personal small,.lock-demo small,.assumptions{display:block;font-size:1rem;line-height:1.55;margin-top:10px}
+.personal small,.assumptions{display:block;font-size:1rem;line-height:1.55;margin-top:10px}
 .pin::before{inset:-10px}
 .chapters button{font-size:1rem}
 @media(max-width:600px){
@@ -90,40 +81,3 @@
 .seat-modal a{margin-top:22px}
 .spinner{margin:0 auto 24px;width:52px;height:52px;border:4px solid #30476a;border-top-color:var(--gold);border-radius:50%}
 .year-figure{font-variant-numeric:tabular-nums}
-
-/* Monthly group access and published private tuition rates. */
-.order-info{margin-top:12px;font-size:.95rem;line-height:1.65;color:var(--dim)}
-.order-info a,.core-value a{color:var(--gold-lt);text-decoration:underline;text-underline-offset:3px}
-.order-info a{display:inline-block;margin-right:12px}
-.core-value{
-  grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.07fr);
-  margin-top:44px;padding-top:48px;gap:32px 7%;border-top:1px solid var(--hair)
-}
-.core-value h3{font:600 clamp(2rem,3.35vw,3.4rem)/1.16 var(--display);letter-spacing:-.035em}
-.core-value h3 span{font-variant-numeric:tabular-nums}
-.core-value p{margin-top:18px;max-width:42ch;color:var(--dim);text-wrap:pretty}
-.core-value p b{color:var(--bone)}
-.core-value small{display:block;margin-top:14px;font-size:.95rem;color:var(--dimmer)}
-.core-value label,.costs>div{display:flex;align-items:center;justify-content:space-between;gap:14px;line-height:1.35}
-.core-value label{font-weight:600;font-size:1.16rem}
-.core-value select{
-  cursor:pointer;padding:9px 10px;background:var(--ice);color:var(--ink);
-  font:540 1rem/1.3 var(--body);border:0;border-radius:var(--r);min-height:44px
-}
-.costs>div{position:relative;margin-top:19px;padding-bottom:13px;font-size:1rem;align-items:baseline}
-.costs b{font:600 1.2rem/1.3 var(--disp);font-variant-numeric:tabular-nums}
-.costs>div:first-child{color:var(--gold);font-weight:600}
-.costs>div::before,.costs>div::after{content:'';position:absolute;inset:auto 0 0;height:6px;background:var(--hair)}
-.costs>div::after{background:#91b5e1;transform:scaleX(var(--fraction,0));transform-origin:left}
-.costs>div:first-child::after{background:var(--gold)}
-.core-value summary{margin-top:12px;padding-block:10px;cursor:pointer;color:var(--gold-lt);font-size:1rem;width:fit-content}
-.core-value details p{margin-top:0;font-size:1rem;max-width:none}
-@media(prefers-reduced-motion:no-preference){
-  .costs>div::after{transition:transform .45s var(--ease-out)}
-}
-@media(max-width:970px){
-  .core-value{grid-template-columns:1fr;margin-top:32px;padding-top:32px}
-  .core-value label{font-size:1.05rem}
-  .core-value select{padding-inline:6px}
-}
-.costs .hourly-rate{white-space:nowrap}

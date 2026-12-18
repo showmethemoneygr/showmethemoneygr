@@ -6,6 +6,7 @@
   const wrap = (n, size) => (n % size + size) % size;
   let page = 0;
   let tier = 'core';
+  const tiers = ['free','core','elite','standard','full'];
   let showingGoal = false;
 
   function course(scope) {
@@ -114,23 +115,23 @@
   }
 
   function choose(name, animate = true) {
-    if (!['free','core','elite','standard','full'].includes(name)) return;
+    if (!tiers.includes(name)) return;
     const previous = tier;
     tier = name;
     scopes.forEach(scope => {
-      const single = tier==='standard' || tier==='full';
-      scope.querySelector('.one-time').hidden = !single;
-      scope.querySelector('.lock-demo').hidden = tier !== 'core';
-      scope.querySelector('.oto-modal-note').hidden = !single;
-      scope.querySelector('.subscription-links').hidden = single;
+      scope.querySelector('.core-value').hidden = tier !== 'core';
       scope.querySelectorAll('[data-tier]').forEach(button => {
         button.setAttribute('aria-pressed', String(button.dataset.tier === tier));
       });
       scope.querySelectorAll('.plan').forEach(plan => {
         plan.hidden = !plan.classList.contains('plan--' + tier);
         if (plan.hidden || previous === tier || !animate || reduced.matches) return;
-        plan.animate([{opacity:.4, transform:'translateY(8px)'},{opacity:1, transform:'none'}],
-                     {duration:320, easing:'ease-out'});
+        const direction = tiers.indexOf(tier) > tiers.indexOf(previous) ? 1 : -1;
+        plan.querySelector('.pass').animate([
+          {opacity:.4,transform:'perspective(1200px) translateX('+direction*24+'px) rotateY('+direction*13+'deg)'},
+          {opacity:1,transform:'none'}
+        ], {duration:490,easing:'cubic-bezier(.18,.72,.2,1)'});
+        plan.querySelector('.plan-details').animate([{opacity:.55},{opacity:1}],{duration:280});
       });
     });
   }

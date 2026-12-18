@@ -31,9 +31,10 @@
 <link rel="preload" href="./assets/fonts/serif-display.ttf" as="font" type="font/ttf" crossorigin>
 <script src="./assets/calendar.js?v=478f07c28759"></script>
 <link rel="stylesheet" href="./assets/site.css?v=edf8d2c84d66">
-<link rel="stylesheet" href="./assets/components.css?v=bc56d92a7986">
-<link rel="stylesheet" href="./assets/home.css?v=b9791de223cb">
-<link rel="stylesheet" href="./assets/guidance.css?v=8b93beb870c4">
+<link rel="stylesheet" href="./assets/components.css?v=50eb85d023b2">
+<link rel="stylesheet" href="./assets/home.css?v=77449f1942b6">
+<link rel="stylesheet" href="./assets/guidance.css?v=c576d630c5e9">
+<link rel="stylesheet" href="./assets/plans.css?v=a216451bb420">
 
 <script type="application/ld+json">
 {
@@ -108,8 +109,7 @@ window.SMTM = {
     core:        "https://showmethemoneygr.lemonsqueezy.com/checkout/buy/e6be3cae-0eaf-45d9-a747-f67e37376b25",
     elite:       "https://showmethemoneygr.lemonsqueezy.com/checkout/buy/921a55c3-f253-41cd-b208-fce7d660afc1",
     otoStandard: "https://showmethemoneygr.lemonsqueezy.com/checkout/buy/94b1e55c-2c61-4864-a9a5-f4980f397ff2",
-    otoFull:     "https://showmethemoneygr.lemonsqueezy.com/checkout/buy/d048ca7e-22a6-4948-a24f-7eef0a4343ec",
-    freeFinal:   ""    /* leave "" and it reuses urls.free */
+    otoFull:     "https://showmethemoneygr.lemonsqueezy.com/checkout/buy/d048ca7e-22a6-4948-a24f-7eef0a4343ec"
   },
 
   /* --- DEV TEST CHECKOUT ---
@@ -594,168 +594,171 @@ window.SMTM = {
   </div>
 </section>
 
-<section class="sec tint pricing-sec" id="pricing-en" data-pricing-sec aria-label="Join">
-  <div class="shell">
-    <div class="sec-head center">
-      <h2 class="h2">Choose how you want to learn.</h2>
-      <p class="offer" data-offer hidden>Offer active</p>
+<section class="sec pricing-sec" id="pricing-en" data-pricing-sec aria-labelledby="plans-en">
+  <div class="shell plans">
+    <h2 class="h2" id="plans-en">Choose how you want to learn.</h2>
+    <div class="tier-picker" role="group" aria-label="Choose a plan">
+      <button type="button" data-tier="free" id="free-en" aria-controls="plan-free-en" aria-pressed="false">Free</button>
+      <button type="button" data-tier="core" id="core-en" aria-controls="plan-core-en" aria-pressed="true">Core</button>
+      <button type="button" data-tier="elite" id="elite-en" aria-controls="plan-elite-en" aria-pressed="false">Elite</button>
+      <button type="button" data-tier="standard" aria-label="Standard Access, one-time payment" id="standard-en" aria-controls="plan-standard-en" aria-pressed="false">Standard</button>
+      <button type="button" data-tier="full" aria-label="Full Access, one-time payment" id="full-en" aria-controls="plan-full-en" aria-pressed="false">Full</button>
     </div>
 
-    <div class="plans">
-      <div class="tier-picker" role="group" aria-label="Join">
-        <button type="button" data-tier="free" id="free-en">Free <span>€0</span></button>
-        <button type="button" data-tier="core" id="core-en" aria-pressed="true">Core <span><b data-price="core">€49</b>/month</span></button>
-        <button type="button" data-tier="elite" id="elite-en">Elite <span><b data-price="elite">€199</b>/month</span></button>
-        <button type="button" data-tier="standard" id="standard-en">Standard Access <span><b data-price="otoStd">€297</b> once</span></button>
-        <button type="button" data-tier="full" id="full-en">Full Access <span><b data-price="otoFull">€327</b> once</span></button>
-      </div>
-      <div class="one-time" aria-label="One-time access" hidden>
-        <h3 class="h3">Pay once. Keep the lessons.</h3>
-        <p class="lede">Get <strong>lifetime access</strong> to the modules, tools and PDFs in your package as purchased. Future updates, live sessions, Daily Gems, the community and Q&amp;A are excluded.</p>
-      </div>
-      <div class="plan plan--free">
-        <div class="plan-top">
-          <div class="member-scene" aria-hidden="true"></div>
-          <div class="plan-heading"><div class="plan-name">Free</div></div>
-          <div class="price-line"><div class="plan-price">€0</div></div>
-          <div class="deal free-deal">Free lessons<br>No card</div>
-          <p class="plan-desc">See the method before you spend a euro.</p>
-        </div>
-        <div class="plan-action">
-          <a class="btn btn--ghost btn--wide" href="#" data-cta="free">Join free</a>
-        </div>
-        <ul class="plan-cmp" role="list">
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Free Lessons channel</span></li>
-          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Not included"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>All 8 modules, 37 lessons</span></li>
-          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Not included"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>My Daily Gems</span></li>
-          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Not included"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Ask my team of specialists</span></li>
-          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Not included"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Weekly live on the charts</span></li>
-          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Not included"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Private community of serious Greek investors</span></li>
-          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Not included"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Private Q&amp;A with me</span></li>
-          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Not included"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Private Elite chat</span></li>
-          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Not included"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Monthly session on portfolio risk</span></li>
-        </ul>
-      </div>
-
-      <div class="plan plan--core">
-        <div class="plan-top">
-          <div class="member-scene" aria-hidden="true"></div>
-          <div class="plan-heading"><div class="plan-name">Core</div><span class="plan-note">The full system</span></div>
-          <div class="price-line"><span class="was" data-was="core">€89</span><div class="plan-price"><span data-price="core">€49</span><sub>/mo</sub></div></div>
-          <div class="deal" data-deal="core">Save 45%</div>
-          <p class="plan-desc">Full course, weekly live &amp; Daily Gems.</p>
-        </div>
-        <div class="plan-action">
-          <a class="btn btn--gold btn--wide" href="#" data-cta="core">Join Core →</a>
-          <p class="order-info">Test checkout only. No charge or paid access.<br><a href="./terms.html#billing-en">Terms &amp; billing</a> <a href="./terms.html#withdraw-en">Withdrawal</a> <a href="./privacy.html#data-en">Privacy</a></p>
-          <p class="plan-lock"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.75 10V7a5.25 5.25 0 0 1 10.5 0v3"/><rect x="4" y="10" width="16" height="12" rx="1.8"/><path d="M12 15v2.5"/></svg><span>Join at <b data-price="core">€49</b>/month. Keep that rate through every price rise while your subscription stays active.</span></p>
-        </div>
-        <ul class="plan-cmp" role="list">
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Free Lessons channel</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>All 8 modules, 37 lessons</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>My Daily Gems</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Ask my team of specialists</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Weekly live on the charts</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Private community of serious Greek investors</span></li>
-          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Not included"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Private Q&amp;A with me</span></li>
-          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Not included"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Private Elite chat</span></li>
-          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Not included"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Monthly session on portfolio risk</span></li>
-        </ul>
-        <div class="core-value">
-          <div>
-            <h3><span data-daily>€1.63</span> a day</h3>
-            <p>For <b data-price="core">€49</b> a month, join me live each week to work through Greek stocks together. You also get 37 lessons, my Daily Gems and answers from my team.</p>
-            <small>Based on 30 days. Billed monthly.</small>
-          </div>
-          <div>
-            <label>Compare with private lessons
-              <select data-hours><option value="1">1 hour</option><option value="2">2 hours</option><option value="3">3 hours</option><option value="4" selected>4 hours</option></select>
-            </label>
-            <div class="costs" aria-live="polite" aria-atomic="true">
-              <div>Core, one month in a group<b data-price="core">€49</b></div>
-              <div><span>Investment analysis, <span class="hourly-rate">€23/h</span></span><b data-hourly="23">€92</b></div>
-              <div><span>Portfolio management, <span class="hourly-rate">€40/h</span></span><b data-hourly="40">€160</b></div>
-            </div>
-            <details>
-              <summary>Sources and calculation</summary>
-              <p>Greek private tuition rates checked on 19 December 2026.
-                <a href="https://www.instateacher.gr/idiaitera-mathimata/panepisthmiaka/aksiologisi-ependiseon" rel="noopener" target="_blank">Instateacher</a> lists a university subject average of €23/hour. One tutor on
-                <a href="https://www.superprof.gr/idia-tera-math-mata-risk-management-portfolio-management-wealth-management-finance-panepistimiak-pedo.html" rel="noopener" target="_blank">Superprof</a> lists €40/hour for an individual undergraduate lesson. I multiply the hourly rates by the paid hours you select, excluding bundles and the free 30-minute introduction. Core includes group teaching. This example compares costs only.</p>
-            </details>
+    <div class="plan plan--free" id="plan-free-en" role="region" aria-labelledby="pass-free-en" hidden>
+      <div class="pass">
+        <div class="pass-print">
+          <div class="pass-title">
+            <span aria-hidden="true"><img src="./logo.png" alt="" width="48" height="48">Show Me The Money</span>
+            <h3 id="pass-free-en">Free</h3>
           </div>
         </div>
       </div>
-
-      <div class="plan plan--elite">
-        <div class="plan-top">
-          <div class="member-scene" aria-hidden="true"></div>
-          <div class="plan-heading"><div class="plan-name">Elite</div><span class="plan-note">Up to 10 members</span></div>
-          <div class="price-line"><span class="was" data-was="elite">€299</span><div class="plan-price"><span data-price="elite">€199</span><sub>/mo</sub></div></div>
-          <div class="deal" data-deal="elite">Save 33%</div>
-          <p class="plan-desc">Talk through real trades with me in private.</p>
-        </div>
-        <div class="plan-action">
-          <a class="btn btn--ghost btn--wide check-elite" href="#" data-cta="elite">Check eligibility</a>
-          <p class="order-info">Test checkout only. No charge or paid access.<br><a href="./terms.html#billing-en">Terms &amp; billing</a> <a href="./terms.html#withdraw-en">Withdrawal</a> <a href="./privacy.html#data-en">Privacy</a></p>
-          <p class="plan-lock"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.75 10V7a5.25 5.25 0 0 1 10.5 0v3"/><rect x="4" y="10" width="16" height="12" rx="1.8"/><path d="M12 15v2.5"/></svg><span>Join at <b data-price="elite">€199</b>/month. Keep that rate through every price rise while your subscription stays active.</span></p>
+      <div class="plan-details">
+        <div class="price-line">
+          <span class="plan-price">€0</span>
         </div>
         <ul class="plan-cmp" role="list">
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Free Lessons channel</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>All 8 modules, 37 lessons</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>My Daily Gems</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Ask my team of specialists</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Weekly live on the charts</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Private community of serious Greek investors</span></li>
-          <li class="feat-yes feat-elite"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Ask me how I weighed the risk on a trade I made. Keep asking until you understand my reasoning.</span></li>
-          <li class="feat-yes feat-elite"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Private Elite chat</span></li>
-          <li class="feat-yes feat-elite"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Monthly session on portfolio risk</span></li>
+          <li>Try my first lessons on Discord</li>
+          <li>No card required</li>
         </ul>
+        <a class="btn btn--gold" href="#" data-cta="free">Join free <span aria-hidden="true">→</span></a>
       </div>
-      <div class="plan plan--standard single" hidden>
-        <div class="plan-top">
-          <div class="member-scene" aria-hidden="true"></div>
-          <div class="oto-name">Standard Access</div>
-          <div class="oto-priceline"><span class="was" data-was="otoStd">€497</span><div class="oto-price" data-price="otoStd">€297</div></div>
-          <div class="oto-sub" data-deal="otoStd">One-time offer</div>
+    </div>
+
+    <div class="plan plan--core" id="plan-core-en" role="region" aria-labelledby="pass-core-en">
+      <div class="pass">
+        <div class="pass-print">
+          <div class="pass-title">
+            <span aria-hidden="true"><img src="./logo.png" alt="" width="48" height="48">Show Me The Money</span>
+            <h3 id="pass-core-en">Core</h3>
+          </div>
         </div>
-        <div class="plan-action"><a class="btn btn--ghost btn--wide" href="#" data-cta="oto-standard">Get Standard Access →</a>
-          <p class="order-info">Test checkout only. No charge or paid access.<br><a href="./terms.html#billing-en">Terms &amp; billing</a> <a href="./terms.html#withdraw-en">Withdrawal</a> <a href="./privacy.html#data-en">Privacy</a></p></div>
-        <ul class="plan-cmp">
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Modules 1 to 7, 30 lessons</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Lifetime access, watch any time</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>PDFs included with your modules</span></li>
-          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Not included"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Module 8: The Vault</span></li>
-          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Not included"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>The Google Sheets strategy template</span></li>
-        </ul>
       </div>
-      <div class="plan plan--full single" hidden>
-        <div class="plan-top">
-          <div class="member-scene" aria-hidden="true"></div>
-          <div class="plan-heading"><div class="oto-name">Full Access</div><span class="plan-note">Best value</span></div>
-          <div class="oto-priceline"><span class="was" data-was="otoFull">€597</span><div class="oto-price" data-price="otoFull">€327</div></div>
-          <div class="oto-sub" data-deal="otoFull">Only €30 more</div>
+      <div class="plan-details">
+        <div class="price-line">
+          <span class="plan-price" data-price="core">€49</span>
+          <span>/month</span>
+          <s data-was="core">€89</s>
         </div>
-        <div class="plan-action"><a class="btn btn--gold btn--wide" href="#" data-cta="oto-full">Get Full Access →</a>
-          <p class="order-info">Test checkout only. No charge or paid access.<br><a href="./terms.html#billing-en">Terms &amp; billing</a> <a href="./terms.html#withdraw-en">Withdrawal</a> <a href="./privacy.html#data-en">Privacy</a></p></div>
-        <ul class="plan-cmp">
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Modules 1 to 7, 30 lessons</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Lifetime access, watch any time</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>PDFs included with your modules</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Module 8: The Vault</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Included"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>The Google Sheets strategy template</span></li>
+        <ul class="plan-cmp" role="list">
+          <li>37 lessons across 8 modules</li>
+          <li>Weekly live classes with me</li>
+          <li>Daily Gems and my private community</li>
+          <li>Ask my team of specialists</li>
         </ul>
+        <details class="lock-demo">
+          <summary><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.75 10V7a5.25 5.25 0 0 1 10.5 0v3"/><rect x="4" y="10" width="16" height="12" rx="1.8"/><path d="M12 15v2.5"/></svg><span>Rate locked while you’re subscribed.</span></summary>
+          <div class="lock-example">
+            <label>If the price rises to <select data-hypo></select></label>
+            <label>For <select data-years><option value="1">1 year</option><option value="3">3 years</option><option value="5">5 years</option><option value="10">10 years</option></select></label>
+            <p aria-live="polite" class="saving-result"></p>
+          </div>
+        </details>
+        <a class="btn btn--gold" href="#" data-cta="core">Join Core <span aria-hidden="true">→</span></a>
+        <p class="order-info">Test checkout. No charge or access. <a href="./terms.html#billing-en">Terms</a></p>
       </div>
-      <div class="lock-demo">
- <h3>What could your price lock save you?</h3>
- <div><label>If new members pay <select data-hypo></select></label>
- <label>For <select data-years><option value="1">1 year</option><option value="3">3 years</option><option value="5">5 years</option><option value="10">10 years</option></select></label></div>
- <p aria-live="polite" class="saving-result"></p><small>Illustration only. Future rates are hypothetical.</small></div>
-      <div class="subscription-links">
-        <a class="downlink" href="#standard-en">Don't want a membership? See the one-time access options →</a>
-        <div class="free-invite"><a class="free-link" href="#" data-cta="free-final">Try Free →</a>
-      <p class="note" style="text-align:center">No card required to start</p></div>
+    </div>
+
+    <div class="plan plan--elite" id="plan-elite-en" role="region" aria-labelledby="pass-elite-en" hidden>
+      <div class="pass">
+        <div class="pass-print">
+          <div class="pass-title">
+            <span aria-hidden="true"><img src="./logo.png" alt="" width="48" height="48">Show Me The Money</span>
+            <h3 id="pass-elite-en">Elite</h3>
+          </div>
+        </div>
       </div>
-      <p hidden class="oto-modal-note">Content only. No community, no live sessions, no Q&amp;A.</p>
+      <div class="plan-details">
+        <div class="price-line">
+          <span class="plan-price" data-price="elite">€199</span>
+          <span>/month</span>
+          <s data-was="elite">€299</s>
+        </div>
+        <ul class="plan-cmp" role="list">
+          <li>Everything in Core</li>
+          <li>Private Q&amp;A with me, including follow-ups</li>
+          <li>Monthly session on portfolio risk</li>
+          <li>Private chat for up to 10 members</li>
+        </ul>
+        <p class="plan-lock"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.75 10V7a5.25 5.25 0 0 1 10.5 0v3"/><rect x="4" y="10" width="16" height="12" rx="1.8"/><path d="M12 15v2.5"/></svg><span>Rate locked while you’re subscribed.</span></p>
+        <a class="btn btn--gold check-elite" href="#" data-cta="elite">Check availability <span aria-hidden="true">→</span></a>
+        <p class="order-info">Test checkout. No charge or access. <a href="./terms.html#billing-en">Terms</a></p>
+      </div>
+    </div>
+
+    <div class="plan plan--standard" id="plan-standard-en" role="region" aria-labelledby="pass-standard-en" hidden>
+      <div class="pass">
+        <div class="pass-print">
+          <div class="pass-title">
+            <span aria-hidden="true"><img src="./logo.png" alt="" width="48" height="48">Show Me The Money</span>
+            <h3 id="pass-standard-en">Standard</h3>
+          </div>
+        </div>
+      </div>
+      <div class="plan-details">
+        <div class="price-line">
+          <span class="plan-price" data-price="otoStd">€297</span>
+          <span>once</span>
+          <s data-was="otoStd">€497</s>
+        </div>
+        <ul class="plan-cmp" role="list">
+          <li>Modules 1 to 7, with 30 lessons</li>
+          <li>Course tools and PDFs included</li>
+        </ul>
+        <p class="lifetime">Lifetime access to your edition. Updates, live sessions, community and Q&amp;A are excluded.</p>
+        <a class="btn btn--gold" href="#" data-cta="oto-standard">Get Standard Access <span aria-hidden="true">→</span></a>
+        <p class="order-info">Test checkout. No charge or access. <a href="./terms.html#billing-en">Terms</a></p>
+      </div>
+    </div>
+
+    <div class="plan plan--full" id="plan-full-en" role="region" aria-labelledby="pass-full-en" hidden>
+      <div class="pass">
+        <div class="pass-print">
+          <div class="pass-title">
+            <span aria-hidden="true"><img src="./logo.png" alt="" width="48" height="48">Show Me The Money</span>
+            <h3 id="pass-full-en">Full</h3>
+          </div>
+        </div>
+      </div>
+      <div class="plan-details">
+        <div class="price-line">
+          <span class="plan-price" data-price="otoFull">€327</span>
+          <span>once</span>
+          <s data-was="otoFull">€597</s>
+        </div>
+        <ul class="plan-cmp" role="list">
+          <li>All 37 lessons, including The Vault</li>
+          <li>My strategy template for Google Sheets</li>
+          <li>Course tools and PDFs included</li>
+        </ul>
+        <p class="lifetime">Lifetime access to your edition. Updates, live sessions, community and Q&amp;A are excluded.</p>
+        <a class="btn btn--gold" href="#" data-cta="oto-full">Get Full Access <span aria-hidden="true">→</span></a>
+        <p class="order-info">Test checkout. No charge or access. <a href="./terms.html#billing-en">Terms</a></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="core-value">
+    <div class="shell tuition">
+      <div class="day-price">
+        <div class="engraving" aria-hidden="true"></div>
+        <div>
+          <h3><span data-daily>€1.63</span> a day</h3>
+          <p>Core group membership at <b data-price="core">€49</b>/month</p>
+        </div>
+      </div>
+      <div class="tutor-rates">
+        <h3>Private lessons</h3>
+        <a href="https://www.instateacher.gr/idiaitera-mathimata/panepisthmiaka/aksiologisi-ependiseon" target="_blank" rel="noopener">
+          <span>Instateacher <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 14 14 2M3 2h11v11"/></svg><small>Investment analysis, average rate</small></span>
+          <strong>€23<span>/hour</span></strong>
+        </a>
+        <a href="https://www.superprof.gr/idia-tera-math-mata-risk-management-portfolio-management-wealth-management-finance-panepistimiak-pedo.html" target="_blank" rel="noopener">
+          <span>Superprof <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 14 14 2M3 2h11v11"/></svg><small>Portfolio management with Ioannis T.</small></span>
+          <strong>€40<span>/hour</span></strong>
+        </a>
+      </div>
     </div>
   </div>
 </section>
@@ -1333,168 +1336,171 @@ window.SMTM = {
   </div>
 </section>
 
-<section class="sec tint pricing-sec" id="pricing-el" data-pricing-sec aria-label="Γίνε μέλος">
-  <div class="shell">
-    <div class="sec-head center">
-      <h2 class="h2">Πώς θέλεις να μάθεις;</h2>
-      <p class="offer" data-offer hidden>Ενεργή προσφορά</p>
+<section class="sec pricing-sec" id="pricing-el" data-pricing-sec aria-labelledby="plans-el">
+  <div class="shell plans">
+    <h2 class="h2" id="plans-el">Πώς θέλεις να μάθεις;</h2>
+    <div class="tier-picker" role="group" aria-label="Επιλογή πακέτου">
+      <button type="button" data-tier="free" id="free-el" aria-controls="plan-free-el" aria-pressed="false">Free</button>
+      <button type="button" data-tier="core" id="core-el" aria-controls="plan-core-el" aria-pressed="true">Core</button>
+      <button type="button" data-tier="elite" id="elite-el" aria-controls="plan-elite-el" aria-pressed="false">Elite</button>
+      <button type="button" data-tier="standard" aria-label="Standard Access, εφάπαξ" id="standard-el" aria-controls="plan-standard-el" aria-pressed="false">Standard</button>
+      <button type="button" data-tier="full" aria-label="Full Access, εφάπαξ" id="full-el" aria-controls="plan-full-el" aria-pressed="false">Full</button>
     </div>
 
-    <div class="plans">
-      <div class="tier-picker" role="group" aria-label="Εγγραφή">
-        <button type="button" data-tier="free" id="free-el">Free <span>€0</span></button>
-        <button type="button" data-tier="core" id="core-el" aria-pressed="true">Core <span><b data-price="core">€49</b>/μήνα</span></button>
-        <button type="button" data-tier="elite" id="elite-el">Elite <span><b data-price="elite">€199</b>/μήνα</span></button>
-        <button type="button" data-tier="standard" id="standard-el">Standard Access <span><b data-price="otoStd">€297</b> εφάπαξ</span></button>
-        <button type="button" data-tier="full" id="full-el">Full Access <span><b data-price="otoFull">€327</b> εφάπαξ</span></button>
-      </div>
-      <div class="one-time" aria-label="Εφάπαξ πρόσβαση" hidden>
-        <h3 class="h3">Πληρώνεις μία φορά. Κρατάς τα μαθήματα.</h3>
-        <p class="lede">Έχεις <strong>ισόβια πρόσβαση</strong> στις ενότητες, τα εργαλεία και τα PDF του πακέτου σου όπως ήταν την ημέρα της αγοράς. Δεν περιλαμβάνονται μελλοντικές ενημερώσεις, live, Daily Gems, κοινότητα ή ερωτήσεις.</p>
-      </div>
-      <div class="plan plan--free">
-        <div class="plan-top">
-          <div class="member-scene" aria-hidden="true"></div>
-          <div class="plan-heading"><div class="plan-name">Free</div></div>
-          <div class="price-line"><div class="plan-price">€0</div></div>
-          <div class="deal free-deal">Δωρεάν μαθήματα<br>Χωρίς κάρτα</div>
-          <p class="plan-desc">Δες τη μέθοδο πριν δώσεις ένα ευρώ.</p>
-        </div>
-        <div class="plan-action">
-          <a class="btn btn--ghost btn--wide" href="#" data-cta="free">Μπες δωρεάν</a>
-        </div>
-        <ul class="plan-cmp" role="list">
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Κανάλι με δωρεάν μαθήματα</span></li>
-          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Δεν περιλαμβάνεται"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Και οι 8 ενότητες, 37 μαθήματα</span></li>
-          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Δεν περιλαμβάνεται"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Τα Daily Gems μου</span></li>
-          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Δεν περιλαμβάνεται"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Ρώτα τους ειδικούς της ομάδας μου</span></li>
-          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Δεν περιλαμβάνεται"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Εβδομαδιαίο live πάνω στα charts</span></li>
-          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Δεν περιλαμβάνεται"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Κλειστή κοινότητα σοβαρών επενδυτών</span></li>
-          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Δεν περιλαμβάνεται"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Ιδιωτική συζήτηση μαζί μου</span></li>
-          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Δεν περιλαμβάνεται"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Ιδιωτικό κανάλι Elite</span></li>
-          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Δεν περιλαμβάνεται"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Μηνιαία συζήτηση για το ρίσκο ενός χαρτοφυλακίου</span></li>
-        </ul>
-      </div>
-
-      <div class="plan plan--core">
-        <div class="plan-top">
-          <div class="member-scene" aria-hidden="true"></div>
-          <div class="plan-heading"><div class="plan-name">Core</div><span class="plan-note">Το πλήρες σύστημα</span></div>
-          <div class="price-line"><span class="was" data-was="core">€89</span><div class="plan-price"><span data-price="core">€49</span><sub>/μήνα</sub></div></div>
-          <div class="deal" data-deal="core">Κερδίζεις 45%</div>
-          <p class="plan-desc">Όλα τα μαθήματα, live &amp; Daily Gems.</p>
-        </div>
-        <div class="plan-action">
-          <a class="btn btn--gold btn--wide" href="#" data-cta="core">Πάρε το Core →</a>
-          <p class="order-info">Δοκιμαστική πληρωμή χωρίς χρέωση ή πρόσβαση.<br><a href="./terms.html#billing-el">Όροι και χρεώσεις</a> <a href="./terms.html#withdraw-el">Υπαναχώρηση</a> <a href="./privacy.html#data-el">Απόρρητο</a></p>
-          <p class="plan-lock"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.75 10V7a5.25 5.25 0 0 1 10.5 0v3"/><rect x="4" y="10" width="16" height="12" rx="1.8"/><path d="M12 15v2.5"/></svg><span>Μπαίνεις με <b data-price="core">€49</b>/μήνα. Όσο συνεχίζεις τη συνδρομή σου, κρατάς την τιμή ακόμη κι αν την αυξήσω.</span></p>
-        </div>
-        <ul class="plan-cmp" role="list">
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Κανάλι με δωρεάν μαθήματα</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Και οι 8 ενότητες, 37 μαθήματα</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Τα Daily Gems μου</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Ρώτα τους ειδικούς της ομάδας μου</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Εβδομαδιαίο live πάνω στα charts</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Κλειστή κοινότητα σοβαρών επενδυτών</span></li>
-          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Δεν περιλαμβάνεται"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Ιδιωτική συζήτηση μαζί μου</span></li>
-          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Δεν περιλαμβάνεται"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Ιδιωτικό κανάλι Elite</span></li>
-          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Δεν περιλαμβάνεται"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Μηνιαία συζήτηση για το ρίσκο ενός χαρτοφυλακίου</span></li>
-        </ul>
-        <div class="core-value">
-          <div>
-            <h3><span data-daily>€1,63</span> τη μέρα</h3>
-            <p>Με <b data-price="core">€49</b> τον μήνα αναλύουμε μαζί ελληνικές μετοχές στο εβδομαδιαίο live. Έχεις επίσης 37 μαθήματα, τα Daily Gems μου και απαντήσεις από την ομάδα μου.</p>
-            <small>Μηνιαία χρέωση, με βάση μήνα 30 ημερών.</small>
-          </div>
-          <div>
-            <label>Σύγκρινε με ιδιαίτερα
-              <select data-hours><option value="1">1 ώρα</option><option value="2">2 ώρες</option><option value="3">3 ώρες</option><option value="4" selected>4 ώρες</option></select>
-            </label>
-            <div class="costs" aria-live="polite" aria-atomic="true">
-              <div>Core, ένας μήνας σε ομάδα<b data-price="core">€49</b></div>
-              <div><span>Αξιολόγηση επενδύσεων, <span class="hourly-rate">€23/ώρα</span></span><b data-hourly="23">€92</b></div>
-              <div><span>Διαχείριση χαρτοφυλακίου, <span class="hourly-rate">€40/ώρα</span></span><b data-hourly="40">€160</b></div>
-            </div>
-            <details>
-              <summary>Πηγές και υπολογισμός</summary>
-              <p>Τιμές ιδιαίτερων μαθημάτων στην Ελλάδα στις 19 Δεκεμβρίου 2026.
-                <a href="https://www.instateacher.gr/idiaitera-mathimata/panepisthmiaka/aksiologisi-ependiseon" rel="noopener" target="_blank">Instateacher</a> αναφέρει μέση τιμή €23/ώρα για το πανεπιστημιακό μάθημα αξιολόγησης επενδύσεων. Στο
-                <a href="https://www.superprof.gr/idia-tera-math-mata-risk-management-portfolio-management-wealth-management-finance-panepistimiak-pedo.html" rel="noopener" target="_blank">Superprof</a> ένας καθηγητής αναφέρει €40/ώρα για μεμονωμένο προπτυχιακό μάθημα. Πολλαπλασιάζω τις τιμές με τις ώρες που επιλέγεις, χωρίς πακέτα ή τη δωρεάν μισή ώρα γνωριμίας. Το Core περιλαμβάνει ομαδική διδασκαλία. Η σύγκριση αφορά μόνο το κόστος.</p>
-            </details>
+    <div class="plan plan--free" id="plan-free-el" role="region" aria-labelledby="pass-free-el" hidden>
+      <div class="pass">
+        <div class="pass-print">
+          <div class="pass-title">
+            <span aria-hidden="true"><img src="./logo.png" alt="" width="48" height="48">Show Me The Money</span>
+            <h3 id="pass-free-el">Free</h3>
           </div>
         </div>
       </div>
-
-      <div class="plan plan--elite">
-        <div class="plan-top">
-          <div class="member-scene" aria-hidden="true"></div>
-          <div class="plan-heading"><div class="plan-name">Elite</div><span class="plan-note">Έως 10 μέλη</span></div>
-          <div class="price-line"><span class="was" data-was="elite">€299</span><div class="plan-price"><span data-price="elite">€199</span><sub>/μήνα</sub></div></div>
-          <div class="deal" data-deal="elite">Κερδίζεις 33%</div>
-          <p class="plan-desc">Συζητάμε ιδιωτικά πραγματικές συναλλαγές.</p>
-        </div>
-        <div class="plan-action">
-          <a class="btn btn--ghost btn--wide check-elite" href="#" data-cta="elite">Έλεγχος διαθεσιμότητας</a>
-          <p class="order-info">Δοκιμαστική πληρωμή χωρίς χρέωση ή πρόσβαση.<br><a href="./terms.html#billing-el">Όροι και χρεώσεις</a> <a href="./terms.html#withdraw-el">Υπαναχώρηση</a> <a href="./privacy.html#data-el">Απόρρητο</a></p>
-          <p class="plan-lock"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.75 10V7a5.25 5.25 0 0 1 10.5 0v3"/><rect x="4" y="10" width="16" height="12" rx="1.8"/><path d="M12 15v2.5"/></svg><span>Μπαίνεις με <b data-price="elite">€199</b>/μήνα. Όσο συνεχίζεις τη συνδρομή σου, κρατάς την τιμή ακόμη κι αν την αυξήσω.</span></p>
+      <div class="plan-details">
+        <div class="price-line">
+          <span class="plan-price">€0</span>
         </div>
         <ul class="plan-cmp" role="list">
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Κανάλι με δωρεάν μαθήματα</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Και οι 8 ενότητες, 37 μαθήματα</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Τα Daily Gems μου</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Ρώτα τους ειδικούς της ομάδας μου</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Εβδομαδιαίο live πάνω στα charts</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Κλειστή κοινότητα σοβαρών επενδυτών</span></li>
-          <li class="feat-yes feat-elite"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Ρώτησέ με πώς ζύγισα το ρίσκο σε μια δική μου συναλλαγή. Συζητάμε μέχρι να καταλάβεις το σκεπτικό μου.</span></li>
-          <li class="feat-yes feat-elite"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Ιδιωτικό κανάλι Elite</span></li>
-          <li class="feat-yes feat-elite"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Μηνιαία συζήτηση για το ρίσκο ενός χαρτοφυλακίου</span></li>
+          <li>Δες τα πρώτα μαθήματα στο Discord</li>
+          <li>Δεν χρειάζεσαι κάρτα</li>
         </ul>
+        <a class="btn btn--gold" href="#" data-cta="free">Μπες δωρεάν <span aria-hidden="true">→</span></a>
       </div>
-      <div class="plan plan--standard single" hidden>
-        <div class="plan-top">
-          <div class="member-scene" aria-hidden="true"></div>
-          <div class="oto-name">Standard Access</div>
-          <div class="oto-priceline"><span class="was" data-was="otoStd">€497</span><div class="oto-price" data-price="otoStd">€297</div></div>
-          <div class="oto-sub" data-deal="otoStd">Εφάπαξ προσφορά</div>
+    </div>
+
+    <div class="plan plan--core" id="plan-core-el" role="region" aria-labelledby="pass-core-el">
+      <div class="pass">
+        <div class="pass-print">
+          <div class="pass-title">
+            <span aria-hidden="true"><img src="./logo.png" alt="" width="48" height="48">Show Me The Money</span>
+            <h3 id="pass-core-el">Core</h3>
+          </div>
         </div>
-        <div class="plan-action"><a class="btn btn--ghost btn--wide" href="#" data-cta="oto-standard">Πάρε το Standard Access →</a>
-          <p class="order-info">Δοκιμαστική πληρωμή χωρίς χρέωση ή πρόσβαση.<br><a href="./terms.html#billing-el">Όροι και χρεώσεις</a> <a href="./terms.html#withdraw-el">Υπαναχώρηση</a> <a href="./privacy.html#data-el">Απόρρητο</a></p></div>
-        <ul class="plan-cmp">
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Ενότητες 1 ως 7, 30 μαθήματα</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Πρόσβαση για μια ζωή</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Τα PDF των ενοτήτων σου</span></li>
-          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Δεν περιλαμβάνεται"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Ενότητα 8: Το Θησαυροφυλάκιο</span></li>
-          <li class="feat-no"><span class="cmp-ic" role="img" aria-label="Δεν περιλαμβάνεται"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M4 4 12 12M12 4 4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Το template στρατηγικής στο Google Sheets</span></li>
-        </ul>
       </div>
-      <div class="plan plan--full single" hidden>
-        <div class="plan-top">
-          <div class="member-scene" aria-hidden="true"></div>
-          <div class="plan-heading"><div class="oto-name">Full Access</div><span class="plan-note">Καλύτερη επιλογή</span></div>
-          <div class="oto-priceline"><span class="was" data-was="otoFull">€597</span><div class="oto-price" data-price="otoFull">€327</div></div>
-          <div class="oto-sub" data-deal="otoFull">Μόνο €30 παραπάνω</div>
+      <div class="plan-details">
+        <div class="price-line">
+          <span class="plan-price" data-price="core">€49</span>
+          <span>/μήνα</span>
+          <s data-was="core">€89</s>
         </div>
-        <div class="plan-action"><a class="btn btn--gold btn--wide" href="#" data-cta="oto-full">Πάρε το Full Access →</a>
-          <p class="order-info">Δοκιμαστική πληρωμή χωρίς χρέωση ή πρόσβαση.<br><a href="./terms.html#billing-el">Όροι και χρεώσεις</a> <a href="./terms.html#withdraw-el">Υπαναχώρηση</a> <a href="./privacy.html#data-el">Απόρρητο</a></p></div>
-        <ul class="plan-cmp">
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Ενότητες 1 ως 7, 30 μαθήματα</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Πρόσβαση για μια ζωή</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Τα PDF των ενοτήτων σου</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Ενότητα 8: Το Θησαυροφυλάκιο</span></li>
-          <li class="feat-yes"><span class="cmp-ic" role="img" aria-label="Περιλαμβάνεται"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" shape-rendering="geometricPrecision"><path d="M2.5 8.5 6.2 12.2 13.5 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Το template στρατηγικής στο Google Sheets</span></li>
+        <ul class="plan-cmp" role="list">
+          <li>37 μαθήματα σε 8 ενότητες</li>
+          <li>Ομαδικό live μαζί μου κάθε εβδομάδα</li>
+          <li>Daily Gems και κλειστή κοινότητα</li>
+          <li>Ρώτα τους ειδικούς της ομάδας μου</li>
         </ul>
+        <details class="lock-demo">
+          <summary><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.75 10V7a5.25 5.25 0 0 1 10.5 0v3"/><rect x="4" y="10" width="16" height="12" rx="1.8"/><path d="M12 15v2.5"/></svg><span>Ίδια τιμή όσο μένεις μέλος.</span></summary>
+          <div class="lock-example">
+            <label>Αν η τιμή ανέβει στα <select data-hypo></select></label>
+            <label>Για <select data-years><option value="1">1 χρόνο</option><option value="3">3 χρόνια</option><option value="5">5 χρόνια</option><option value="10">10 χρόνια</option></select></label>
+            <p aria-live="polite" class="saving-result"></p>
+          </div>
+        </details>
+        <a class="btn btn--gold" href="#" data-cta="core">Πάρε το Core <span aria-hidden="true">→</span></a>
+        <p class="order-info">Δοκιμή χωρίς χρέωση ή πρόσβαση. <a href="./terms.html#billing-el">Όροι</a></p>
       </div>
-      <div class="lock-demo">
- <h3>Πόσα γλιτώνεις με κλειδωμένη τιμή;</h3>
- <div><label>Αν οι νέες εγγραφές κοστίζουν <select data-hypo></select></label>
- <label>Για <select data-years><option value="1">1 χρόνο</option><option value="3">3 χρόνια</option><option value="5">5 χρόνια</option><option value="10">10 χρόνια</option></select></label></div>
- <p aria-live="polite" class="saving-result"></p><small>Παράδειγμα με υποθετικές μελλοντικές τιμές.</small></div>
-      <div class="subscription-links">
-        <a class="downlink" href="#standard-el">Δεν θες συνδρομή; Δες τις εφάπαξ επιλογές →</a>
-        <div class="free-invite"><a class="free-link" href="#" data-cta="free-final">Δοκίμασε δωρεάν →</a>
-      <p class="note" style="text-align:center">Χωρίς κάρτα για να ξεκινήσεις</p></div>
+    </div>
+
+    <div class="plan plan--elite" id="plan-elite-el" role="region" aria-labelledby="pass-elite-el" hidden>
+      <div class="pass">
+        <div class="pass-print">
+          <div class="pass-title">
+            <span aria-hidden="true"><img src="./logo.png" alt="" width="48" height="48">Show Me The Money</span>
+            <h3 id="pass-elite-el">Elite</h3>
+          </div>
+        </div>
       </div>
-      <p hidden class="oto-modal-note">Μόνο περιεχόμενο. Χωρίς κοινότητα, χωρίς live, χωρίς υποστήριξη για απορίες.</p>
+      <div class="plan-details">
+        <div class="price-line">
+          <span class="plan-price" data-price="elite">€199</span>
+          <span>/μήνα</span>
+          <s data-was="elite">€299</s>
+        </div>
+        <ul class="plan-cmp" role="list">
+          <li>Όλα όσα έχει το Core</li>
+          <li>Ιδιωτική συζήτηση και ερωτήσεις μαζί μου</li>
+          <li>Μηνιαία ανάλυση ρίσκου χαρτοφυλακίου</li>
+          <li>Ιδιωτικό κανάλι για έως 10 μέλη</li>
+        </ul>
+        <p class="plan-lock"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.75 10V7a5.25 5.25 0 0 1 10.5 0v3"/><rect x="4" y="10" width="16" height="12" rx="1.8"/><path d="M12 15v2.5"/></svg><span>Ίδια τιμή όσο μένεις μέλος.</span></p>
+        <a class="btn btn--gold check-elite" href="#" data-cta="elite">Έλεγξε τη διαθεσιμότητα <span aria-hidden="true">→</span></a>
+        <p class="order-info">Δοκιμή χωρίς χρέωση ή πρόσβαση. <a href="./terms.html#billing-el">Όροι</a></p>
+      </div>
+    </div>
+
+    <div class="plan plan--standard" id="plan-standard-el" role="region" aria-labelledby="pass-standard-el" hidden>
+      <div class="pass">
+        <div class="pass-print">
+          <div class="pass-title">
+            <span aria-hidden="true"><img src="./logo.png" alt="" width="48" height="48">Show Me The Money</span>
+            <h3 id="pass-standard-el">Standard</h3>
+          </div>
+        </div>
+      </div>
+      <div class="plan-details">
+        <div class="price-line">
+          <span class="plan-price" data-price="otoStd">€297</span>
+          <span>εφάπαξ</span>
+          <s data-was="otoStd">€497</s>
+        </div>
+        <ul class="plan-cmp" role="list">
+          <li>30 μαθήματα στις ενότητες 1 έως 7</li>
+          <li>Εργαλεία και PDF των μαθημάτων</li>
+        </ul>
+        <p class="lifetime">Ισόβια πρόσβαση στην έκδοση που αγοράζεις. Χωρίς ενημερώσεις, live, κοινότητα ή υποστήριξη.</p>
+        <a class="btn btn--gold" href="#" data-cta="oto-standard">Πάρε το Standard <span aria-hidden="true">→</span></a>
+        <p class="order-info">Δοκιμή χωρίς χρέωση ή πρόσβαση. <a href="./terms.html#billing-el">Όροι</a></p>
+      </div>
+    </div>
+
+    <div class="plan plan--full" id="plan-full-el" role="region" aria-labelledby="pass-full-el" hidden>
+      <div class="pass">
+        <div class="pass-print">
+          <div class="pass-title">
+            <span aria-hidden="true"><img src="./logo.png" alt="" width="48" height="48">Show Me The Money</span>
+            <h3 id="pass-full-el">Full</h3>
+          </div>
+        </div>
+      </div>
+      <div class="plan-details">
+        <div class="price-line">
+          <span class="plan-price" data-price="otoFull">€327</span>
+          <span>εφάπαξ</span>
+          <s data-was="otoFull">€597</s>
+        </div>
+        <ul class="plan-cmp" role="list">
+          <li>Και τα 37 μαθήματα με το Θησαυροφυλάκιο</li>
+          <li>Το πρότυπο στρατηγικής μου για Google Sheets</li>
+          <li>Εργαλεία και PDF των μαθημάτων</li>
+        </ul>
+        <p class="lifetime">Ισόβια πρόσβαση στην έκδοση που αγοράζεις. Χωρίς ενημερώσεις, live, κοινότητα ή υποστήριξη.</p>
+        <a class="btn btn--gold" href="#" data-cta="oto-full">Πάρε το Full <span aria-hidden="true">→</span></a>
+        <p class="order-info">Δοκιμή χωρίς χρέωση ή πρόσβαση. <a href="./terms.html#billing-el">Όροι</a></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="core-value">
+    <div class="shell tuition">
+      <div class="day-price">
+        <div class="engraving" aria-hidden="true"></div>
+        <div>
+          <h3><span data-daily>€1,63</span> τη μέρα</h3>
+          <p>Συνδρομή Core με <b data-price="core">€49</b>/μήνα</p>
+        </div>
+      </div>
+      <div class="tutor-rates">
+        <h3>Ιδιαίτερα μαθήματα</h3>
+        <a href="https://www.instateacher.gr/idiaitera-mathimata/panepisthmiaka/aksiologisi-ependiseon" target="_blank" rel="noopener">
+          <span>Instateacher <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 14 14 2M3 2h11v11"/></svg><small>Μέση τιμή για αξιολόγηση επενδύσεων</small></span>
+          <strong>€23<span>/ώρα</span></strong>
+        </a>
+        <a href="https://www.superprof.gr/idia-tera-math-mata-risk-management-portfolio-management-wealth-management-finance-panepistimiak-pedo.html" target="_blank" rel="noopener">
+          <span>Superprof <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 14 14 2M3 2h11v11"/></svg><small>Χαρτοφυλάκιο με τον Ioannis T.</small></span>
+          <strong>€40<span>/ώρα</span></strong>
+        </a>
+      </div>
     </div>
   </div>
 </section>
@@ -1612,11 +1618,11 @@ window.SMTM = {
 </div>
 
 </div><!-- /lang-el -->
-<script src="./assets/home.js?v=ddf08da2e788"></script>
+<script src="./assets/home.js?v=71a1fe6902c8"></script>
 <script src="./assets/nav.js?v=02b4dbd057f6"></script>
-<script src="./assets/guidance.js?v=a8786d588665"></script>
+<script src="./assets/guidance.js?v=2b71e81aca7c"></script>
 <script src="./assets/captions.js?v=c48601f15212"></script>
-<script src="./assets/folio.js?v=9defa0a275dd"></script>
+<script src="./assets/folio.js?v=067e1dc4b904"></script>
 <script src="./assets/landscape.js?v=11930f69d5c2"></script>
 </body>
 </html>

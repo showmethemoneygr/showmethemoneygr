@@ -4,7 +4,7 @@
   /* wire every CTA from the config; unset links stay inert */
   var C=(window.SMTM&&SMTM.urls)||{};
   var MAP={free:C.free,core:C.core,elite:C.elite,'oto-standard':C.otoStandard,
-           'oto-full':C.otoFull,'free-final':C.freeFinal||C.free};
+           'oto-full':C.otoFull};
   document.querySelectorAll('[data-cta]').forEach(function(a){
     var key=a.dataset.cta,u=MAP[key];
     if(a.classList.contains('check-elite'))return; /* wired after eligibility check */
@@ -16,20 +16,8 @@
   document.querySelectorAll('[data-mailto]').forEach(function(a){if(mail)a.href='mailto:'+mail});
 
   Campaigns.watch(function(offer) {
-    var PR={
-      en:{
-        disc:{core:{p:'€49',was:'€89',deal:'Save 45%'},elite:{p:'€199',was:'€299',deal:'Save 33%'},
-              otoStd:{p:'€297',was:'€497',deal:'One-time offer'},otoFull:{p:'€327',was:'€597',deal:'Only €30 more'}},
-        norm:{core:{p:'€89',was:'',deal:'Full membership'},elite:{p:'€299',was:'',deal:'Direct mentorship'},
-              otoStd:{p:'€497',was:'',deal:'One-time payment'},otoFull:{p:'€597',was:'',deal:'Complete one-time bundle'}}
-      },
-      el:{
-        disc:{core:{p:'€49',was:'€89',deal:'Κερδίζεις 45%'},elite:{p:'€199',was:'€299',deal:'Κερδίζεις 33%'},
-              otoStd:{p:'€297',was:'€497',deal:'Εφάπαξ προσφορά'},otoFull:{p:'€327',was:'€597',deal:'Μόνο €30 παραπάνω'}},
-        norm:{core:{p:'€89',was:'',deal:'Πλήρης συνδρομή'},elite:{p:'€299',was:'',deal:'Άμεση καθοδήγηση'},
-              otoStd:{p:'€497',was:'',deal:'Εφάπαξ πληρωμή'},otoFull:{p:'€597',was:'',deal:'Πλήρες εφάπαξ πακέτο'}}
-      }
-    };
+    const regular={core:89,elite:299,otoStd:497,otoFull:597};
+    const current=offer.sale ? {core:49,elite:199,otoStd:297,otoFull:327} : regular;
     ['en','el'].forEach(function(lang){
       var scope=document.querySelector('.lang-'+lang);if(!scope)return;
       var campaign=lang==='el' ? offer.heroEl : offer.heroEn;
@@ -39,31 +27,24 @@
         const when=offer.regularDate.toLocaleDateString(lang==='el'?'el-GR':'en-GB', {
           timeZone:'Europe/Athens',day:'numeric',month:'long',year:'numeric'
         });
-        const price=PR[lang].norm.core.p;
+        const price='€'+regular.core;
         closing.textContent=lang==='el'
           ? 'Από '+when+' το Core επιστρέφει στα '+price+'/μήνα για νέες εγγραφές.'
           : 'Core returns to '+price+'/month for new members on '+when+'.';
       } else closing.textContent=campaign;
-      var planOffer=scope.querySelector('[data-offer]');
-      planOffer.textContent=offer[lang];
-      planOffer.hidden=!offer.sale;
-      var set=offer.sale ? PR[lang].disc : PR[lang].norm;
-      Object.keys(set).forEach(function(k){
-        var prices=scope.querySelectorAll('[data-price="'+k+'"]');
-        var wEl=scope.querySelector('[data-was="'+k+'"]');
-        var dEl=scope.querySelector('[data-deal="'+k+'"]');
-        prices.forEach(function(price){price.textContent=set[k].p});
-        if(wEl){wEl.textContent=set[k].was;wEl.style.display=set[k].was?'':'none'}
-        if(dEl)dEl.textContent=set[k].deal;
-      });
+      for(const [key,amount] of Object.entries(current)){
+        scope.querySelectorAll('[data-price="'+key+'"]').forEach(price=>price.textContent='€'+amount);
+        const previous=scope.querySelector('[data-was="'+key+'"]');
+        previous.hidden=!offer.sale;
+        previous.textContent='€'+regular[key];
+      }
     });
     var json=document.querySelector('script[type="application/ld+json"]');
     var schema=JSON.parse(json.textContent);
     var course=schema['@graph'].find(item=>item['@type']==='Course');
-    var prices=offer.sale?PR.en.disc:PR.en.norm;
     course.offers.forEach(function(item){
-      var tier=prices[item.name.toLowerCase()];
-      if (tier) item.price=tier.p.slice(1);
+      const tier=current[item.name.toLowerCase()];
+      if(tier) item.price=String(tier);
     });
     json.textContent=JSON.stringify(schema);
   });
@@ -96,7 +77,7 @@
   /* language */
   const greekTitle = document.title;
   function rememberPosition(from, to){
-    const landmarks = 'section, .journey, .library, .syllabus, .prices, .model, .counsel, .reply, .tier-picker, .core-value, .lock-demo, .questions details, footer';
+    const landmarks = 'section, .journey, .library, .syllabus, .prices, .model, .counsel, .reply, .tier-picker, .plan, .lock-demo, .core-value, .questions details, footer';
     const before = [...from.querySelectorAll(landmarks)];
     const after = to.querySelectorAll(landmarks);
     const index = before.findLastIndex(element => element.offsetHeight && element.getBoundingClientRect().top <= innerHeight * .32);
@@ -115,7 +96,7 @@
       const slider=to.querySelector('.race-slider');
       slider.value=from.querySelector('.race-slider').value;
       slider.dispatchEvent(new Event('input'));
-      to.querySelector('.core-value details').open=from.querySelector('.core-value details').open;
+      to.querySelector('.lock-demo').open=from.querySelector('.lock-demo').open;
       const answers=from.querySelectorAll('.questions details');
       to.querySelectorAll('.questions details').forEach((detail,index)=>{
         detail.open=answers[index].open && !answers[index].classList.contains('is-closing');

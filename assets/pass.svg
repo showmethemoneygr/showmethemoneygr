@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 500" fill="none" stroke="#f9d38a">
+  <defs>
+    <path id="cornice" d="M41 19v12H31v10H19M55 19v19h-8V29h-9v18h-9v8H19M24 28h-5v-9h11v6h-5"/>
+    <path id="wreath" d="M337 0q22 -14 46 0t48 0 48 0M337 0q22 14 46 0t48 0 48 0"/>
+  </defs>
+  <g opacity=".43">
+    <rect x="10" y="10" width="800" height="480" rx="17"/>
+    <path d="M57 19H763M57 481H763M19 55V445M801 55V445"/>
+  </g>
+  <g opacity=".8" stroke-width="2">
+    <use href="#cornice"/>
+    <use href="#cornice" transform="translate(820 0) scale(-1 1)"/>
+    <use href="#cornice" transform="translate(0 500) scale(1 -1)"/>
+    <use href="#cornice" transform="translate(820 500) scale(-1)"/>
+  </g>
+  <g stroke-width=".8" opacity=".83">
+    <use href="#wreath" y="19"/>
+    <use href="#wreath" y="481"/>
+    <path d="M61 25H321M495 25H759M61 475H321M495 475H759"/>
+  </g>
+</svg>
