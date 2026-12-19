@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from io import BytesIO
 from statistics import median
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 from zipfile import ZipFile, BadZipFile
 
 import requests
@@ -28,7 +28,9 @@ def get(url):
     for attempt in range(3):
         time.sleep(.32 + attempt * 2)
         try:
-            response = SESSION.get(url, timeout=65)
+            response = SESSION.get(url, timeout=65, allow_redirects=False)
+            if response.is_redirect:
+                raise ValueError('Unexpected redirect')
             response.raise_for_status()
             return response.content
         except requests.RequestException:
@@ -126,12 +128,12 @@ def one(row, *keys):
     return None
 
 
-def eps(row, symbol):
+def eps(row, symbol, year):
     value = one(row, 'BasicEarningsLossPerShare', 'BasicAndDilutedEarningsLossPerShare')
     if value is None:
         continuing = one(row, 'BasicEarningsLossPerShareFromContinuingOperations')
         discontinued = one(row, 'BasicEarningsLossPerShareFromDiscontinuedOperations')
-        if continuing is not None and (discontinued is not None or symbol == 'MOH'):
+        if continuing is not None and (discontinued is not None or (symbol == 'MOH' and year in (2024, 2025))):
             value = round(continuing + (discontinued or 0), 8)
     if value is None or abs(value) > 1000:
         raise ValueError('Unverified basic EPS')
@@ -172,6 +174,8 @@ def balance(row, symbol, year):
 
 def fundamentals(symbol, urls, previous):
     year = max(urls)
+    if not all(y in urls or y+1 in urls for y in range(year-4, year)):
+        raise ValueError('Incomplete five years')
     if previous and year < previous['year']:
         raise ValueError('Stale filing index')
     if previous and previous['year'] == year and all(urls.get(int(y)) == url for y,url in previous['reports'].items()):
@@ -185,6 +189,10 @@ def fundamentals(symbol, urls, previous):
         if fy not in urls:
             raise ValueError('Incomplete five years')
         facts = parse_report(get(urls[fy]), symbol, fy)
+        # A 'Parent' package can contain consolidated group statements too.
+        if re.search('parent|μητρική', unquote(urls[fy]).lower()) and not (
+                'ενοποιημέν' in unquote(urls[fy]).lower() or 'ProfitLossAttributableToOwnersOfParent' in facts[fy]):
+            raise ValueError('No consolidated earnings')
         result['reports'][str(fy)] = urls[fy]
         if y == year:
             result.update(balance(facts[y],symbol,year))
@@ -196,7 +204,7 @@ def fundamentals(symbol, urls, previous):
         for n in (fy, fy-1):
             if n >= year-4 and n not in result['eps']:
                 try:
-                    result['eps'][n] = eps(facts[n], symbol)
+                    result['eps'][n] = eps(facts[n], symbol, n)
                 except ValueError:
                     if n == y:
                         raise
@@ -234,6 +242,8 @@ def trading(markets):
 def refresh():
     old = json.loads(OUTPUT.read_text()) if OUTPUT.exists() else {}
     dividends = json.loads((ROOT/'assets/dividends.json').read_text())
+    if dividends['asOf'] < old.get('asOf',''):
+        raise ValueError('Refusing stale closing prices')
     quotes, links = trading(dividends['markets'])
     names = {s['ISIN']:s['Issuer'] for s in json.loads(get(DIRECTORY))['data']}
     details = json.loads(get(DETAILS))['data']
@@ -254,7 +264,12 @@ def refresh():
             prev = None
         try:
             urls = report_urls(index)
-            if not urls or max(urls) < int(dividends['asOf'][:4])-2:
+            # The Greek archive includes consolidated filings absent in English.
+            # Prefer English when both archives contain the same reporting year.
+            current_year = int(dividends['asOf'][:4])
+            if not urls or max(urls) < current_year-1 or len(urls)<4:
+                urls = {**report_urls(index.replace('/en/', '/el/')), **urls}
+            if not urls or max(urls) < current_year-2:
                 raise ValueError('No recent consolidated iXBRL')
             annual = fundamentals(symbol,urls,prev and prev['annual'])
             logo = prev.get('logo') if prev else None
@@ -269,7 +284,7 @@ def refresh():
             delayed = False
         except (requests.RequestException, ValueError, BadZipFile, TypeError, etree.XMLSyntaxError) as error:
             print(symbol,str(error)[:95],flush=True)
-            if not prev:
+            if not prev or prev['annual']['year'] < int(dividends['asOf'][:4])-2:
                 continue
             annual,delayed,logo = prev['annual'],True,prev.get('logo',symbol+'.gif')
         result[symbol] = dict(isin=isin, name=names[isin], sector=sector, issuer=issuer,
