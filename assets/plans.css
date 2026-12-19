@@ -18,36 +18,59 @@
 .tier-picker [aria-pressed=true]{color:var(--gold)}
 .tier-picker [aria-pressed=true]::after{transform:scaleX(1)}
 .plan{display:grid;grid-template-columns:1.14fr 1fr;gap:9%;align-items:center}
-.pass{container-type:inline-size;align-self:start;margin-top:24px}
+.pass{
+  container-type:inline-size;align-self:start;margin-top:24px;
+  -webkit-user-select:none;user-select:none;cursor:default
+}
 .pass-print{
   position:relative;isolation:isolate;display:grid;aspect-ratio:820/500;border-radius:3.2cqw;
   /* Keep the Core illustration visible until the selected artwork is ready. */
   background:var(--ink) var(--art, url(seasons/athens.webp)) left center/cover no-repeat;
-  box-shadow:0 2px 1px #cba45e99,0 32px 52px -20px #000b;
-  overflow:hidden;transform:perspective(1300px) rotateY(6deg) rotateZ(-3deg);
-  transition:transform .65s var(--ease-out)
+  box-shadow:0 1px 0 #f6d594,0 2px 0 #937045,0 3px 0 #392916,0 28px 48px -16px #000b;
+  overflow:hidden;pointer-events:none;
+  transform:perspective(1200px) rotateX(0deg) rotateY(2deg) rotateZ(-3deg);
+  transition:transform .52s var(--ease-out)
 }
 .pass-print::before,.pass-print::after{position:absolute;content:"";inset:0;pointer-events:none}
 .pass-print::before{
   background:url(pass.svg) center/100% 100% no-repeat;
-  border-radius:inherit;box-shadow:inset 0 0 0 1px #ffd27a9c
+  border-radius:inherit;box-shadow:inset 0 1px 0 #fff2caac,inset 0 -1px 0 #251706aa,inset 0 0 0 1px #ffd27a80
 }
 .pass-print::after{
-  background:linear-gradient(115deg,#fff0 34%,#fff2 48%,#fff1 52%,#fff0 65%) 100% 0/300% 100% no-repeat;
-  transition:background-position 1s var(--ease)
+  inset:-40% -55%;
+  background:linear-gradient(115deg,transparent 32%,#ffefc80a 43%,#fff7dd1c 48%,#fff6e008 55%,transparent 68%);
+  transform:translate3d(-24%,0,0);opacity:.24;
+  transition:transform .52s var(--ease-out),opacity .34s
 }
 .pass-title{
   position:absolute;inset:16% 3% auto 34%;text-align:center;
-  color:var(--gold-lt);text-shadow:0 2px 2px #000a
+  color:var(--gold-lt);text-shadow:0 -1px 1px #000,0 1px 0 #fff3
 }
 .pass-title span{display:flex;justify-content:center;align-items:center;gap:1.1cqw;font:600 3.25cqw var(--disp);color:#fff}
-.pass-title img{width:6.6cqw;height:6.6cqw}
+.pass-title img{width:6.6cqw;height:6.6cqw;-webkit-user-drag:none}
 .pass-title h3{font:600 14.6cqw/1.05 var(--display);letter-spacing:-.045em;margin-top:3.4cqw}
+@supports (background-clip:text) or (-webkit-background-clip:text){
+  .pass-title h3{
+    background:linear-gradient(174deg,#b78640 10%,#ffe2a2 32%,#fff2cd 46%,#dba653 75%,#ffe3a3 91%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;
+    filter:drop-shadow(0 -.022em .009em #000d) drop-shadow(0 .014em .004em #fff0bd99)
+  }
+}
+@media(forced-colors:active){
+  .pass-title h3{background:none;color:CanvasText;filter:none}
+}
 .plan--standard h3{font-size:10.7cqw;margin-top:5.8cqw}
 .plan--full .pass-title{left:40%}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
-  .pass:hover .pass-print{transform:perspective(1300px) rotateY(-3deg) rotateZ(0)}
-  .pass:hover .pass-print::after{background-position:0 0}
+@media(prefers-reduced-motion:no-preference){
+  /* A positive Y rotation recedes on the right. A negative X rotation recedes below. */
+  .pass[data-tilting] .pass-print{
+    transform:perspective(1200px) rotateX(calc(-4deg * var(--py))) rotateY(calc(3.8deg * var(--px))) rotateZ(-3deg);
+    transition-duration:.16s
+  }
+  .pass[data-tilting] .pass-print::after{
+    transform:translate3d(calc(-17% * var(--px)),calc(-14% * var(--py)),0);
+    transition-duration:.2s;opacity:1
+  }
 }
 .price-line{display:flex;align-items:baseline;gap:6px;font:450 1.22rem var(--body);color:var(--dim);flex-wrap:wrap}
 .plan-price{font:620 clamp(3.1rem,5vw,4.3rem)/1 var(--disp);color:var(--bone);letter-spacing:-.035em}
@@ -119,7 +142,7 @@
 @media(max-width:830px){
   .plan,.tuition{grid-template-columns:1fr;max-width:510px;margin-inline:auto;gap:42px}
   .pass{width:85%;margin:0 auto}
-  .pass-print{transform:rotate(-2deg)}
+  .pass-print{transform:perspective(1200px) rotateX(0deg) rotateY(0deg) rotateZ(-2deg)}
   .price-line{justify-content:center}
   .day-price h3{font-size:clamp(1.9rem,6.7vw,2.5rem)}
   .tutor-rates h3{font-size:1.3rem}

@@ -141,8 +141,46 @@
     preparePasses();
   }
 
+  // Measure the stationary wrapper so the moving face can't steer its own tilt.
+  let activePass, tiltFrame, pointerX, pointerY;
+  function releasePass() {
+    if (!activePass) return;
+    cancelAnimationFrame(tiltFrame);
+    tiltFrame = 0;
+    activePass.removeAttribute('data-tilting');
+    activePass.style.removeProperty('--px');
+    activePass.style.removeProperty('--py');
+    activePass = null;
+  }
+  function tiltPass() {
+    tiltFrame = 0;
+    const rect = activePass.getBoundingClientRect();
+    if (!rect.width || !rect.height) return releasePass();
+    const axis = fraction => Math.max(-1, Math.min(1, fraction * 2 - 1));
+    activePass.style.setProperty('--px', axis((pointerX - rect.left) / rect.width));
+    activePass.style.setProperty('--py', axis((pointerY - rect.top) / rect.height));
+    activePass.toggleAttribute('data-tilting', true);
+  }
+  function trackPassPointer(event) {
+    if (event.pointerType !== 'mouse' || reduced.matches) return;
+    activePass = event.currentTarget;
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    if (!tiltFrame) tiltFrame = requestAnimationFrame(tiltPass);
+  }
+  document.querySelectorAll('.plan .pass').forEach(pass => {
+    pass.addEventListener('pointerenter', trackPassPointer);
+    pass.addEventListener('pointermove', trackPassPointer);
+    pass.addEventListener('pointerleave', releasePass);
+    pass.addEventListener('pointercancel', releasePass);
+  });
+  window.addEventListener('blur', releasePass);
+  document.addEventListener('languagechange', releasePass);
+  reduced.addEventListener('change', releasePass);
+
   function choose(name, animate = true) {
     if (!tiers.includes(name)) return;
+    if (tier !== name) releasePass();
     const previous = tier;
     tier = name;
     scopes.forEach(scope => {
