@@ -197,12 +197,15 @@ def build():
     seen = {}
     # The unfiltered cash feed drops rows when a single ex-date spans pages.
     rows = (row for symbol in stocks for row in table(CASH + '?query=' + quote(symbol), start, 4, symbol))
-    for (company, symbol, amount, label, _, pay, _), _, ex in rows:
+    for (company, symbol, amount, label, _, pay, period), _, ex in rows:
         stock = stocks[symbol]
         stock.setdefault('company', company)
         key = (symbol, ex, KINDS[label])
         row = dict(kind=KINDS[label], ex=ex.isoformat(), pay=parsed(pay).isoformat() if pay else None,
                    amount=money(amount))
+        period_end = re.search(r'(20[0-9]{2})\.12\.31$',period)
+        if period_end:
+            row['fy'] = int(period_end[1])
         if key in seen:
             if seen[key] != row:
                 raise ValueError(f'Conflicting distributions: {key}')
