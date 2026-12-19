@@ -17,13 +17,14 @@
     document.querySelectorAll('.seat-modal[open]').forEach(modal=>modal.close());
     checkoutButtons.forEach(button=>{
       if(button.dataset.cta==='free')return;
-      const key=button.closest('.plan').querySelector('[data-price]').dataset.price;
+      const plan=button.closest('.plan');
+      const key=plan.querySelector('[data-price]').dataset.price;
       const amount=prices[key];
       const url=SMTM.checkout[key][amount];
       const el=button.closest('.lang').lang==='el';
       const subject=(el?'Σύνδεσμος πληρωμής για ':'Payment link for ')+plans[key]+' €'+amount;
       const destination=url||'mailto:'+mail+'?subject='+encodeURIComponent(subject);
-      const note=button.nextElementSibling.querySelector('small');
+      const note=plan.querySelector('.order-info small');
       if(!note.dataset.label)note.dataset.label=note.textContent;
       note.textContent=url?note.dataset.label:(el?'Ζήτησε σύνδεσμο πληρωμής με email.':'Request a payment link by email.');
       if(key==='elite'){
@@ -67,10 +68,10 @@
     var schema=JSON.parse(json.textContent);
     var course=schema['@graph'].find(item=>item['@type']==='Course');
     course.offers.forEach(function(item){
-      const tier=current[item.name.toLowerCase()];
+      const key=item.name.toLowerCase();
+      const tier=current[key];
       if(!tier)return;
       item.price=String(tier);
-      const key=item.name.toLowerCase();
       const available=SMTM.checkout[key][tier]&&(key!=='elite'||SMTM.seatsTaken<10);
       item.availability='https://schema.org/'+(available?'InStock':'OutOfStock');
     });

@@ -41,7 +41,7 @@ body.el .foot-in.lang-el,body.en .foot-in.lang-en{display:flex}
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;
   margin-top:24px;line-height:1.45;font-size:1rem
 }
-.legal-links a{justify-self:start}
+.legal-links a{justify-self:start;text-wrap:balance}
 .legal h2{scroll-margin-top:24px;text-wrap:balance}
 .legal .box p{line-height:1.55}
 .legal .box strong{font-family:var(--disp)}
