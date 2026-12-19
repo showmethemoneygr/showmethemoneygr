@@ -26,6 +26,10 @@ test('private reporting and signed attribution',async t=>{
  assert.equal((await fetch(origin+'/metrics.sqlite')).status,404);
  assert.match(await (await fetch(origin)).text(),/measure\.js/);
  assert.equal((await fetch(origin+'/assets/fonts/serif-display.ttf')).headers.get('content-type'),'font/ttf');
+ const pack=await fetch(origin+'/assets/tools.pack');
+ assert.equal(pack.headers.get('content-type'),'application/octet-stream');
+ assert.equal(pack.headers.get('cache-control'),'no-cache');
+ assert.equal((await fetch(origin+'/.tools-src/views.html')).status,404);
  const snapshot=await (await fetch(origin+'/assets/screener.json')).json();
  const stock=Object.values(snapshot.stocks)[0];
  assert.equal((await fetch(origin+'/assets/issuers/'+stock.logo)).status,200);

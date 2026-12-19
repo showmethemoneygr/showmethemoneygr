@@ -1,6 +1,6 @@
 # Φίλτρο Μετοχών ΧΑ
 
-Open [the screener](https://showmethemoney.gr/tools.html#screener). The exercise for Module 4, Lesson 1 is at [#screener/exercise](https://showmethemoney.gr/tools.html#screener/exercise). The tool follows the public access used by the other tools. Watchlists, notes, comparison choices and exercise decisions stay in local storage in the student's browser profile. Use the data control in the watchlist to delete them.
+Open [the screener](https://showmethemoney.gr/tools.html#screener). The exercise for Module 4, Lesson 1 is at [#screener/exercise](https://showmethemoney.gr/tools.html#screener/exercise). The screener uses the [same access code as the other tools](tools.md). Watchlists, notes, comparison choices and exercise decisions stay in local storage in the student's browser profile. Use the data control in the watchlist to delete them.
 
 ## Daily publication
 

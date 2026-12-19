@@ -31,7 +31,7 @@ const uuid=v=>typeof v==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab]
 const hash=s=>createHash('sha256').update(s).digest();
 const equal=(a,b)=>timingSafeEqual(hash(a),hash(b));
 const root=fileURLToPath(new URL('../',import.meta.url));
-const mime={gif:'image/gif',json:'application/json',html:'text/html; charset=utf-8',js:'text/javascript',css:'text/css',svg:'image/svg+xml',jpg:'image/jpeg',png:'image/png',webp:'image/webp',ttf:'font/ttf',woff2:'font/woff2',mp4:'video/mp4',txt:'text/plain',xml:'application/xml'};
+const mime={pack:'application/octet-stream',gif:'image/gif',json:'application/json',html:'text/html; charset=utf-8',js:'text/javascript',css:'text/css',svg:'image/svg+xml',jpg:'image/jpeg',png:'image/png',webp:'image/webp',ttf:'font/ttf',woff2:'font/woff2',mp4:'video/mp4',txt:'text/plain',xml:'application/xml'};
 db.exec('CREATE TABLE IF NOT EXISTS screener(isin TEXT PRIMARY KEY, settings TEXT NOT NULL)');
 function publishedSettings(){
  const settings=JSON.parse(readFileSync(root+'assets/screener-settings.json'));
@@ -44,13 +44,13 @@ function site(req,res,path){
   return res.end(publishedSettings());
  }
  if(path==='/')path='/index.html';
- if(!/^\/(?:(?:assets\/(?:fonts\/|seasons\/|issuers\/)?)?[\w-]+\.(?:html|css|js|svg|jpg|png|gif|webp|ttf|woff2|mp4)|assets\/(?:dividends|screener)\.json|robots\.txt|sitemap\.xml)$/.test(path))return res.writeHead(404).end();
+ if(!/^\/(?:(?:assets\/(?:fonts\/|seasons\/|issuers\/)?)?[\w-]+\.(?:html|css|js|svg|jpg|png|gif|webp|ttf|woff2|mp4)|assets\/tools\.pack|assets\/(?:dividends|screener)\.json|robots\.txt|sitemap\.xml)$/.test(path))return res.writeHead(404).end();
  const file=root+path, size=statSync(file,{throwIfNoEntry:false})?.size;
  if(!size)return res.writeHead(404).end();
  const ext=path.split('.').pop();
  res.setHeader('Content-Type',mime[ext]);
  if(ext==='html')return res.end(readFileSync(file,'utf8').replace('</body>','<script defer src="/assets/measure.js"></script></body>'));
- res.setHeader('Cache-Control','public,max-age=900');
+ res.setHeader('Cache-Control',ext==='pack'?'no-cache':'public,max-age=900');
  res.setHeader('Accept-Ranges','bytes');
  const range=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range);
  const start=range?+range[1]:0,end=range?.[2]?Math.min(size-1,+range[2]):size-1;
