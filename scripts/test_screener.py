@@ -47,6 +47,14 @@ class FilingTests(TestCase):
         with self.assertRaises(ValueError):
             importer.balance(dict(row, Liabilities={44}),'TEST',2025)
 
+    def test_issuer_with_two_share_classes(self):
+        primary = {'Symbol':'A', '_Company_ID':'12', 'Total Number Of Securities':'100',
+                   'Market Capitalisation':'200'}
+        second = {**primary, 'Symbol':'B', 'Total Number Of Securities':'20', 'Market Capitalisation':'22'}
+        issuer, = importer.companies([second, primary])
+        self.assertEqual(issuer['Symbol'], 'A')
+        self.assertEqual(issuer['Market Capitalisation'], '222')
+
     def test_greek_index(self):
         doc = """<table><tbody><tr><td>Ετήσιος ισολογισμός (2025)-iXBRL</td>
             <td><a href="/file.zip">ZIP</a></td></tr></tbody></table>"""

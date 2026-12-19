@@ -243,12 +243,24 @@ def trading(markets, close):
     return quotes, links
 
 
+def companies(details):
+    # Count an issuer once. Its largest issue by share count supplies trading data.
+    classes = {}
+    for row in details:
+        if row.get('_Company_ID') and row.get('Market Capitalisation'):
+            classes.setdefault(row['_Company_ID'], []).append(row)
+    for rows in classes.values():
+        primary = max(rows, key=lambda item: int(item.get('Total Number Of Securities') or 0))
+        total = sum(Decimal(item['Market Capitalisation']) for item in rows)
+        yield {**primary, 'Market Capitalisation': str(total), 'issues': len(rows)}
+
+
 def market_data(meta, quote):
     if meta.get('Currency') != 'EUR' or float(meta['Last Trading Close']) != quote['price']:
         raise ValueError('Closing price and market capitalisation refer to different sessions')
     classes = {'LOW LIQUIDITY CLASS':'low', 'MEDIUM LIQUIDITY CLASS':'medium',
                'HIGH LIQUIDITY CLASS':'high'}
-    return dict(capitalisation=float(meta['Market Capitalisation']),
+    return dict(capitalisation=float(meta['Market Capitalisation']), issues=meta['issues'],
                 liquidity=classes.get(meta.get('Liquidity Class')), **quote)
 
 
@@ -262,7 +274,7 @@ def refresh():
     details = json.loads(get(DETAILS))['data']
     result = {}
     LOGOS.mkdir(exist_ok=True)
-    for meta in details:
+    for meta in companies(details):
         symbol, isin = meta['Symbol'], meta['ISIN']
         quote = quotes.get(isin)
         sector = (meta.get('Sector/Sub-sector') or '').split(' (')[0]

@@ -221,6 +221,7 @@ function profile(s,task){
       ${line(t('Ίδια κεφάλαια','Equity')+' '+f.year,money(f.equity))}
       ${line(t('Δάνεια / ίδια κεφάλαια','Borrowings / equity'),ratio(s.leverage))}
       ${line(t('Γενική ρευστότητα','Current ratio'),ratio(s.current))}</dl>
+      ${s.issues>1?'<p>'+t('Η κεφαλαιοποίηση περιλαμβάνει όλες τις κατηγορίες μετοχών. Τα υπόλοιπα στοιχεία συναλλαγών αφορούν τη μεγαλύτερη σε πλήθος μετοχών.','Market cap includes all share classes. Trading data covers the largest class by share count.')+'</p>':''}
       <p>${t('Κυκλοφορούν ενεργητικό','Current assets')} ${money(f.currentAssets)}. ${t('Βραχυπρόθεσμες υποχρεώσεις','Current liabilities')} ${money(f.currentLiabilities)}.</p>
     </details>
     <details><summary>${t('Μερίσματα και διανομή κερδών','Dividend history and payout')}</summary>

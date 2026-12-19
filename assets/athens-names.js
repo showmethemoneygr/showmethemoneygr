@@ -1,5 +1,10 @@
 // Familiar trade names. The linked exchange records retain the full registered names.
 export const names = {
+  AKTR:'Aktor',AVE:'AVE',CENTR:'Centric Holdings',DIMAND:'Dimand',DOMIK:'Δομική Κρήτης',
+  DROME:'Δρομέας',KYSA:'Μύλοι Σαραντόπουλου',LAMDA:'Lamda Development',MIN:'Minerva',
+  NAYP:'Κλωστοϋφαντουργία Ναυπάκτου',PAIR:'Παΐρης',QUAL:'Quality & Reliability',SIDMA:'ΣΙΔΜΑ',
+  SPIR:'Αγροτικός Οίκος Σπύρου',XYLEK:'Interwood Ξυλεμπορία',YKNOT:'Y/Knot Invest',
+  MPITR:'Μπήτρος',DAIOS:'Δάιος Πλαστικά',PRD:'Προοδευτική',
   ACAG:'Austriacard',ADMIE:'ΑΔΜΗΕ Συμμετοχών',AEGN:'Aegean Airlines',AEM:'Alter Ego Media',
   AIA:'Αεροδρόμιο Αθηνών',ALMY:'Alumil',ALPHA:'Alpha Bank',ALWN:'Allwyn',ANDRO:'Alpha Trust Ανδρομέδα',
   ASCO:'AS Company',ASTAK:'Alpha Real Estate Services',ATEK:'Αττικές Εκδόσεις',ATTICA:'Attica Group',
@@ -24,6 +29,9 @@ export const names = {
   VIO:'Viohalco',VOSYS:'Βογιατζόγλου',XYLEP:'Interwood Ξυλεμπορία'
 };
 export const english = {
+  DOMIK:'Domiki Kritis',DROME:'Dromeas',KYSA:'Sarantopoulos Flour Mills',NAYP:'Nafpaktos Textile Industry',
+  PAIR:'Pairis',SIDMA:'Sidma Steel',SPIR:'Spyrou',XYLEK:'Interwood Xylemporia',MPITR:'Bitros',
+  DAIOS:'Daios Plastics',PRD:'Proodeftiki',
   ADMIE:'ADMIE Holding',AIA:'Athens International Airport',ANDRO:'Alpha Trust Andromeda',
   ATEK:'Attica Publications',AVAX:'Avax',BIOKA:'Biokarpet',BLEKEDROS:'Blue Cedar',BOCHGR:'Bank of Cyprus',
   EKTER:'Ekter',ELBE:'Elve',ELIN:'Elinoil',ELLAKTOR:'Ellaktor',ELSTR:'Elastron',ELTON:'Elton',

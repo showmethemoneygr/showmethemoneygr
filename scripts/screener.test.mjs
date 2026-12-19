@@ -33,6 +33,7 @@ test('Fiscal payout excludes specials and capital and does not assume interim is
 test('Published snapshot is backed by five reported years, ten sessions and issuer documents',()=>{
   const data=JSON.parse(readFileSync(new URL('../assets/screener.json',import.meta.url)));
   assert.ok(Object.keys(data.stocks).length>=8);
+  assert.equal(new Set(Object.values(data.stocks).map(s=>s.issuer)).size,Object.keys(data.stocks).length);
   for(const [t,s] of Object.entries(data.stocks)){
     const a=s.annual;
     assert.equal(s.ticker,t);
