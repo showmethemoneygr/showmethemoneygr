@@ -103,6 +103,8 @@
   .room .player{display:grid;grid-template-columns:1fr auto;gap:0 10px}
   .room .timeline{margin:0;grid-column:1/-1;order:0}
   .room .transport{gap:0}
+  .room .player:has(.show-list[hidden]){grid-template-columns:1fr}
+  .room .player:has(.show-list[hidden]) .transport{justify-content:space-evenly}
   .room .wave{height:28px}
   .room .times{font-size:.8rem;margin:0}
   .room .route-name{font-size:1rem;min-width:7.6em}

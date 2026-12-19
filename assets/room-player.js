@@ -128,7 +128,7 @@ export function mount(root, tracks, dialog) {
     get('.upcoming').hidden=true;
     get('.now').hidden=false;
     get('.player').hidden=false;
-    get('.back').disabled=get('.next').disabled=tracks.length<2;
+    get('.back').hidden=get('.next').hidden=tracks.length<2;
     root.classList.add('has-music');
     select(0,false);
   }
