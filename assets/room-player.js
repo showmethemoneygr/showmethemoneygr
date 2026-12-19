@@ -1,13 +1,11 @@
-import {nightDrive} from './drive.js?v=0d7dc5e58157';
+import {nightDrive} from './drive.js?v=66a92ce445f5';
 const words = {
   play:['Αναπαραγωγή','Play'], pause:['Παύση','Pause'], back:['Προηγούμενο','Previous'],
   next:['Επόμενο','Next'], seek:['Θέση αναπαραγωγής','Seek'], repeat:['Επανάληψη κομματιού','Repeat track'],
-  sound:['Σίγαση','Mute'], 'show-list':['Λίστα κομματιών','Playlist'],
-  'prev-route':['Προηγούμενη διαδρομή','Previous route'], 'next-route':['Επόμενη διαδρομή','Next route'],
+  sound:['Σίγαση','Mute'], 'show-list':['Κασέτες','Tapes'], 'hide-list':['Κλείσιμο','Close'],
   'clean-view':['Μόνο η διαδρομή','Hide controls'], 'drive-motion':['Παύση κίνησης','Pause motion'],
-  upcoming:['Τα πρώτα κομμάτια έρχονται σύντομα.','First tracks coming soon.'],
-  coast:['Παραλιακή','Athens Riviera'], city:['Αθήνα','Athens'], cape:['Σούνιο','Cape Sounion'],
   minimise:['Άκου στο παρασκήνιο','Keep listening'], 'close-room':['Κλείσιμο και παύση','Close and pause'],
+  loading:['Φόρτωση…','Loading…'],
   failure:['Δεν παίζει το αρχείο. Δοκίμασε ξανά ή διάλεξε άλλο κομμάτι.','Can’t play this file. Try again or select another track.'],
 };
 function clock(value) {
@@ -19,8 +17,8 @@ export function mount(root, tracks, dialog) {
   const get = s=>root.querySelector(s);
   const audio = get('audio'), wave=get('.wave'), seek=get('.seek'), list=get('.playlist');
   const drive=nightDrive(root);
-  const routes=['coast','city','cape'];
-  let route=0,index=0, attempt=0, lang, problem, interrupted=false;
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let index=0, attempt=0, lang, problem, interrupted=false;
   const text = key=>words[key][lang==='el'?0:1];
   const label = (name,key=name)=>{
     const el=get('.'+name);
@@ -32,9 +30,15 @@ export function mount(root, tracks, dialog) {
     get('.audio-error').textContent=key?text(key):'';
     get('.audio-error').hidden=!key;
   }
+  function buffering(pending) {
+    root.classList.toggle('buffering',pending);
+    get('.play-song').setAttribute('aria-busy',String(pending));
+    get('.load-song').textContent=pending?text('loading'):'';
+  }
   function state() {
     const active=!audio.paused && !audio.ended && !audio.error;
     root.classList.toggle('is-playing',active);
+    if(!active)buffering(false);
     label('play-song',active?'pause':'play');
     get('.sound').setAttribute('aria-pressed',String(audio.muted));
     get('.repeat').setAttribute('aria-pressed',String(audio.loop));
@@ -50,11 +54,12 @@ export function mount(root, tracks, dialog) {
     root.lang=lang;
     get('.room-lang').textContent=lang==='el'?'EN':'ΕΛ';
     get('.minimise span').textContent=text('minimise');
-    get('.route-name').textContent=text(routes[route]);
-    get('.upcoming').textContent=text('upcoming');
-    for (const name of ['back','next','seek','repeat','sound','minimise','close-room','show-list','prev-route','next-route','clean-view','drive-motion']) label(name);
+    get('.show-list span').textContent=text('show-list');
+    get('.playlist').setAttribute('aria-label',text('show-list'));
+    for (const name of ['back','next','seek','repeat','sound','minimise','close-room','show-list','hide-list','clean-view','drive-motion']) label(name);
     state();
     error(problem);
+    if(root.classList.contains('buffering'))buffering(true);
   }
   function time() {
     const duration=Number.isFinite(audio.duration)?audio.duration:tracks[index]?.seconds;
@@ -67,7 +72,18 @@ export function mount(root, tracks, dialog) {
     const fraction=duration?Math.min(1,audio.currentTime/duration):0;
     wave.style.setProperty('--progress',fraction*100+'%');
 
-    if (duration && list.children[index]) list.children[index].querySelector('time').textContent=clock(duration);
+    // Tape area (not reel radius) is proportional to elapsed time.
+    const tape=list.children[index];
+    if(tape){
+      const hubs=tape.querySelectorAll('.hub');
+      for(const [spool,amount,i] of [['.supply',1-fraction,0],['.takeup',fraction,1]]){
+        const radius=Math.sqrt(50**2+amount*(81**2-50**2));
+        tape.querySelector(spool).setAttribute('r',radius);
+        // With constant tape speed, a smaller reel makes more turns per second.
+        const reel=hubs[i].getAnimations?.()[0];
+        if(reel?.updatePlaybackRate)reel.updatePlaybackRate(78/radius);
+      }
+    }
   }
   function waveform(bars) {
     wave.classList.toggle('measured',!!bars?.length);
@@ -77,7 +93,7 @@ export function mount(root, tracks, dialog) {
     }
     const peak=Math.max(...bars,0.001);
     const path=bars.map((sample,i)=>{
-      const h=Math.max(1,Math.round(25*sample/peak));
+      const h=Math.max(1,Math.round(25*(sample/peak)**1.9));
       return 'M'+(i+.5)*400/bars.length+' '+(26-h)+'v'+(2*h);
     }).join('');
     wave.querySelectorAll('path').forEach(p=>p.setAttribute('d',path));
@@ -94,58 +110,97 @@ export function mount(root, tracks, dialog) {
     interrupted=false;
     if(audio.paused || audio.error)play();else audio.pause();
   }
-  function select(i,start=true) {
+  const drawer=get('.tape-rack'), picker=get('.show-list');
+  const compact=matchMedia('(max-width: 840px), (max-height: 550px)');
+  function showList(open,focus=true) {
+    open=compact.matches && open;
+    root.classList.toggle('browsing',open);
+    picker.setAttribute('aria-expanded',String(open));
+    for(const el of [get('header'),get('.radio'),picker])el.inert=open;
+    drawer.inert=compact.matches && !open;
+    if(focus && compact.matches) (open ? get('.cassette[aria-pressed="true"]') : picker).focus({preventScroll:true});
+  }
+  compact.addEventListener('change',()=>showList(false,false));
+  picker.onclick=()=>showList(true);
+  drawer.onclick=e=>{if(!e.target.closest('.cassette'))showList(false)};
+  function metadata() {
+    if(!('mediaSession' in navigator) || !window.MediaMetadata)return;
+    const {title,cover}=tracks[index];
+    navigator.mediaSession.metadata=new MediaMetadata({
+      title, artist:'Show Me The Money', album:'Vibe Room',
+      artwork:cover?[{src:new URL(cover,document.baseURI).href,type:'image/jpeg'}]:[]
+    });
+  }
+  function select(i,start) {
     attempt++;
     interrupted=false;
     index=(i+tracks.length)%tracks.length;
     const track=tracks[index];
     audio.pause();
     audio.src=track.src;
+    drive.scene(track.scene);
     error();
-    get('.now h2').textContent=track.title;
-    Array.from(list.children).forEach((row,i)=>row.firstChild.setAttribute('aria-current',String(i===index)));
+    const title=get('.now h2');
+    const switching=!!title.textContent;
+    title.textContent=track.title;
+    if(switching && !motion.matches && !root.classList.contains('still')){
+      title.animate([{opacity:.05,transform:'translateY(5px)'},{opacity:1,transform:'none'}],
+        {duration:370,easing:'cubic-bezier(.22,.61,.36,1)'});
+    }
+    for(const [n,row] of Array.from(list.children).entries()){
+      row.querySelector('button').setAttribute('aria-pressed',String(index===n));
+    }
     time();
     waveform(track.peaks);
-    if(start)play();
+    if(!dialog) {
+      const url=new URL(location.href);
+      if(index)url.searchParams.set('track',index+1);
+      else url.searchParams.delete('track');
+      if(url.href!==location.href)history.replaceState(history.state,'',url);
+    }
     state();
+    if(start)play();
   }
   function queue() {
     list.replaceChildren();
-    for (const [i,track] of tracks.entries()) {
-      track.cover = new URL(track.cover || (i%2?'./assets/seasons/summer.webp':'./assets/seasons/athens.webp'),document.baseURI).href;
-      track.crop ??= i%2?'100%':'0%';
-      const li=document.createElement('li'), btn=document.createElement('button');
-      btn.innerHTML='<span class="art"></span><span></span><time></time>';
-      btn.firstChild.style.backgroundImage='url("'+track.cover+'")';
-      btn.firstChild.style.backgroundPosition=track.crop+' center';
-      btn.children[1].textContent=track.title;
-      btn.lastChild.textContent=track.seconds?clock(track.seconds):'';
-      btn.onclick=()=>{index===i?toggle():select(i);showList(false)};
-      li.append(btn);
-      list.append(li);
+    for(const [i,track] of tracks.entries()){
+      const row=document.importNode(get('#room-tape').content,true);
+      const btn=row.querySelector('button');
+      btn.setAttribute('aria-label',track.title+' ('+clock(track.seconds)+')');
+      btn.querySelector('.tape-title').textContent=track.title;
+      btn.querySelector('.tape-number').textContent=String(i+1).padStart(2,'0');
+      btn.querySelector('.tape-time').textContent=clock(track.seconds);
+      btn.dataset.scene=track.scene;
+      btn.onpointermove=e=>{
+        if(e.pointerType!=='mouse')return;
+        const box=btn.getBoundingClientRect();
+        btn.style.setProperty('--rx',((e.clientY-box.top)/box.height-.5)*16+'deg');
+        btn.style.setProperty('--ry',(.5-(e.clientX-box.left)/box.width)*24+'deg');
+      };
+      btn.onpointerleave=()=>{
+        btn.style.removeProperty('--rx');
+        btn.style.removeProperty('--ry');
+      };
+      btn.onclick=()=>{
+        if(index!==i)select(i,false);
+        if(compact.matches)showList(false,false);
+        get('.play-song').focus({preventScroll:true});
+      };
+      list.append(row);
     }
-    get('.show-list').hidden=tracks.length<2;
-    get('.upcoming').hidden=true;
-    get('.now').hidden=false;
-    get('.player').hidden=false;
-    get('.back').hidden=get('.next').hidden=tracks.length<2;
-    root.classList.add('has-music');
-    select(0,false);
+    const requested=dialog?0:Number(new URLSearchParams(location.search).get('track'))-1;
+    select(tracks[requested]?requested:0,false);
+    showList(false,false);
   }
   get('.play-song').onclick=toggle;
-  function showList(visible) {
-    list.hidden=!visible;
-    get('.show-list').setAttribute('aria-expanded',String(visible));
+  const skip=direction=>select(index+direction,!audio.paused);
+  get('.back').onclick=()=>skip(-1);
+  get('.next').onclick=()=>skip(1);
+  if('mediaSession' in navigator){
+    for(const [action,move] of [['nexttrack',1],['previoustrack',-1]]){
+      try { navigator.mediaSession.setActionHandler(action,()=>skip(move)); } catch {}
+    }
   }
-  get('.show-list').onclick=()=>showList(list.hidden);
-  root.addEventListener('click',e=>{if(!e.target.closest('.show-list,.playlist'))showList(false)});
-  function changeRoute(direction) {
-    route=(route+direction+routes.length)%routes.length;
-    get('.route-name').textContent=text(routes[route]);
-    drive.scene(route);
-  }
-  get('.next-route').onclick=()=>changeRoute(1);
-  get('.prev-route').onclick=()=>changeRoute(-1);
   const view=get('.clean-view');
   function clean(value) {
     root.classList.toggle('scenic',value);
@@ -153,21 +208,22 @@ export function mount(root, tracks, dialog) {
   }
   view.onclick=()=>clean(!root.classList.contains('scenic'));
   function exitLayer(){
-    if(!list.hidden){showList(false);get('.show-list').focus();return true}
+    if(root.classList.contains('browsing')){showList(false);return true}
     if(root.classList.contains('scenic')){clean(false);return true}
     return false;
   }
   document.addEventListener('keydown',e=>{
     if((dialog && !dialog.open) || e.metaKey || e.ctrlKey || e.altKey)return;
     if(e.key==='Escape' && exitLayer())e.preventDefault();
-    if(e.target.matches('input'))return;
-    if(e.key==='ArrowRight'||e.key==='ArrowLeft')changeRoute(e.key==='ArrowLeft'?-1:1);
-    if(e.code==='Space' && tracks.length && !e.target.closest('button,a') && !e.repeat){
+    if(e.target.matches('input') || root.classList.contains('browsing'))return;
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      e.preventDefault();
+      skip(e.key==='ArrowLeft'?-1:1);
+    }
+    if(e.code==='Space' && !e.target.closest('button,a') && !e.repeat){
       e.preventDefault();toggle();
     }
   });
-  get('.back').onclick=()=>select(index-1);
-  get('.next').onclick=()=>select(index+1);
   get('.sound').onclick=()=>{audio.muted=!audio.muted;state()};
   get('.repeat').onclick=()=>{audio.loop=!audio.loop;state()};
   seek.oninput=()=>{audio.currentTime=Number(seek.value);time()};
@@ -177,8 +233,11 @@ export function mount(root, tracks, dialog) {
     time();
   };
   audio.ontimeupdate=time;
-  audio.onplay=audio.onpause=audio.onvolumechange=state;
-  audio.onended=()=>{if(index+1<tracks.length)select(index+1);else state()};
+  audio.onwaiting=()=>buffering(!audio.paused);
+  audio.onplaying=()=>buffering(false);
+  audio.onplay=()=>{buffering(audio.readyState<3);state();metadata()};
+  audio.onpause=audio.onvolumechange=state;
+  audio.onended=()=>{if(index+1<tracks.length)select(index+1,true);else state()};
   audio.onerror=()=>{error('failure');state()};
 
   if (dialog) {
@@ -186,7 +245,7 @@ export function mount(root, tracks, dialog) {
     get('.minimise').hidden=get('.close-room').hidden=false;
     get('.minimise').onclick=()=>dialog.close();
     get('.close-room').onclick=()=>{interrupted=false;audio.pause();dialog.close()};
-    dialog.oncancel=()=>{interrupted=false;audio.pause()};
+    dialog.oncancel=e=>{if(exitLayer()){e.preventDefault();return}interrupted=false;audio.pause()};
     for (const film of document.querySelectorAll('.cinema')) {
       film.querySelector('video').addEventListener('play',()=>{
         if(!audio.paused){interrupted=true;audio.pause()}
