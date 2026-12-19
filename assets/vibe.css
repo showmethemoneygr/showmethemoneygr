@@ -51,16 +51,16 @@
 .room h1{font:400 clamp(1.4rem,3.2vh,2.35rem)/1.2 Mynerve,cursive;color:var(--gold);width:max-content;transform:rotate(-4deg);margin:0 auto .2em}
 .room h2{font:600 clamp(2rem,min(4.85vw,7.6vh),6.5rem)/1.16 var(--display);letter-spacing:-.045em;text-wrap:balance}
 
-/* Two physical tapes sit at the edge of the drive. The same rack slides out on phones. */
+/* The cassette rack slides out on phones. */
 .room .tape-parts{position:absolute;inset:0;pointer-events:none}
 .room .show-list,.room .hide-list{display:none}
 .room .tape-rack{
-  position:absolute;left:0;top:47%;transform:translateY(-50%);z-index:2;
-  --tape:clamp(196px,min(15vw,28vh),302px)
+  position:absolute;left:0;top:48%;transform:translateY(-50%);z-index:2;
+  --tape:clamp(144px,min(16vw,24.5dvh),275px)
 }
 .room .playlist{
-  list-style:none;padding:22px calc(var(--tape)*.37) 24px calc(var(--tape)*.14);
-  display:grid;gap:clamp(24px,4.3vh,52px);max-height:68dvh;overflow-y:auto;overscroll-behavior:contain;
+  list-style:none;padding:min(2.5dvh,28px) calc(var(--tape)*.37) min(2.8dvh,32px) calc(var(--tape)*.14);
+  display:grid;gap:min(2.4dvh,32px);max-height:81dvh;overflow-y:auto;overscroll-behavior:contain;
   scrollbar-width:thin;scrollbar-color:var(--hair-gold) transparent
 }
 .room .playlist li{width:var(--tape);container-type:inline-size}
@@ -70,6 +70,8 @@
   user-select:none;vertical-align:top;outline-offset:9px
 }
 .room .cassette[data-scene=athens]{--band1:#93d8ef;--band2:#2588c3;--band3:#274c98}
+.room .cassette[data-scene=rio]{--band1:#a6eadb;--band2:#17b39f;--band3:#046a69}
+.room .cassette[data-scene=sounion]{--band1:#ffb59c;--band2:#e75563;--band3:#9d265c}
 .room .tape-body,.room .tape-body span{position:absolute;display:block;pointer-events:none}
 .room .tape-body{
   inset:0;transform-style:preserve-3d;pointer-events:auto;
@@ -128,7 +130,7 @@
 .room .scene-controls button,.room .player{pointer-events:auto}
 .room .drive-motion[aria-pressed=false] svg+svg,.room .drive-motion[aria-pressed=true] svg:first-child,
 .room .clean-view[aria-pressed=false] svg+svg,.room .clean-view[aria-pressed=true] svg:first-child{display:none}
-.room .player{position:relative;margin:0 auto;width:min(66vw,660px)}
+.room .player{position:relative;margin:0 auto;width:min(50vw,660px)}
 .room .transport{display:flex;align-items:center;justify-content:center;gap:clamp(15px,2.1vw,32px)}
 .room .back svg,.room .next svg{width:25px;height:25px}
 .room .transport .play-song{width:62px;height:62px;background:var(--gold);color:#151729;border-radius:50%;box-shadow:0 4px 14px #0507117a}
@@ -171,7 +173,18 @@
 .room.scenic .clean-view{opacity:.6;margin-left:auto}
 .room.scenic .clean-view:is(:hover,:focus-visible){opacity:1}
 @media(min-width:841px) and (min-height:551px){
+  .room h2.long-title{font-size:min(4.15vw,7.1dvh,5.5rem)}
   .room .tape-rack{transition:opacity .28s,visibility .28s}
+  .room .playlist:not(:has(li:nth-child(5))){overflow:visible}
+  @container (max-width:205px){
+    .room .cassette.long-title::after{
+      content:attr(aria-label);position:absolute;left:126%;top:50%;translate:0 -50%;
+      background:#050b17ed;color:var(--bone);font:500 1rem/1.45 var(--disp);
+      padding:7px 12px;border-radius:3px;white-space:nowrap;pointer-events:none;
+      opacity:0;transition:opacity .15s
+    }
+    .room .cassette.long-title[aria-pressed=false]:is(:hover,:focus-visible)::after{opacity:1;transition-delay:.18s}
+  }
   .room:not(.still) .cassette[aria-pressed=true] .tape-face::after{
     background:linear-gradient(115deg,#fff1 31%,#fff3 40%,transparent 48%,transparent 77%,#fff1);
     background-size:250% 100%;background-position:0 0;
@@ -197,17 +210,20 @@
     display:flex;position:absolute;top:max(23%,154px);left:50%;translate:-50% 0;
     color:var(--gold-lt);font:550 1rem var(--disp);gap:.55em;padding:0 12px;text-shadow:0 1px 5px #03122f
   }
-  .room .hide-list{display:flex;position:absolute;top:12px;right:var(--gutter)}
+  .room .hide-list{display:flex;position:absolute;z-index:1;top:12px;right:var(--gutter)}
   .room .tape-rack{
-    --tape:min(59vw,36dvh,270px);
+    --tape:min(59vw,28dvh,270px);
     position:absolute;inset:0;transform:none;display:flex;align-items:center;
     visibility:hidden;background:linear-gradient(105deg,#020816f5,#020817cf 50%,#0208177a);
     opacity:0;transition:opacity .32s,visibility .32s
   }
-  .room .playlist{padding-left:7vw;transform:translateX(-100%);transition:transform .43s var(--ease-out);max-height:84dvh;gap:4vh}
+  .room .playlist{padding-left:7vw;transform:translateX(-100%);transition:transform .43s var(--ease-out);max-height:87dvh;gap:3dvh}
   .room.browsing :is(header,.show-list){visibility:hidden}
   .room.browsing .tape-rack{visibility:visible;opacity:1}
   .room.browsing .playlist{transform:none}
+}
+@media(max-width:840px) and (min-height:551px){
+  .room h2.long-title{font-size:min(7.35vw,3rem)}
 }
 @media(min-aspect-ratio:61/100) and (max-aspect-ratio:94/100) and (min-height:551px){
   .room h2{font-size:min(6vw,3.6rem)}
@@ -240,7 +256,6 @@
   .room .room-title{top:14%;width:61%}
   .room h2{font-size:clamp(1.3rem,min(6.3vh,4.4vw),2.15rem)}
   .room .show-list{top:20%;left:2vw;translate:none;font-size:.92rem}
-  .room .tape-rack{--tape:min(46dvh,260px)}
   .room .playlist{max-height:100dvh}
   .room .radio{left:1.5%;right:1.5%}
   .room .player{width:calc(100% - 96px);max-width:795px;display:flex;align-items:center;gap:14px}
@@ -251,11 +266,17 @@
   .room .times{font-size:.79rem}
   .room .scene-controls{bottom:0}
 }
+@media(max-height:550px) and (min-width:526px){
+  .room .tape-rack{--tape:min(33vw,53dvh,245px)}
+  .room .playlist{grid-template-columns:repeat(2,var(--tape));gap:6dvh calc(var(--tape)*.24)}
+}
 @media(max-height:550px) and (max-width:525px){
+  .room .room-title{top:max(60px,14%);width:94%}
+  .room h2.long-title{font-size:min(7.35vw,6.3dvh)}
   .room .player{display:block;width:100%}
   .room .timeline{margin:0 7%}
   .room .wave{height:25px}
-  .room .show-list{top:18%;left:50%;translate:-50% 0}
+  .room .show-list{top:max(80px,20%);left:50%;translate:-50% 0}
 }
 @media(prefers-reduced-motion:reduce){
   .room-dialog[open],.room .hub,.room.buffering .play-song::after,.room .cassette .tape-face::after{animation:none!important}

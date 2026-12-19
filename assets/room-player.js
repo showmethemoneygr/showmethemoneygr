@@ -1,4 +1,4 @@
-import {nightDrive} from './drive.js?v=66a92ce445f5';
+import {nightDrive} from './drive.js?v=7152b40cd6de';
 const words = {
   play:['Αναπαραγωγή','Play'], pause:['Παύση','Pause'], back:['Προηγούμενο','Previous'],
   next:['Επόμενο','Next'], seek:['Θέση αναπαραγωγής','Seek'], repeat:['Επανάληψη κομματιού','Repeat track'],
@@ -12,6 +12,7 @@ function clock(value) {
   if (!Number.isFinite(value)) return '–:––';
   return Math.floor(value/60)+':'+String(Math.floor(value%60)).padStart(2,'0');
 }
+const longTitle=track=>track.title.length>18;
 
 export function mount(root, tracks, dialog) {
   const get = s=>root.querySelector(s);
@@ -138,11 +139,12 @@ export function mount(root, tracks, dialog) {
     const track=tracks[index];
     audio.pause();
     audio.src=track.src;
-    drive.scene(track.scene);
+    drive.scene(track.scene,tracks[index+1]?.scene);
     error();
     const title=get('.now h2');
     const switching=!!title.textContent;
     title.textContent=track.title;
+    title.classList.toggle('long-title',longTitle(track));
     if(switching && !motion.matches && !root.classList.contains('still')){
       title.animate([{opacity:.05,transform:'translateY(5px)'},{opacity:1,transform:'none'}],
         {duration:370,easing:'cubic-bezier(.22,.61,.36,1)'});
@@ -167,10 +169,17 @@ export function mount(root, tracks, dialog) {
       const row=document.importNode(get('#room-tape').content,true);
       const btn=row.querySelector('button');
       btn.setAttribute('aria-label',track.title+' ('+clock(track.seconds)+')');
-      btn.querySelector('.tape-title').textContent=track.title;
+      const name=btn.querySelector('.tape-title');
+      name.textContent=track.title;
+      if(longTitle(track)){
+        btn.classList.add('long-title');
+        name.setAttribute('textLength','278');
+        name.setAttribute('lengthAdjust','spacingAndGlyphs');
+      }
       btn.querySelector('.tape-number').textContent=String(i+1).padStart(2,'0');
       btn.querySelector('.tape-time').textContent=clock(track.seconds);
       btn.dataset.scene=track.scene;
+      btn.onpointerenter=btn.onfocus=()=>drive.warm(track.scene);
       btn.onpointermove=e=>{
         if(e.pointerType!=='mouse')return;
         const box=btn.getBoundingClientRect();

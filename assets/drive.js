@@ -2,7 +2,9 @@
 // Portrait plates have their own perspective. Only ever scale a plate uniformly.
 const plates={
   riviera:{wide:[835,574,3.92], tall:[446,1016,1.96]},
-  athens: {wide:[830,482,3.94], tall:[448,883,2.43]}
+  athens: {wide:[830,482,3.94], tall:[448,883,2.43]},
+  rio:    {wide:[830,526,3.42], tall:[450,932,2.30]},
+  sounion:{wide:[838,609,2.92], tall:[421,1058,1.97]}
 };
 const imageURL=file=>new URL('./drive/'+file+'.webp',import.meta.url).href;
 const clamp=(x,min,max)=>Math.max(min,Math.min(x,max));
@@ -19,7 +21,7 @@ function bloom(color){
   ctx.fillRect(0,0,128,128);
   return sprite;
 }
-const red=bloom('#ff1910'), amber=bloom('#ffaf54'), shadow=bloom('#020207');
+const red=bloom('#ff1910'), amber=bloom('#ffaf54'), teal=bloom('#77e4e4'), shadow=bloom('#020207');
 
 // Light sources are placed in world space. Their pools, highlights and the
 // guardrail markers move past the camera at the same speed as the tarmac.
@@ -73,7 +75,7 @@ export function nightDrive(root){
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const car=new Image();
   const pictures=new Map();
-  let w=0,h=0, horizon=0, shoulder=0, sceneKey, current, plateId;
+  let w=0,h=0, horizon=0, shoulder=0, sceneKey, upNext, current, plateId;
   let frame=0, last=0, visible=false, running=!motion.matches, travel=0, steer=0, target=0, beat=0;
   let context, analyser, bins, speed=0;
   const rimLight=[0,0];
@@ -95,11 +97,12 @@ export function nightDrive(root){
     } catch { analyser=null; }
   }
 
-  function photograph(id){
+  function photograph(id,priority='auto'){
     if(!pictures.has(id)){
       const img=new Image();
       img.alt='';
       img.className='night-sky';
+      img.fetchPriority=priority;
       img.src=imageURL(id);
       pictures.set(id,img);
     }
@@ -130,10 +133,11 @@ export function nightDrive(root){
     }
     if(plateId!==id)return;
     usePlate(img);
-    // Warm the other tape in this orientation after the requested one has arrived.
-    if(!navigator.connection?.saveData){
-      for(const name of Object.keys(plates))photograph(name+(tall?'-tall':''));
-    }
+    // Only warm the upcoming scene. Other artwork loads on intent.
+    warm(upNext);
+  }
+  function warm(key){
+    if(key && w && !navigator.connection?.saveData)photograph(key+(w/h<.94?'-tall':''),'low');
   }
   function usePlate(img){
     if(!img.naturalWidth){
@@ -164,6 +168,7 @@ export function nightDrive(root){
     const focal=h*1.28, cx=w/2, lane=Math.min(1.37,shoulder*.55);
     const project=z=>focal/(2.1+z);
     const city=sceneKey==='athens', scenic=root.classList.contains('scenic');
+    const reflector=sceneKey==='rio'?teal:amber;
     function dash(side,slope,depth,end,half){
       ctx.beginPath();
       ctx.moveTo(cx+(slope-half)*depth*side,horizon+depth);
@@ -190,11 +195,11 @@ export function nightDrive(root){
         ctx.fillRect(x-dy*.05,y-dy*.18,.10*dy,dy*(city ? .75:.46));
         ctx.fillStyle='#595456';
         ctx.fillRect(x-dy*.048,y-dy*.18,dy*.018,dy*.42);
-        ctx.drawImage(amber,x-dy*.20,y-dy*.25,.40*dy,.3*dy);
-        ctx.fillStyle='#ffe3a7';
+        ctx.drawImage(reflector,x-dy*.20,y-dy*.25,.40*dy,.3*dy);
+        ctx.fillStyle=sceneKey==='rio'?'#d1ffff':'#ffe3a7';
         ctx.fillRect(x-dy*.032,y-dy*.145,dy*.064,dy*.09);
         ctx.globalAlpha=.44;
-        ctx.drawImage(amber,x-dy*.27,horizon+.82*dy,dy*.54,dy*.49);
+        ctx.drawImage(reflector,x-dy*.27,horizon+.82*dy,dy*.54,dy*.49);
         ctx.globalAlpha=1;
       }
 
@@ -341,5 +346,5 @@ export function nightDrive(root){
     schedule();
   };
   canvas.onpointerleave=canvas.onpointercancel=()=>{target=0;schedule()};
-  return {listen,scene(key){sceneKey=key;loadPlate()}};
+  return {listen,warm,scene(key,next){sceneKey=key;upNext=next;loadPlate()}};
 }
