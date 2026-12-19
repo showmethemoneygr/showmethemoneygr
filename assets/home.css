@@ -570,3 +570,26 @@ body:has(dialog[open]){overflow:hidden}
   .foot-links{gap:1rem}
   .foot{padding-bottom:120px}
 }
+
+/* Vibe Room keeps playing when its dialog is minimised. */
+@media(min-width:1201px){
+  .nav-in:has(.open-room){width:min(94%,1320px)}
+  .nav-in:has(.open-room) .btn--sm{white-space:nowrap}
+  .nav-in:has(.open-room),.nav-in:has(.open-room) .navlinks{gap:clamp(12px,1.33vw,24px)}
+}
+.room-playing .open-room{color:var(--gold)}
+.nav-in .music-return{display:none}
+@media(max-width:1200px){
+  .room-playing .music-return{margin-left:auto;display:flex;align-items:center;justify-content:center;gap:3px;width:38px;height:44px}
+  .room-playing .lang-btn{margin-left:0}
+  .music-return i{background:var(--gold);width:2px;height:18px;animation:music-bars .75s ease-in-out infinite alternate}
+  .music-return i:first-child{animation-delay:-.6s;height:13px}
+  .music-return i:last-child{animation-delay:-.35s;height:15px}
+}
+@keyframes music-bars{to{transform:scaleY(.4)}}
+@media(max-width:395px){
+  .room-playing .nav-in{gap:8px}
+  .room-playing .nav .brand-txt{font-size:.88rem}
+  .room-playing .nav .brand-disc img{width:31px}
+  .room-playing .nav .lang-btn svg{display:none}
+}

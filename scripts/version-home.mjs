@@ -2,17 +2,22 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const page = new URL('../index.html', import.meta.url);
-const html = readFileSync(page, 'utf8');
-const versions = new Map();
-const updated = html.replace(/(href|src)="(\.\/assets\/[\w-]+\.(?:js|css|mp4))(?:\?v=[\da-f]+)?"/g, (_,attr,path) => {
-  if (!versions.has(path)) {
-    const bytes = readFileSync(new URL(path,page));
-    versions.set(path,createHash('sha256').update(bytes).digest('hex').slice(0,12));
+function refresh(name, pattern) {
+  const file = new URL('../'+name, import.meta.url);
+  const source = readFileSync(file, 'utf8');
+  const updated = source.replace(pattern, (_,prefix,path) => {
+    const bytes = readFileSync(new URL(path,file));
+    const hash = createHash('sha256').update(bytes).digest('hex').slice(0,12);
+    return prefix+path+'?v='+hash;
+  });
+  if (updated !== source) {
+    if (process.argv.includes('--check')) throw Error('Run node scripts/version-home.mjs to refresh '+name);
+    writeFileSync(file,updated);
   }
-  return attr+'="'+path+'?v='+versions.get(path)+'"';
-});
-if (updated !== html) {
-  if (process.argv.includes('--check')) throw Error('Run node scripts/version-home.mjs to refresh homepage asset versions');
-  writeFileSync(page,updated);
+}
+
+// Hash the lazy player before hashing its entry module in both pages.
+refresh('assets/vibe.js', /(import\(')(\.\/turntable\.js)(?:\?v=[\da-f]+)?(?=')/g);
+for (const page of ['index.html','vibe.html']) {
+  refresh(page, /((?:href|src)=")(\.\/assets\/[\w-]+\.(?:js|css|mp4))(?:\?v=[\da-f]+)?(?=")/g);
 }
