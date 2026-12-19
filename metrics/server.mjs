@@ -31,10 +31,10 @@ const uuid=v=>typeof v==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab]
 const hash=s=>createHash('sha256').update(s).digest();
 const equal=(a,b)=>timingSafeEqual(hash(a),hash(b));
 const root=fileURLToPath(new URL('../',import.meta.url));
-const mime={html:'text/html; charset=utf-8',js:'text/javascript',css:'text/css',svg:'image/svg+xml',jpg:'image/jpeg',png:'image/png',webp:'image/webp',ttf:'font/ttf',woff2:'font/woff2',mp4:'video/mp4',txt:'text/plain',xml:'application/xml'};
+const mime={json:'application/json',html:'text/html; charset=utf-8',js:'text/javascript',css:'text/css',svg:'image/svg+xml',jpg:'image/jpeg',png:'image/png',webp:'image/webp',ttf:'font/ttf',woff2:'font/woff2',mp4:'video/mp4',txt:'text/plain',xml:'application/xml'};
 function site(req,res,path){
  if(path==='/')path='/index.html';
- if(!/^\/(?:(?:assets\/(?:fonts\/|seasons\/)?)?[\w-]+\.(?:html|css|js|svg|jpg|png|webp|ttf|woff2|mp4)|robots\.txt|sitemap\.xml)$/.test(path))return res.writeHead(404).end();
+ if(!/^\/(?:(?:assets\/(?:fonts\/|seasons\/)?)?[\w-]+\.(?:html|css|js|svg|jpg|png|webp|ttf|woff2|mp4)|assets\/dividends\.json|robots\.txt|sitemap\.xml)$/.test(path))return res.writeHead(404).end();
  const file=root+path, size=statSync(file,{throwIfNoEntry:false})?.size;
  if(!size)return res.writeHead(404).end();
  const ext=path.split('.').pop();

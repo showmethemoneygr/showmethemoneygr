@@ -41,5 +41,9 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh Athens dividend data"
           git push origin HEAD:main
-          # Token-authored commits don't trigger the legacy Pages build.
-          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          # Request a legacy Pages rebuild only if this push didn't start one.
+          sleep 12
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq .commit)
+          if [ "$latest" != "$(git rev-parse HEAD)" ]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi

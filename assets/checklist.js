@@ -326,13 +326,23 @@ window.addEventListener('afterprint',()=>{
 function showTool() {
   const checklist = location.hash==='#checklist';
   byId('checklist-view').hidden = !checklist;
-  byId('calculator-view').hidden = checklist;
+  const dividends = location.hash.split('/')[0]==='#dividends';
+  byId('dividends-view').hidden = !dividends;
+  byId('calculator-view').hidden = checklist || dividends;
+  if (dividends) {
+    const app = byId('dividend-app');
+    if (!app.childElementCount) app.textContent = t('Φόρτωση μετοχών…','Loading stocks…');
+    import('./dividends.js').then(m => m.showDividends()).catch(() => {
+      app.textContent = t('Δεν έγινε η φόρτωση. Ανανέωσε τη σελίδα.', 'Could not load. Refresh this page.');
+      app.setAttribute('aria-busy','false');
+    });
+  }
   document.querySelector('.tool-nav').setAttribute('aria-label',t('Εργαλεία','Tools'));
-  document.querySelectorAll('.tool-nav a').forEach((link,i)=>{
-    if (i===Number(checklist)) link.setAttribute('aria-current','page');
+  document.querySelectorAll('.tool-nav a').forEach(link=>{
+    if (link.hash === (dividends ? '#dividends' : checklist ? '#checklist' : '#calculator')) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   });
-  document.title = (checklist ? t('Σύγκριση broker','Broker checklist') : t('Υπολογιστής προμηθειών ΧΑ','ATHEX Fee Calculator'))+' | ShowMeTheMoney.gr';
+  document.title = (dividends ? t('Μερισματικές Μετοχές ΧΑ','ATHEX dividend stocks') : checklist ? t('Σύγκριση broker','Broker checklist') : t('Υπολογιστής προμηθειών ΧΑ','ATHEX Fee Calculator'))+' | ShowMeTheMoney.gr';
   if (checklist) { quoting=null; render(); }
   updateQuote();
 }
