@@ -9,7 +9,7 @@ export default {
  async fetch(req,env){
   const url=new URL(req.url);
   if(url.pathname==='/insights/bootstrap.js'&&req.method==='GET'){
-   return new Response("import '/assets/measure.js';",{headers:{...headers,'Content-Type':'text/javascript; charset=utf-8'}});
+   return new Response("import '/assets/measure.js?v=f163e32964d2';",{headers:{...headers,'Content-Type':'text/javascript; charset=utf-8'}});
   }
   if(url.pathname==='/insights/summary.json'&&req.method==='GET'){
    const service=env.VISITS.get(env.VISITS.idFromName('smtm'));

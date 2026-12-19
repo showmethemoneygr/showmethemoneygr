@@ -40,7 +40,7 @@ function site(req,res,path){
  if(!size)return res.writeHead(404).end();
  const ext=path.split('.').pop();
  res.setHeader('Content-Type',mime[ext]);
- if(ext==='html')return res.end(readFileSync(file,'utf8').replace('/insights/bootstrap.js',secret?'/assets/measure.js?orders':'/assets/measure.js'));
+ if(ext==='html')return res.end(readFileSync(file,'utf8').replace(/\/insights\/bootstrap\.js(?:\?v=[0-9a-f]+)?/,secret?'/assets/measure.js?orders':'/assets/measure.js'));
  res.setHeader('Cache-Control',ext==='pack'?'no-cache':'public,max-age=900');
  res.setHeader('Accept-Ranges','bytes');
  const range=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range);

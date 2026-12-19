@@ -19,7 +19,7 @@ window.addEventListener('pagehide',clear);
 async function load(request){
  if(local){
   if(!report){
-   const {readReport}=await import('./report-box.js');
+   const {readReport}=await import('./report-box.js?v=6954309e0852');
    const keyFile=privateFile.files[0],backup=saved.files[0];
    let box;
    if(backup)box=JSON.parse(await backup.text());
