@@ -16,10 +16,17 @@ jobs:
         shell: python
         run: |
           import base64, json, os, pathlib, urllib.request, urllib.error
+          request = urllib.request.Request("https://showmethemoney.gr/insights/summary.json", headers={
+              "User-Agent": "ShowMeTheMoney-Report/1.0 (+https://github.com/showmethemoneygr/showmethemoneygr)",
+              "Accept": "application/json"
+          })
           try:
-              with urllib.request.urlopen("https://showmethemoney.gr/insights/summary.json", timeout=25) as response:
+              with urllib.request.urlopen(request, timeout=25) as response:
                   raw = response.read(2000001)
           except urllib.error.HTTPError as err:
+              if err.code == 403:
+                  print("::error::Access denied for the GitHub backup. Review Cloudflare security events for GET /insights/summary.json.")
+                  raise SystemExit(1)
               if err.code != 404:
                   raise
               print("::notice::The collector is inactive. No report was saved.")
