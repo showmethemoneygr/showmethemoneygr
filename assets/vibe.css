@@ -151,6 +151,23 @@
 .room .play-song svg{width:28px;height:28px}
 .room.is-playing .play-song svg:first-child,.room:not(.is-playing) .play-song svg+svg,
 .room .sound[aria-pressed=true] path:nth-child(2),.room .sound[aria-pressed=false] path:last-child{display:none}
+.room .song-volume{display:flex;align-items:center;flex:0 0 44px;min-width:0}
+.room .volume{
+  --level:100%;appearance:none;-webkit-appearance:none;cursor:pointer;
+  width:clamp(92px,10vw,150px);flex:none;height:44px;touch-action:pan-y;
+  background:linear-gradient(to right,var(--gold) var(--level),#8b95a9 var(--level)) center / 100% 4px no-repeat
+}
+.room .volume::-webkit-slider-thumb{
+  appearance:none;width:15px;height:15px;background:var(--gold);border-radius:50%
+}
+.room .volume::-moz-range-thumb{
+  width:15px;height:15px;border:0;background:var(--gold);border-radius:50%
+}
+.room .volume-value{
+  font:550 .92rem var(--body);font-variant-numeric:tabular-nums;
+  min-width:3.1em;text-align:right;color:var(--gold-lt)
+}
+.room .volume-value::after{content:"%"}
 .room .timeline{position:relative;margin-bottom:clamp(4px,1.3vh,18px)}
 .room .wave{position:relative;height:45px;margin-inline:54px;--progress:0%}
 .room .wave svg,.room .seek{position:absolute;inset:0;width:100%;height:100%}
@@ -267,6 +284,10 @@
   .room .scene-controls{bottom:0}
 }
 @media(max-height:550px) and (min-width:526px){
+  .room .player{display:block}
+  .room .transport{justify-content:space-evenly}
+  .room .song-volume{flex-basis:auto}
+  .room .volume{width:clamp(90px,18vw,190px)}
   .room .tape-rack{--tape:min(33vw,53dvh,245px)}
   .room .playlist{grid-template-columns:repeat(2,var(--tape));gap:6dvh calc(var(--tape)*.24)}
 }
@@ -277,6 +298,18 @@
   .room .timeline{margin:0 7%}
   .room .wave{height:25px}
   .room .show-list{top:max(80px,20%);left:50%;translate:-50% 0}
+}
+@media(max-width:840px) and (min-height:551px),(max-width:525px){
+  .room .transport{
+    display:grid;grid-template-columns:44px 1fr auto 1fr 44px;gap:0;
+    align-items:center;justify-items:center
+  }
+  .room .back{grid-column:2}
+  .room .next{grid-column:4}
+  .room .repeat{grid-row:2;grid-column:5}
+  .room .song-volume{grid-row:2;grid-column:1/5;width:100%;padding-right:6vw}
+  .room .volume{flex:1;min-width:0}
+  .room .scene-controls{bottom:48px}
 }
 @media(prefers-reduced-motion:reduce){
   .room-dialog[open],.room .hub,.room.buffering .play-song::after,.room .cassette .tape-face::after{animation:none!important}

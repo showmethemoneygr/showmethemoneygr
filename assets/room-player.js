@@ -1,8 +1,8 @@
-import {nightDrive} from './drive.js?v=7152b40cd6de';
+import {nightDrive} from './drive.js?v=803025445bac';
 const words = {
   play:['Αναπαραγωγή','Play'], pause:['Παύση','Pause'], back:['Προηγούμενο','Previous'],
   next:['Επόμενο','Next'], seek:['Θέση αναπαραγωγής','Seek'], repeat:['Επανάληψη κομματιού','Repeat track'],
-  sound:['Σίγαση','Mute'], 'show-list':['Κασέτες','Tapes'], 'hide-list':['Κλείσιμο','Close'],
+  sound:['Σίγαση','Mute'], volume:['Ένταση ήχου','Volume'], 'show-list':['Κασέτες','Tapes'], 'hide-list':['Κλείσιμο','Close'],
   'clean-view':['Μόνο η διαδρομή','Hide controls'], 'drive-motion':['Παύση κίνησης','Pause motion'],
   minimise:['Άκου στο παρασκήνιο','Keep listening'], 'close-room':['Κλείσιμο και παύση','Close and pause'],
   loading:['Φόρτωση…','Loading…'],
@@ -57,7 +57,7 @@ export function mount(root, tracks, dialog) {
     get('.minimise span').textContent=text('minimise');
     get('.show-list span').textContent=text('show-list');
     get('.playlist').setAttribute('aria-label',text('show-list'));
-    for (const name of ['back','next','seek','repeat','sound','minimise','close-room','show-list','hide-list','clean-view','drive-motion']) label(name);
+    for (const name of ['back','next','seek','repeat','sound','volume','minimise','close-room','show-list','hide-list','clean-view','drive-motion']) label(name);
     state();
     error(problem);
     if(root.classList.contains('buffering'))buffering(true);
@@ -233,7 +233,31 @@ export function mount(root, tracks, dialog) {
       e.preventDefault();toggle();
     }
   });
-  get('.sound').onclick=()=>{audio.muted=!audio.muted;state()};
+  const volume=get('.volume'), volumeKey='smtm-vibe-volume';
+  let lastLevel=100;
+  function setVolume(level) {
+    if(level>0)lastLevel=level;
+    drive.volume(level/100);
+    audio.muted=level===0;
+    volume.value=level;
+    volume.style.setProperty('--level',level+'%');
+    volume.setAttribute('aria-valuetext',level+'%');
+    get('.volume-value').textContent=level;
+    get('.sound').setAttribute('aria-pressed',String(audio.muted));
+  }
+  function saveVolume(){
+    try { localStorage.setItem(volumeKey,JSON.stringify({lastLevel,muted:audio.muted})); } catch {}
+  }
+  try {
+    const saved=JSON.parse(localStorage.getItem(volumeKey));
+    if(Number.isInteger(saved?.lastLevel) && saved.lastLevel>0 && saved.lastLevel<=100){
+      lastLevel=saved.lastLevel;
+      setVolume(saved.muted?0:lastLevel);
+    }
+  } catch {}
+  volume.oninput=()=>setVolume(volume.valueAsNumber);
+  volume.onchange=saveVolume;
+  get('.sound').onclick=()=>{setVolume(audio.muted?lastLevel:0);saveVolume()};
   get('.repeat').onclick=()=>{audio.loop=!audio.loop;state()};
   seek.oninput=()=>{audio.currentTime=Number(seek.value);time()};
   audio.onloadedmetadata=()=>{

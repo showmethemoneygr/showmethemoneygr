@@ -77,8 +77,15 @@ export function nightDrive(root){
   const pictures=new Map();
   let w=0,h=0, horizon=0, shoulder=0, sceneKey, upNext, current, plateId;
   let frame=0, last=0, visible=false, running=!motion.matches, travel=0, steer=0, target=0, beat=0;
-  let context, analyser, bins, speed=0;
+  let context, analyser, bins, output, gain=1, speed=0;
   const rimLight=[0,0];
+
+  // Some mobile browsers lock media element volume at 1. Use gain only for the difference.
+  function volume(value){
+    try { audio.volume=value; } catch {}
+    gain=audio.volume>0 ? Math.min(1,value/audio.volume) : 1;
+    if(output)output.gain.setTargetAtTime(gain,context.currentTime,.01);
+  }
 
   // Audio stays native unless playback was requested. Only read bass while visible.
   function listen(){
@@ -90,7 +97,10 @@ export function nightDrive(root){
         analyser.fftSize=1024;
         analyser.smoothingTimeConstant=.58;
         bins=new Uint8Array(analyser.frequencyBinCount);
-        analyser.connect(context.destination);
+        output=context.createGain();
+        output.gain.value=gain;
+        analyser.connect(output);
+        output.connect(context.destination);
         context.createMediaElementSource(audio).connect(analyser);
       }
       if(context.state!=='running')context.resume().catch(()=>{});
@@ -346,5 +356,5 @@ export function nightDrive(root){
     schedule();
   };
   canvas.onpointerleave=canvas.onpointercancel=()=>{target=0;schedule()};
-  return {listen,warm,scene(key,next){sceneKey=key;upNext=next;loadPlate()}};
+  return {listen,warm,volume,scene(key,next){sceneKey=key;upNext=next;loadPlate()}};
 }

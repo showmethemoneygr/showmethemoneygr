@@ -61,7 +61,7 @@ const releases = [
 
 const standalone = document.querySelector('main.room');
 if (standalone) {
-  const { mount } = await import('./room-player.js?v=7d814619697c');
+  const { mount } = await import('./room-player.js?v=9edfb46bde5f');
   mount(standalone, releases);
 } else if (releases.length) {
   let room, loading;
@@ -72,7 +72,7 @@ if (standalone) {
   async function prepare() {
     // Keep the dialog template and its player on the same cached release.
     const template='./vibe.html'+new URL(import.meta.url).search;
-    const [response, { mount }] = await Promise.all([fetch(template), import('./room-player.js?v=7d814619697c')]);
+    const [response, { mount }] = await Promise.all([fetch(template), import('./room-player.js?v=9edfb46bde5f')]);
     if (!response.ok) throw Error('Vibe Room unavailable');
     const page = new DOMParser().parseFromString(await response.text(), 'text/html');
     const css = page.querySelector('#room-style');

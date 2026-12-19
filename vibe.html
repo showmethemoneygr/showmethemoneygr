@@ -9,8 +9,8 @@
 <title>Vibe Room | Show Me The Money</title>
 <link rel="icon" href="./logo.png">
 <link rel="stylesheet" href="./assets/site.css?v=337de1bf64d9">
-<link rel="stylesheet" href="./assets/vibe.css?v=2ba8ca1c7f09" id="room-style">
-<script type="module" src="./assets/vibe.js?v=154daf6410c9"></script>
+<link rel="stylesheet" href="./assets/vibe.css?v=264ce36b3d45" id="room-style">
+<script type="module" src="./assets/vibe.js?v=8be0c0d0b98c"></script>
 </head>
 <body>
 <main class="room" aria-label="Vibe Room">
@@ -142,7 +142,11 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4" d="M8 4v16m8-16v16"/></svg>
           </button>
           <button type="button" class="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 5h-1v14h1zM5 5l11 7-11 7z"/></svg></button>
-          <button type="button" class="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M16 9q3 3 0 6m3-9q6 6 0 12"/><path d="m16 10 5 5m0-5-5 5"/></svg></button>
+          <div class="song-volume">
+            <button type="button" class="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M16 9q3 3 0 6m3-9q6 6 0 12"/><path d="m16 10 5 5m0-5-5 5"/></svg></button>
+            <input class="volume" type="range" min="0" max="100" step="1" value="100">
+            <span class="volume-value" aria-hidden="true">100</span>
+          </div>
         </div>
         <audio preload="metadata"></audio>
       <span class="load-song" role="status"></span>
