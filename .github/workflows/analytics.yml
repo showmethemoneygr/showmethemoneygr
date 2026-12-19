@@ -1,0 +1,45 @@
+name: Save encrypted site report
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * *'
+
+permissions: {}
+jobs:
+  save:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Download the sealed summary
+        id: collect
+        shell: python
+        run: |
+          import base64, json, os, pathlib, urllib.request, urllib.error
+          try:
+              with urllib.request.urlopen("https://showmethemoney.gr/insights/summary.json", timeout=25) as response:
+                  raw = response.read(2000001)
+          except urllib.error.HTTPError as err:
+              if err.code != 404:
+                  raise
+              print("::notice::The collector is inactive. No report was saved.")
+              raise SystemExit(0)
+          if len(raw) > 2000000:
+              raise ValueError("Unexpected response size")
+          box = json.loads(raw)
+          if set(box) != {"version", "wrapped", "iv", "payload"} or box["version"] != 1:
+              raise ValueError("Unrecognized report")
+          for field, size in (("wrapped",384), ("iv",12), ("payload",None)):
+              data = base64.b64decode(box[field], validate=True)
+              if (size and len(data) != size) or (size is None and len(data) < 16):
+                  raise ValueError("Invalid envelope")
+          pathlib.Path("smtm-report.json").write_text(json.dumps(box))
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              print("sealed=true",file=f)
+      - uses: actions/upload-artifact@v4
+        if: steps.collect.outputs.sealed == 'true'
+        with:
+          name: smtm-report-${{ github.run_id }}-${{ github.run_attempt }}
+          path: smtm-report.json
+          retention-days: 30
+          if-no-files-found: error
