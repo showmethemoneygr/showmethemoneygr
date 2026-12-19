@@ -236,7 +236,6 @@ export function mount(root, tracks, dialog) {
   const volume=get('.volume'), volumeKey='smtm-vibe-volume';
   let lastLevel=100;
   function setVolume(level) {
-    if(level>0)lastLevel=level;
     drive.volume(level/100);
     audio.muted=level===0;
     volume.value=level;
@@ -246,6 +245,7 @@ export function mount(root, tracks, dialog) {
     get('.sound').setAttribute('aria-pressed',String(audio.muted));
   }
   function saveVolume(){
+    if(volume.valueAsNumber>0)lastLevel=volume.valueAsNumber;
     try { localStorage.setItem(volumeKey,JSON.stringify({lastLevel,muted:audio.muted})); } catch {}
   }
   try {
