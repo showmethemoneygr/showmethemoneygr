@@ -1,5 +1,21 @@
+# Allow public pages in web and AI search.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+Allow: /
+Disallow: /thankyou.html
+Disallow: /insights/
+Disallow: /metrics/
+Disallow: /assets/tools.pack
+
 User-agent: *
 Allow: /
 Disallow: /thankyou.html
+Disallow: /insights/
+Disallow: /metrics/
+Disallow: /assets/tools.pack
 
 Sitemap: https://showmethemoney.gr/sitemap.xml

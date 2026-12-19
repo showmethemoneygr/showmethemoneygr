@@ -1,0 +1,39 @@
+.onboard main{
+  flex:1;position:relative;isolation:isolate;
+  padding:clamp(35px,5vw,65px) max(6%,(100% - 1240px)/2) clamp(45px,6vw,83px)
+}
+.onboard main::before{
+  content:"";position:absolute;z-index:-1;inset:0;
+  background:linear-gradient(90deg,var(--ink) 22%,#03122fee 42%,transparent 74%),
+    linear-gradient(0deg,var(--ink),transparent 42%),url('seasons/athens.webp') 97% 59%/auto 100% no-repeat
+}
+.onboard h1{max-width:18ch;text-wrap:balance}
+.join-steps{counter-reset:join;list-style:none;max-width:min(61%,655px);margin:clamp(20px,3vw,38px) 0 26px}
+.join-steps li{display:grid;grid-template-columns:62px 1fr;padding:20px 0;border-bottom:1px solid var(--hair);counter-increment:join}
+.join-steps li::before{content:counter(join,decimal-leading-zero);color:var(--gold);font:600 1.58rem/1.14 var(--display)}
+.join-steps h2{font-size:clamp(1.17rem,2vw,1.4rem)}
+.join-steps p,.join-help,.test-note{margin-top:7px;color:var(--dim);font-size:1rem;line-height:1.5;text-wrap:pretty}
+.onboard main a:not(.btn){color:var(--gold-lt);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--hair-gold)}
+.onboard main a:not(.btn):hover{text-decoration-color:currentColor}
+.join-steps .btn{margin-top:17px;min-width:260px;min-height:57px;font-size:1.1rem;gap:33px}
+.join-steps .join-url{margin:13px 0 0 18px;font-size:.9rem;display:inline-block}
+.join-help,.test-note{max-width:min(60%,650px)}
+.test-note{font-size:.92rem;color:var(--dimmer)}
+@media(max-width:950px){
+ .onboard main::before{background:linear-gradient(90deg,var(--ink),#03122fb0 60%,transparent),
+  linear-gradient(0deg,var(--ink) 10%,transparent),url('seasons/athens.webp') right top/auto 510px no-repeat}
+ .join-steps,.join-help,.test-note{max-width:80%}
+}
+@media(max-width:680px){
+ .onboard main{padding-inline:5%}
+ .onboard main::before{background:linear-gradient(0deg,var(--ink) 18%,#03122f7a),url('seasons/athens.webp') right center/auto 115% no-repeat;height:224px}
+ .join-steps,.join-help,.test-note{max-width:none}
+ .join-steps{margin:16px 0 20px}
+ .join-steps li{padding:17px 0;grid-template-columns:40px minmax(0,1fr)}
+ .join-steps li::before{font-size:1.18rem}
+ .join-steps .btn{min-width:0;width:100%;gap:12px;padding:13px 9px;margin-top:12px}
+ .join-steps .join-url{display:block;text-align:center;margin:10px 0 0}
+ .join-help a{overflow-wrap:anywhere}
+ .onboard .brand-txt{font-size:1rem}
+}
+.join-steps a[data-discord="channel"]{white-space:nowrap}

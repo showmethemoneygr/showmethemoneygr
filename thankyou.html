@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
-<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#050e1e">
-<title>Καλώς ήρθες | ShowMeTheMoney.gr</title>
+<title>Μπες στο Discord | ShowMeTheMoney.gr</title>
 <link rel="icon" href="./logo.png">
 <link rel="stylesheet" href="./assets/site.css">
 <link rel="stylesheet" href="./assets/pages.css">
+<link rel="stylesheet" href="./assets/onboard.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
  {"@type":"ListItem","position":1,"name":"Αρχική","item":"https://showmethemoney.gr/"},
@@ -18,7 +19,7 @@
 </script>
 </head>
 <body class="el">
-<div class="wrap welcome">
+<div class="wrap onboard">
   <header class="top">
     <a class="brand" href="./index.html">
       <span class="brand-disc"><img src="./logo.png" alt="Show Me The Money"></span>
@@ -29,32 +30,32 @@
       <button type="button" class="langbtn" data-setlang="en">EN</button>
     </div>
   </header>
-  <nav class="crumbs lang lang-el" aria-label="breadcrumb"><a href="./index.html">Αρχική</a> <span>›</span> <span>Ευχαριστώ</span></nav>
-  <nav class="crumbs lang lang-en" aria-label="breadcrumb"><a href="./index.html">Home</a> <span>›</span> <span>Thank you</span></nav>
-  <div class="lang lang-el"><div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12.5 9.5 18 20 6"/></svg></div>
-<h1>Πώς αποκτάς πρόσβαση</h1>
-<p class="lede">Οι πληρωμές είναι δοκιμαστικές. Δεν χρεώνεσαι και δεν ενεργοποιείται συνδρομή. Μπορείς να δεις τα δωρεάν μαθήματα τώρα.</p>
-<ol class="steps">
-  <li><b>Μπες στο Discord</b><span>Πάτησε το κουμπί παρακάτω και συνδέσου με τον λογαριασμό σου.</span></li>
-  <li><b>Άνοιξε το κανάλι με τα δωρεάν μαθήματα</b><span>Δες το πρώτο μάθημα χωρίς κάρτα.</span></li>
-</ol>
-<div class="cta-row">
-  <a class="btn btn--gold" href="https://discord.gg/gdQzCXu6vb" target="_blank" rel="noopener">Μπες στο Discord →</a>
-  <a class="btn btn--ghost" href="./index.html">Πίσω στη σελίδα</a>
-</div>
-<p class="note">Πρόβλημα με την πρόσβαση; Στείλε μου email στο <a href="mailto:info.showmethemoneygr@gmail.com">info.showmethemoneygr@gmail.com</a> και θα σου απαντήσω εντός 24 ωρών.<br>Το περιεχόμενο είναι αποκλειστικά εκπαιδευτικό και δεν αποτελεί επενδυτική συμβουλή.</p></div>
-  <div class="lang lang-en"><div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12.5 9.5 18 20 6"/></svg></div>
-<h1>How to get access</h1>
-<p class="lede">Checkout is in test mode. Test orders don’t charge you or start a membership. You can watch my free lessons now.</p>
-<ol class="steps">
-  <li><b>Join my Discord</b><span>Use the button below and sign in with your account.</span></li>
-  <li><b>Open the Free Lessons channel</b><span>Watch the first lesson without a payment card.</span></li>
-</ol>
-<div class="cta-row">
-  <a class="btn btn--gold" href="https://discord.gg/gdQzCXu6vb" target="_blank" rel="noopener">Join the Discord →</a>
-  <a class="btn btn--ghost" href="./index.html">Back to the site</a>
-</div>
-<p class="note">Trouble getting access? Email me at <a href="mailto:info.showmethemoneygr@gmail.com">info.showmethemoneygr@gmail.com</a> and I’ll reply within 24 hours.<br>All content is strictly educational and is not investment advice.</p></div>
+  <main class="lang lang-el" lang="el">
+    <h1>Τα μαθήματα είναι στο Discord.</h1>
+    <ol class="join-steps">
+      <li><div><h2>Συνδέσου στο Discord</h2>
+      <p><a href="https://discord.com/login" data-discord="login" target="_blank" rel="noopener noreferrer">Σύνδεση</a> ή <a href="https://discord.com/register" data-discord="register" target="_blank" rel="noopener noreferrer">δημιουργία δωρεάν λογαριασμού</a>.</p></div></li>
+      <li><div><h2>Μπες στην κοινότητά μου</h2>
+      <a class="btn btn--gold" href="https://discord.gg/gdQzCXu6vb" data-discord="join" target="_blank" rel="noopener noreferrer">Μπες στο Discord <span aria-hidden="true">→</span></a>
+      <a class="join-url" href="https://discord.gg/gdQzCXu6vb" data-discord="join" target="_blank" rel="noopener noreferrer">discord.gg/gdQzCXu6vb</a></div></li>
+      <li><div><h2>Ακολούθησε τις οδηγίες</h2><p>Θα τις βρεις στο κανάλι <a href="https://discord.com/channels/1534308587034251386/1534501272642781295" data-discord="channel" target="_blank" rel="noopener noreferrer">#μετά-την-πληρωμή</a>.</p></div></li>
+    </ol>
+    <p class="join-help">Χρειάζεσαι βοήθεια; Γράψε μου στο <a href="mailto:info.showmethemoneygr@gmail.com">info.showmethemoneygr@gmail.com</a></p>
+    <p class="test-note">Οι πληρωμές είναι δοκιμαστικές. Δεν χρεώνεσαι και δεν ενεργοποιείται συνδρομή.</p>
+  </main>
+  <main class="lang lang-en" lang="en">
+    <h1>Your lessons are on Discord.</h1>
+    <ol class="join-steps">
+      <li><div><h2>Sign in to Discord</h2>
+      <p><a href="https://discord.com/login" data-discord="login" target="_blank" rel="noopener noreferrer">Log in</a> or <a href="https://discord.com/register" data-discord="register" target="_blank" rel="noopener noreferrer">create a free account</a>.</p></div></li>
+      <li><div><h2>Join my community</h2>
+      <a class="btn btn--gold" href="https://discord.gg/gdQzCXu6vb" data-discord="join" target="_blank" rel="noopener noreferrer">Join the Discord <span aria-hidden="true">→</span></a>
+      <a class="join-url" href="https://discord.gg/gdQzCXu6vb" data-discord="join" target="_blank" rel="noopener noreferrer">discord.gg/gdQzCXu6vb</a></div></li>
+      <li><div><h2>Follow the instructions</h2><p>You’ll find them in the channel <a href="https://discord.com/channels/1534308587034251386/1534501272642781295" data-discord="channel" target="_blank" rel="noopener noreferrer">#μετά-την-πληρωμή</a>.</p></div></li>
+    </ol>
+    <p class="join-help">Need help? Email me at <a href="mailto:info.showmethemoneygr@gmail.com">info.showmethemoneygr@gmail.com</a></p>
+    <p class="test-note">Checkout is in test mode. Test orders don’t charge you or activate a membership.</p>
+  </main>
   <footer>
     <div class="foot-in lang lang-el">
       <span>© <span class="yr">2026</span> ShowMeTheMoney.gr</span>
@@ -80,7 +81,7 @@
 </div>
 <script>
 (function(){
- var titles={el:'Καλώς ήρθες | ShowMeTheMoney.gr',en:'Welcome | ShowMeTheMoney.gr'};
+ var titles={el:'Μπες στο Discord | ShowMeTheMoney.gr',en:'Join the Discord | ShowMeTheMoney.gr'};
  function apply(l){
   var lang=l==='en'?'en':'el';
   document.body.className=lang;
@@ -96,5 +97,6 @@
  document.querySelectorAll('.yr').forEach(function(y){y.textContent=new Date().getFullYear()});
 })();
 </script>
+<script type="module" src="/insights/bootstrap.js"></script>
 </body>
 </html>

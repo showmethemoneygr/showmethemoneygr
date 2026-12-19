@@ -49,10 +49,15 @@ test('private reporting and signed attribution',async t=>{
  assert.deepEqual(published[stock.isin].exclude,['growth']);
  assert.equal((await fetch(api+'screener',{headers:{Authorization:'Bearer '+token}})).status,200);
  const stats=async()=> (await fetch(api+'report',{headers:{Authorization:'Bearer '+token}})).json();
- const send=(events,source=origin)=>fetch(api+'events',{method:'POST',headers:{Origin:source,'Content-Type':'application/json'},body:JSON.stringify({visit,events})});
+ const send=(events,source=origin,tags)=>fetch(api+'events',{method:'POST',headers:{Origin:source,'Content-Type':'application/json'},body:JSON.stringify({visit,events,tags})});
  assert.equal((await send(['visit'],'https://example.org')).status,403);
  assert.equal((await send(['paid'])).status,400);
- assert.equal((await send(['visit','map.3','checkout','checkout'])).status,204);
+ for(const tags of [{email:'example'},{term:'test@example.com'},{content:'0123456789'},{campaign:'a'.repeat(61)}])
+  assert.equal((await send(['visit'],origin,tags)).status,400);
+ const tags={source:'instagram',medium:'reel',campaign:'Μετοχές ΧΑ',content:'intro',term:'athens'};
+ assert.equal((await send(['visit','map.3','checkout','checkout'],origin,tags)).status,204);
+ assert.equal((await send(['visit','discord.join','section.pricing'],origin,{source:'other'})).status,204);
+ assert.deepEqual((await stats()).campaigns,[{...tags,visits:1,pricing:1,clicks:1,discord:1}]);
  const order={meta:{event_name:'order_created',custom_data:{visit}},data:{id:'123',type:'orders',attributes:{status:'paid',test_mode:true}}};
  function notify(key=secret){
   const body=JSON.stringify(order);

@@ -1,61 +1,31 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow"><title>Show Me The Money | Private reports</title>
 <style>
 *{box-sizing:border-box}body{margin:5vh auto;padding:0 5%;max-width:1020px;background:#071933;color:#f4f8ff;font:17px/1.5 system-ui}
 h1,h2,strong{color:#ffdb88}h1{font:clamp(30px,6vw,55px) Georgia}h2{margin-top:2em;font:29px Georgia}
 input,select,button{font:inherit;padding:10px;border:0;max-width:100%}button{background:#ffdb88;cursor:pointer}
+[hidden]{display:none!important}
+#files{flex-basis:100%}label{display:block;margin:12px 0}label input{display:block;padding:8px 0}
+input::file-selector-button{font:inherit;background:#183860;color:white;border:0;padding:9px 14px;cursor:pointer;margin-right:12px}
+table{table-layout:auto}td:first-child,th:first-child{overflow-wrap:anywhere}th{vertical-align:bottom}
 form{display:flex;gap:10px;flex-wrap:wrap}input{min-width:180px;flex:1}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 td,th{text-align:right;padding:10px 4px;border-bottom:1px solid #3b5068}td:first-child,th:first-child{text-align:left}
 th{font-size:14px;color:#c6dbff}p{max-width:66ch}#out{margin-bottom:80px}strong{font-size:24px}
-@media(max-width:520px){table{font-size:14px}th{font-size:12px}td:first-child{overflow-wrap:anywhere}}
+@media(max-width:560px){body{padding:0 3%}table{font-size:13px}th{font-size:11px}td,th{padding-inline:2px}td:first-child{overflow-wrap:anywhere}}
 </style>
 <a href="./editor.html" style="color:#ffdb88">Φίλτρο Μετοχών ΧΑ →</a>
 <h1>Show Me The Money</h1>
-<form><input type="password" aria-label="Private reporting key" placeholder="Private reporting key" required autocomplete="off">
+<form>
+<div hidden id="files">
+<p>Choose your private key to read the latest report in this browser. The key stays on your device.</p>
+<label>Reporting key<input id="private" type="file" accept=".key,application/json"></label>
+<label>Saved report, optional<input id="saved" type="file" accept=".json,application/json"></label>
+</div>
+<input type="password" hidden aria-label="Private reporting key" placeholder="Private reporting key" required autocomplete="off">
 <select aria-label="Period"><option value="7">7 days</option><option selected value="30">30 days</option><option value="90">90 days</option></select>
 <button>View report</button><button type="button" hidden>Sign out</button></form>
 <p role="status"></p><main id="out"></main>
-<script>
-const form=document.querySelector('form'),[input,days,submit,exit]=form.elements;
-const statusLine=document.querySelector('[role=status]'),out=document.querySelector('main');
-let key='',generation=0;
-exit.onclick=()=>{generation++;key='';input.value='';input.hidden=false;input.required=true;exit.hidden=true;out.replaceChildren();statusLine.textContent='';input.focus()};
-function add(tag,text){const node=document.createElement(tag);node.textContent=text;out.append(node);return node}
-function table(name,headers,rows){
- if(!rows.length)return;
- add('h2',name);
- const t=add('table',''),h=t.createTHead().insertRow();
- for(const text of headers){const th=document.createElement('th');th.textContent=text;h.append(th)}
- const b=t.createTBody();
- for(const values of rows){
-  const row=b.insertRow();for(const text of values)row.insertCell().textContent=text;
- }
-}
-form.onsubmit=async e=>{
- e.preventDefault();
- const request=++generation;
- key=input.value||key;input.value='';
- out.replaceChildren();statusLine.textContent='Loading…';
- try{
-  const response=await fetch('./report?days='+days.value,{headers:{Authorization:'Bearer '+key},cache:'no-store'});
-  if(!response.ok)throw Error(response.status===401?'Check your reporting key.':'Report unavailable.');
-  const {rows,daily,orders,webhook}=await response.json();
-  if(request!==generation)return;
-  input.hidden=true;input.required=false;exit.hidden=false;
-  const total=rows.find(r=>r.event==='visit');
-  statusLine.textContent='Last '+days.value+' days. '+(webhook?'Paid orders require a signed checkout match.':'Payment reporting is disabled.');
-  if(!total)return add('p','No consenting visits in this period.');
-  const rate=n=>(100*n/total.visits).toFixed(1)+'%';
-  add('strong',total.visits+' visits, '+total.clicks+' checkout visits'+(webhook?', '+orders+' paid orders':''));
-  add('p',rate(total.clicks)+' reached a checkout link. '+(webhook?rate(total.paid)+' had a confirmed purchase. ':'')+'Each row counts distinct consenting visit IDs, once per action. Columns show outcomes in the same visit, regardless of order.');
-  function group(name,items){
-   table(name,['Action','Visits','Reach','Checkout','Paid visits'],items.map(r=>[r.event.replaceAll('.',' '),r.visits,rate(r.visits),r.clicks,webhook?r.paid:'—']));
-  }
-  const order='top truth agitate alternatives curriculum anestis reviews pricing faq final'.split(' ');
-  group('Page reach',order.map(s=>rows.find(r=>r.event==='section.'+s)).filter(Boolean));
-  for(const [title,pattern] of Object.entries({'Acquisition and audience':/^(source|device|language|season|page)\./,'Membership':/^(action|plan|link|eligibility|lock)/,'Guided path and calculators':/^(map|module|graph)/,'Film and reading time':/^(film|chapter|watched|seconds)/,'Questions and concerns':/^(faq|concern)/}))group(title,rows.filter(r=>pattern.test(r.event)));
-  table('New visits',['Date (UTC)','Visits'],daily.map(d=>[d.day,d.visits]));
- }catch(err){if(request===generation){exit.onclick();statusLine.textContent=err.message}}
-};
-</script></html>
+<script src="./panel.js"></script></html>

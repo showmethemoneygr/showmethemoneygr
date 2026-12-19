@@ -1,2 +1,8 @@
 /.tools-src/
 /assets/tools.pack.new
+.wrangler/
+node_modules/
+ShowMeTheMoney-Reports.key
+ShowMeTheMoney-Access.pdf
+ShowMeTheMoney-Tools.txt
+metrics.sqlite*

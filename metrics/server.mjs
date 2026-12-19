@@ -1,3 +1,4 @@
+import {campaignsDDL,validBatch,record,attribution,uuid} from './events.mjs';
 import {createServer} from 'node:http';
 import {createHash,createHmac,timingSafeEqual} from 'node:crypto';
 import {DatabaseSync} from 'node:sqlite';
@@ -12,22 +13,12 @@ process.umask(0o077);
 mkdirSync(dir,{recursive:true,mode:0o700});
 const db=new DatabaseSync(dir+'/metrics.sqlite');
 db.exec('PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS events(visit TEXT,event TEXT,t INTEGER DEFAULT(unixepoch()),PRIMARY KEY(visit,event)); CREATE INDEX IF NOT EXISTS dates ON events(t); CREATE TABLE IF NOT EXISTS orders(id TEXT PRIMARY KEY,visit TEXT,t INTEGER DEFAULT(unixepoch()))');
+db.exec(campaignsDDL);
 function prune(){
- for(const table of ['events','orders'])db.exec('DELETE FROM '+table+' WHERE t < unixepoch()-7776000');
+ for(const table of ['events','orders','campaigns'])db.exec('DELETE FROM '+table+' WHERE t < unixepoch()-7776000');
 }
 prune();
 setInterval(prune,3600000).unref();
-const insert=db.prepare('INSERT OR IGNORE INTO events(visit,event) VALUES (?,?)');
-const allowed=new Set(('visit checkout language.switch eligibility module.goal graph.wage graph.budget graph.future lock.compare action.hero action.final action.nav action.map film.play film.end film.error').split(' '));
-for(const [type,labels] of Object.entries({
- page:'index tools thankyou letter privacy terms 404',source:'direct search social video email other',
- device:'mobile desktop',language:'el en',season:'christmas newyear march25 easter summer autumn oxiday blackfriday weekend weekday',
- section:'top truth agitate alternatives curriculum anestis reviews pricing faq final',
- map:'1 2 3 4 5',module:'1 2 3 4 5 6 7 8',chapter:'0 24 170',watched:'25 50 75 90',
- plan:'free core elite standard full',link:'free core elite oto-standard oto-full free-final',
- faq:'advice risk support personal access cancel lock plans',concern:'time budget fear youtube free',seconds:'15 60 180 300'
-})) for(const label of labels.split(' '))allowed.add(type+'.'+label);
-const uuid=v=>typeof v==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(v);
 const hash=s=>createHash('sha256').update(s).digest();
 const equal=(a,b)=>timingSafeEqual(hash(a),hash(b));
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -49,7 +40,7 @@ function site(req,res,path){
  if(!size)return res.writeHead(404).end();
  const ext=path.split('.').pop();
  res.setHeader('Content-Type',mime[ext]);
- if(ext==='html')return res.end(readFileSync(file,'utf8').replace('</body>','<script defer src="/assets/measure.js"></script></body>'));
+ if(ext==='html')return res.end(readFileSync(file,'utf8').replace('/insights/bootstrap.js',secret?'/assets/measure.js?orders':'/assets/measure.js'));
  res.setHeader('Cache-Control',ext==='pack'?'no-cache':'public,max-age=900');
  res.setHeader('Accept-Ranges','bytes');
  const range=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range);
@@ -65,7 +56,8 @@ function report(days){
  const since=Math.floor(Date.now()/1000)-days*86400;
  const rows=db.prepare("SELECT event,count(*) visits,count(c.visit) clicks,count(p.visit) paid FROM events e LEFT JOIN (SELECT visit FROM events WHERE event='checkout' AND t>=?) c USING(visit) LEFT JOIN (SELECT DISTINCT visit FROM orders WHERE t>=?) p USING(visit) WHERE e.t>=? GROUP BY event ORDER BY visits DESC,event").all(since,since,since);
  const daily=db.prepare("SELECT date(t,'unixepoch') day,count(*) visits FROM events WHERE event='visit' AND t>=? GROUP BY day ORDER BY day DESC").all(since);
- return {rows,daily,webhook:!!secret,orders:db.prepare('SELECT count(*) n FROM orders WHERE t>=?').get(since).n};
+ const campaigns=attribution((q,...args)=>db.prepare(q).all(...args),since);
+ return {rows,daily,campaigns,webhook:!!secret,orders:db.prepare('SELECT count(*) n FROM orders WHERE t>=?').get(since).n};
 }
 createServer(async(req,res)=>{
  const send=(status,value='')=>res.writeHead(status).end(value);
@@ -79,7 +71,7 @@ createServer(async(req,res)=>{
    res.setHeader('Content-Type',mime.html);
    return send(200,readFileSync(root+'metrics/panel.html'));
   }
-  if(path==='/insights/editor.html'||path==='/insights/editor.js'){
+  if(path==='/insights/panel.js'||path==='/insights/editor.html'||path==='/insights/editor.js'){
    res.setHeader('Content-Type',path.endsWith('.js')?mime.js:mime.html);
    return send(200,readFileSync(root+'metrics/'+path.split('/').pop()));
   }
@@ -110,7 +102,8 @@ createServer(async(req,res)=>{
   }
   const webhook=path==='/insights/lemon';
   if(req.method!=='POST'||(!webhook&&path!=='/insights/events'))return send(404);
-  if(!webhook&&(req.headers.origin!==origin||req.headers['content-type']!=='application/json'))return send(403);
+  if(!webhook&&(req.headers.origin!==origin||req.headers['content-type']!=='application/json'||
+     req.headers['sec-gpc']==='1'||req.headers.dnt==='1'))return send(403);
   const parts=[];let length=0;
   for await(const chunk of req){
    if((length+=chunk.length)>(webhook?131072:2048))return send(413);
@@ -125,10 +118,9 @@ createServer(async(req,res)=>{
     db.prepare("INSERT OR IGNORE INTO orders(id,visit) SELECT ?,visit FROM events WHERE visit=? AND event='checkout'").run(hash(String(data.id)).toString('hex'),visit);
    }
   }else{
-   const {visit,events}=body;
-   if(!uuid(visit)||!Array.isArray(events)||!events.length||events.length>48||events.some(e=>!allowed.has(e)))return send(400);
+   if(!validBatch(body))return send(400);
    db.exec('BEGIN');
-   try{for(const event of events)insert.run(visit,event);db.exec('COMMIT')}
+   try{record((q,...args)=>db.prepare(q).run(...args),body);db.exec('COMMIT')}
    catch(err){db.exec('ROLLBACK');throw err}
   }
   send(204);
