@@ -148,7 +148,9 @@
    else if(a.hostname==='discord.gg'){log('discord.join');flush();}
    if(d.cta){
     log('link.'+d.cta);
-    if(a.hostname==='showmethemoneygr.lemonsqueezy.com'&&choice()==='yes'){
+    if(a.hostname==='buy.stripe.com'&&choice()==='yes'){
+     log('checkout');flush();
+    }else if(a.hostname==='showmethemoneygr.lemonsqueezy.com'&&choice()==='yes'){
      if(orderMatching){
       const url=new URL(a.href);
       url.searchParams.set('checkout[custom][visit]',id);

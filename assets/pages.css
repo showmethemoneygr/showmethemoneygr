@@ -37,7 +37,25 @@ body.el .foot-in.lang-el,body.en .foot-in.lang-en{display:flex}
 .legal .upd,.letter .credit,.letter .note{color:#485870}
 .legal .upd{margin:14px 0 36px}
 .legal .box{padding:22px 0;border-block:1px solid #c6d1df}
-.legal-links{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:18px}
+.legal-links{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;
+  margin-top:24px;line-height:1.45;font-size:1rem
+}
+.legal-links a{justify-self:start}
+.legal h2{scroll-margin-top:24px;text-wrap:balance}
+.legal .box p{line-height:1.55}
+.legal .box strong{font-family:var(--disp)}
+.legal nav.legal-links a:hover{color:#142440}
+@media(max-width:620px){
+  .legal-links{grid-template-columns:1fr}
+  .legal .brand-txt{font-size:clamp(.88rem,4vw,1rem)}
+  .legal .brand{gap:6px}
+}
+@media print{
+  .legal .top,.legal footer,.legal .crumbs,.legal-links{display:none!important}
+  .legal h2{break-after:avoid}
+  .legal>div.lang{font-size:11pt;line-height:1.4;width:100%}
+}
 .legal-links a{color:#0c55aa;text-decoration:underline;text-underline-offset:4px;padding-block:4px}
 .legal h2.current-section{color:#0c55aa}
 .legal .box{overflow-wrap:anywhere}

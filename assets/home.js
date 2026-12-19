@@ -1,23 +1,47 @@
 (function(){
   if(window.SMTM&&SMTM.showReviews)document.body.classList.add('reviews-on');
 
-  /* wire every CTA from the config; unset links stay inert */
-  var C=(window.SMTM&&SMTM.urls)||{};
-  var MAP={free:C.free,core:C.core,elite:C.elite,'oto-standard':C.otoStandard,
-           'oto-full':C.otoFull};
-  document.querySelectorAll('[data-cta]').forEach(function(a){
-    var key=a.dataset.cta,u=MAP[key];
-    if(a.classList.contains('check-elite'))return; /* wired after eligibility check */
-    if(u){a.href=u;a.target='_blank';a.rel='noopener'}
-    else{a.addEventListener('click',function(e){e.preventDefault();
-      console.warn('[SMTM] No URL set for "'+key+'". Add it in the config block at the top of index.html.')})}
+  const mail=SMTM.contactEmail;
+  const plans={core:'Core', elite:'Elite', otoStd:'Standard Access', otoFull:'Full Access'};
+  const checkoutButtons=[...document.querySelectorAll('.plan [data-cta]')];
+  checkoutButtons.forEach(button=>{
+    button.dataset.label=button.firstChild.textContent;
+    if(button.dataset.cta==='free'){
+      button.href=SMTM.free;
+      button.target='_blank';
+      button.rel='noopener';
+    }
   });
-  var mail=(window.SMTM&&SMTM.contactEmail)||'';
+
+  function setCheckouts(prices){
+    document.querySelectorAll('.seat-modal[open]').forEach(modal=>modal.close());
+    checkoutButtons.forEach(button=>{
+      if(button.dataset.cta==='free')return;
+      const key=button.closest('.plan').querySelector('[data-price]').dataset.price;
+      const amount=prices[key];
+      const url=SMTM.checkout[key][amount];
+      const el=button.closest('.lang').lang==='el';
+      const subject=(el?'Σύνδεσμος πληρωμής για ':'Payment link for ')+plans[key]+' €'+amount;
+      const destination=url||'mailto:'+mail+'?subject='+encodeURIComponent(subject);
+      const note=button.nextElementSibling.querySelector('small');
+      if(!note.dataset.label)note.dataset.label=note.textContent;
+      note.textContent=url?note.dataset.label:(el?'Ζήτησε σύνδεσμο πληρωμής με email.':'Request a payment link by email.');
+      if(key==='elite'){
+        button.dataset.destination=destination;
+        return;
+      }
+      button.href=destination;
+      button.rel='noopener noreferrer';
+      button.target=url?'_blank':'_self';
+      button.firstChild.textContent=url?button.dataset.label:(el?'Ζήτησε σύνδεσμο ':'Request link ');
+    });
+  }
   document.querySelectorAll('[data-mailto]').forEach(function(a){if(mail)a.href='mailto:'+mail});
 
   Campaigns.watch(function(offer) {
     const regular={core:89,elite:299,otoStd:497,otoFull:597};
     const current=offer.sale ? {core:49,elite:199,otoStd:297,otoFull:327} : regular;
+    setCheckouts(current);
     ['en','el'].forEach(function(lang){
       var scope=document.querySelector('.lang-'+lang);if(!scope)return;
       var campaign=lang==='el' ? offer.heroEl : offer.heroEn;
@@ -44,20 +68,13 @@
     var course=schema['@graph'].find(item=>item['@type']==='Course');
     course.offers.forEach(function(item){
       const tier=current[item.name.toLowerCase()];
-      if(tier) item.price=String(tier);
+      if(!tier)return;
+      item.price=String(tier);
+      const key=item.name.toLowerCase();
+      const available=SMTM.checkout[key][tier]&&(key!=='elite'||SMTM.seatsTaken<10);
+      item.availability='https://schema.org/'+(available?'InStock':'OutOfStock');
     });
     json.textContent=JSON.stringify(schema);
-  });
-
-  /* dev test checkout, obscurity only */
-  document.querySelectorAll('.devt').forEach(function(b){
-    b.addEventListener('click',function(){
-      var pw=(window.SMTM&&SMTM.devPass)||'',u=(window.SMTM&&SMTM.devUrl)||'';
-      if(!u)return;
-      var a=prompt('');
-      if(a===null)return;
-      if(a===pw)window.open(u,'_blank','noopener');
-    });
   });
 
   /* The video is fetched only when the visitor opens the player. */
@@ -422,11 +439,13 @@
       status.textContent=el?'Έλεγχος διαθεσιμότητας…':'Checking availability…';
       modal.showModal();
       timer=setTimeout(()=>{
-        const open=Number.isInteger(SMTM.seatsTaken)&&SMTM.seatsTaken>=0&&SMTM.seatsTaken<10&&MAP.elite;
+        const open=Number.isInteger(SMTM.seatsTaken)&&SMTM.seatsTaken>=0&&SMTM.seatsTaken<10;
         spin.hidden=true;
         status.textContent=open?(el?'Σου βρήκα θέση!':'I found you a seat!'):(el?'Δεν υπάρχει διαθέσιμη θέση.':'No seats available.');
-        link.href=open?MAP.elite:'mailto:'+mail;
+        link.href=open?btn.dataset.destination:'mailto:'+mail;
+        link.target=link.protocol==='mailto:'?'_self':'_blank';
         link.textContent=open?(el?'Κλείσε τη θέση σου →':'Claim your seat →'):(el?'Λίστα αναμονής':'Join waitlist');
+        if(open&&link.protocol==='mailto:')link.textContent=el?'Ζήτησε σύνδεσμο →':'Request link →';
         link.hidden=false;
       },reducedMotion.matches?0:1050);
     };

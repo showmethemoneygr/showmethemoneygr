@@ -85,7 +85,9 @@
 .plan-details .btn span{font-size:1.32em;transition:transform .24s}
 .plan-details .btn:hover span{transform:translateX(4px)}
 .order-info{margin:11px auto 0;text-align:center;color:var(--dimmer);font-size:.94rem}
-.order-info a{margin-left:8px;text-decoration:underline;text-underline-offset:3px}
+.order-info small{font:inherit}
+.order-info span{display:flex;justify-content:center;gap:6px 18px;flex-wrap:wrap;margin-top:4px}
+.order-info a{padding-block:4px;text-decoration:underline;text-underline-offset:3px}
 .order-info a:hover{color:var(--gold-lt)}
 .lifetime{font-size:1rem;color:var(--dim)}
 .lock-demo summary,.plan-lock{display:flex;align-items:center;gap:10px;line-height:1.4;color:var(--gold-lt);font-size:1rem;min-height:44px}
