@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#03122f">
 <meta name="robots" content="noindex">
 <title>Vibe Room | Show Me The Money</title>
 <link rel="icon" href="./logo.png">
 <link rel="stylesheet" href="./assets/site.css?v=337de1bf64d9">
-<link rel="stylesheet" href="./assets/vibe.css?v=cdea5318443c" id="room-style">
-<script type="module" src="./assets/vibe.js?v=7abdbcd13fa3"></script>
+<link rel="stylesheet" href="./assets/vibe.css?v=dd664e6c3201" id="room-style">
+<script type="module" src="./assets/vibe.js?v=0e788d4b7fe7"></script>
 </head>
 <body>
 <main class="room" aria-label="Vibe Room">
+  <canvas class="road" aria-hidden="true"></canvas>
   <header>
     <a href="./" class="brand">
       <span class="brand-disc"><img src="./logo.png" alt="" width="48" height="48"></span>
@@ -26,33 +27,28 @@
     </button>
     <button class="close-room" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
   </header>
-  <div class="studio">
-    <div class="turntable" aria-hidden="true">
-      <div class="platter">
-        <div class="vinyl">
-          <div class="sticker"></div><div class="spindle"></div>
-        </div>
+  <div class="room-title">
+    <h1>Vibe Room</h1>
+    <p class="upcoming">Τα πρώτα κομμάτια έρχονται σύντομα.</p>
+    <div class="now" aria-live="polite" aria-atomic="true" hidden><h2></h2></div>
+  </div>
+  <div class="radio">
+    <div class="scene-controls">
+      <button type="button" class="drive-motion" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3" d="M8 5v14m8-14v14"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4v16l13-8z"/></svg>
+      </button>
+      <div class="routes">
+        <button type="button" class="prev-route"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <span aria-live="polite" class="route-name"></span>
+        <button type="button" class="next-route"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
       </div>
-      <div class="pivot"></div>
-      <div class="tonearm">
-        <div class="shaft"></div>
-        <div class="cartridge"></div>
-        <div class="joint"></div>
-      </div>
+      <button type="button" class="clean-view" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4m11-5v5h5m0 6h-5v5m-6 0v-5H4"/></svg>
+      </button>
     </div>
-    <div class="console">
-      <h1>Vibe Room</h1>
-      <div class="audition" hidden>
-        <button type="button" class="btn btn--gold choose"></button>
-        <input type="file" multiple accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg,.opus" hidden>
-        <p></p>
-      </div>
-      <noscript>Ενεργοποίησε τη JavaScript για να ακούσεις μουσική.</noscript>
-      <div class="player" hidden>
-        <div class="now" aria-live="polite" aria-atomic="true">
-          <h2></h2>
-          <p></p>
-        </div>
+    <div class="player" hidden>
         <div class="timeline">
           <div class="wave">
             <svg viewBox="0 0 400 52" preserveAspectRatio="none" aria-hidden="true"><path/><path/></svg>
@@ -70,9 +66,11 @@
           <button type="button" class="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 5h-1v14h1zM5 5l11 7-11 7z"/></svg></button>
           <button type="button" class="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M16 9q3 3 0 6m3-9q6 6 0 12"/><path d="m16 10 5 5m0-5-5 5"/></svg></button>
         </div>
-        <ol class="playlist"></ol>
+        <button class="show-list" type="button" aria-expanded="false" aria-controls="tracks" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h10m4-3 5 3-5 3z"/></svg>
+        </button>
+        <ol class="playlist" id="tracks" hidden></ol>
         <audio preload="metadata"></audio>
-      </div>
       <p class="audio-error" role="alert" hidden></p>
     </div>
   </div>

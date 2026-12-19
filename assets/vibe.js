@@ -4,7 +4,7 @@ const releases = [];
 
 const standalone = document.querySelector('main.room');
 if (standalone) {
-  const { mount } = await import('./turntable.js?v=0c9978422e5e');
+  const { mount } = await import('./room-player.js?v=f7c815c87473');
   mount(standalone, releases);
 } else if (releases.length) {
   let room, loading;
@@ -13,7 +13,7 @@ if (standalone) {
   dialog.setAttribute('aria-label', 'Vibe Room');
 
   async function prepare() {
-    const [response, { mount }] = await Promise.all([fetch('./vibe.html'), import('./turntable.js?v=0c9978422e5e')]);
+    const [response, { mount }] = await Promise.all([fetch('./vibe.html'), import('./room-player.js?v=f7c815c87473')]);
     if (!response.ok) throw Error('Vibe Room unavailable');
     const page = new DOMParser().parseFromString(await response.text(), 'text/html');
     const css = page.querySelector('#room-style');
