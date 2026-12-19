@@ -114,6 +114,33 @@
     select(0, false);
   }
 
+  // Warm the hidden cards near pricing, without competing with the hero.
+  const artDir = new URL('./seasons/', document.currentScript.src);
+  function preparePasses() {
+    const covers = {free:'summer', elite:'blackfriday', standard:'autumn', full:'weekend'};
+    for (const [name, cover] of Object.entries(covers)) {
+      const image = new Image();
+      image.fetchPriority = name === tier ? 'high' : 'low';
+      image.onload = async () => {
+        if (image.decode) await image.decode().catch(() => {});
+        for (const scope of scopes) {
+          scope.querySelector('.plan--' + name).style.setProperty('--art', 'url("' + image.src + '")');
+        }
+      };
+      image.src = new URL(cover + '.webp', artDir).href;
+    }
+  }
+  if ('IntersectionObserver' in window) {
+    const approaching = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      approaching.disconnect();
+      preparePasses();
+    }, {rootMargin:'1500px 0px'});
+    document.querySelectorAll('[data-pricing-sec]').forEach(section => approaching.observe(section));
+  } else {
+    preparePasses();
+  }
+
   function choose(name, animate = true) {
     if (!tiers.includes(name)) return;
     const previous = tier;
@@ -128,9 +155,9 @@
         if (plan.hidden || previous === tier || !animate || reduced.matches) return;
         const direction = tiers.indexOf(tier) > tiers.indexOf(previous) ? 1 : -1;
         plan.querySelector('.pass').animate([
-          {opacity:.4,transform:'perspective(1200px) translateX('+direction*24+'px) rotateY('+direction*13+'deg)'},
-          {opacity:1,transform:'none'}
-        ], {duration:490,easing:'cubic-bezier(.18,.72,.2,1)'});
+          {transform:'perspective(1200px) translateX('+direction*14+'px) rotateY('+direction*7+'deg)'},
+          {transform:'none'}
+        ], {duration:280,easing:'cubic-bezier(.18,.72,.2,1)'});
         plan.querySelector('.plan-details').animate([{opacity:.55},{opacity:1}],{duration:280});
       });
     });

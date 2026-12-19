@@ -21,7 +21,8 @@
 .pass{container-type:inline-size;align-self:start;margin-top:24px}
 .pass-print{
   position:relative;isolation:isolate;display:grid;aspect-ratio:820/500;border-radius:3.2cqw;
-  background:var(--ink) var(--art) left center/cover no-repeat;
+  /* Keep the Core illustration visible until the selected artwork is ready. */
+  background:var(--ink) var(--art, url(seasons/athens.webp)) left center/cover no-repeat;
   box-shadow:0 2px 1px #cba45e99,0 32px 52px -20px #000b;
   overflow:hidden;transform:perspective(1300px) rotateY(6deg) rotateZ(-3deg);
   transition:transform .65s var(--ease-out)
@@ -35,11 +36,6 @@
   background:linear-gradient(115deg,#fff0 34%,#fff2 48%,#fff1 52%,#fff0 65%) 100% 0/300% 100% no-repeat;
   transition:background-position 1s var(--ease)
 }
-.plan--free{--art:url(seasons/summer.webp)}
-.plan--core{--art:url(seasons/athens.webp)}
-.plan--elite{--art:url(seasons/blackfriday.webp)}
-.plan--standard{--art:url(seasons/autumn.webp)}
-.plan--full{--art:url(seasons/weekend.webp)}
 .pass-title{
   position:absolute;inset:16% 3% auto 34%;text-align:center;
   color:var(--gold-lt);text-shadow:0 2px 2px #000a
