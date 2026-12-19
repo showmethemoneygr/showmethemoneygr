@@ -12,7 +12,7 @@ from zipfile import ZipFile, BadZipFile
 import requests
 from lxml import etree, html
 
-from refresh_dividends import ROOT, SITE, MARKET, clean
+from refresh_dividends import ROOT, SITE, MARKET, clean, quotes as latest_close
 
 OUTPUT = ROOT / 'assets/screener.json'
 LOGOS = ROOT / 'assets/issuers'
@@ -213,8 +213,10 @@ def fundamentals(symbol, urls, previous):
     return result
 
 
-def trading(markets):
-    quotes, links = {}, {}
+def trading(markets, close):
+    quotes = {s['isin']: dict(ticker=s['ticker'], local=s['local'], price=float(s['price']),
+              market=s['market'], values=[float(s['turnover'])]) for s in close.values() if s['price']}
+    links = {}
     for market, info in markets.items():
         alt = market == 'alternative'
         document = html.fromstring(get(MARKET+'statistics/eod-closing-prices/'+market+'/stocks').decode('utf8'))
@@ -223,28 +225,39 @@ def trading(markets):
         if len(set(urls)) != 10 or urls[0] != info['url']:
             raise ValueError('Session changed, retry with fresh closing prices')
         links[market] = urls
-        for i, url in enumerate(urls):
+        for url in urls[1:]:
             for line in get(url).decode('cp1253').splitlines()[1:]:
                 if not line.strip():
                     continue
                 fields = line.split()
                 if alt:
-                    isin, ticker, price, turnover = fields[1],fields[3],float(fields[4])/10000,float(fields[8])/10000
+                    isin, turnover = fields[1], float(fields[8])/10000
+                    stamp = fields[0]
                 else:
-                    isin, ticker, price, turnover = fields[-1],fields[0],float(fields[2]),float(fields[7])
-                if i == 0:
-                    quotes[isin] = dict(ticker=ticker,price=price,market=market,values=[])
-                if isin in quotes:
+                    isin, turnover = fields[-1], float(fields[7])
+                    stamp = datetime.strptime(fields[1], '%d/%m/%Y').strftime('%Y%m%d')
+                if stamp != url.split('/')[-2]:
+                    raise ValueError('Session date mismatch')
+                if isin in quotes and quotes[isin]['market'] == market:
                     quotes[isin]['values'].append(turnover)
     return quotes, links
 
 
+def market_data(meta, quote):
+    if meta.get('Currency') != 'EUR' or float(meta['Last Trading Close']) != quote['price']:
+        raise ValueError('Closing price and market capitalisation refer to different sessions')
+    classes = {'LOW LIQUIDITY CLASS':'low', 'MEDIUM LIQUIDITY CLASS':'medium',
+               'HIGH LIQUIDITY CLASS':'high'}
+    return dict(capitalisation=float(meta['Market Capitalisation']),
+                liquidity=classes.get(meta.get('Liquidity Class')), **quote)
+
+
 def refresh():
     old = json.loads(OUTPUT.read_text()) if OUTPUT.exists() else {}
-    dividends = json.loads((ROOT/'assets/dividends.json').read_text())
-    if dividends['asOf'] < old.get('asOf',''):
-        raise ValueError('Refusing stale closing prices')
-    quotes, links = trading(dividends['markets'])
+    close, markets, day = latest_close()
+    if day.isoformat() < old.get('asOf','') or day > datetime.now(timezone.utc).date():
+        raise ValueError('Invalid closing date')
+    quotes, links = trading(markets, close)
     names = {s['ISIN']:s['Issuer'] for s in json.loads(get(DIRECTORY))['data']}
     details = json.loads(get(DETAILS))['data']
     result = {}
@@ -266,7 +279,7 @@ def refresh():
             urls = report_urls(index)
             # The Greek archive includes consolidated filings absent in English.
             # Prefer English when both archives contain the same reporting year.
-            current_year = int(dividends['asOf'][:4])
+            current_year = day.year
             if not urls or max(urls) < current_year-1 or len(urls)<4:
                 urls = {**report_urls(index.replace('/en/', '/el/')), **urls}
             if not urls or max(urls) < current_year-2:
@@ -284,14 +297,14 @@ def refresh():
             delayed = False
         except (requests.RequestException, ValueError, BadZipFile, TypeError, etree.XMLSyntaxError) as error:
             print(symbol,str(error)[:95],flush=True)
-            if not prev or prev['annual']['year'] < int(dividends['asOf'][:4])-2:
+            if not prev or prev['annual']['year'] < day.year-2:
                 continue
             annual,delayed,logo = prev['annual'],True,prev.get('logo',symbol+'.gif')
         result[symbol] = dict(isin=isin, name=names[isin], sector=sector, issuer=issuer,
-            capitalisation=float(meta['Market Capitalisation']), annual=annual, logo=logo, delayed=delayed, **quote)
+            annual=annual, logo=logo, delayed=delayed, **market_data(meta, quote))
     if len(result) < max(8,len(old.get('stocks',{}))*.85):
         raise ValueError('Insufficient coverage')
-    data = dict(asOf=dividends['asOf'], updated=datetime.now(timezone.utc).isoformat(timespec='seconds'),
+    data = dict(asOf=day.isoformat(), updated=datetime.now(timezone.utc).isoformat(timespec='seconds'),
         medianCap=median(s['capitalisation'] for s in result.values()), quotes=links, stocks=result)
     temp=OUTPUT.with_suffix('.tmp')
     temp.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n')

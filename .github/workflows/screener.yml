@@ -28,6 +28,7 @@ jobs:
       - name: Check exchange data and annual reports
         run: |
           python -m pip install 'requests>=2.32,<3' 'lxml>=6,<7'
+          python -B scripts/test_screener.py
           python -B scripts/refresh_screener.py
           node --test scripts/screener.test.mjs
       - name: Publish data

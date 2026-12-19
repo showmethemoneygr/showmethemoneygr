@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#050e1e">
 <title>Υπολογιστής προμηθειών ΧΑ | ShowMeTheMoney.gr</title>
-<meta name="description" content="Δες μερισματικές μετοχές ΧΑ, ιστορικές αποδόσεις και ημερομηνίες πληρωμής. Σύγκρινε δύο broker. Υπολόγισε δωρεάν τις προμήθειες αγοράς και πώλησης στο Χρηματιστήριο Αθηνών, το καθαρό αποτέλεσμα και την άνοδο που καλύπτει τα έξοδά σου.">
+<meta name="description" content="Φίλτραρε μετοχές ΧΑ με βάση τα κέρδη και τον δανεισμό. Δες μερίσματα, ιστορικές αποδόσεις και ημερομηνίες πληρωμής. Σύγκρινε δύο broker. Υπολόγισε δωρεάν τις προμήθειες αγοράς και πώλησης στο Χρηματιστήριο Αθηνών, το καθαρό αποτέλεσμα και την άνοδο που καλύπτει τα έξοδά σου.">
 <link rel="canonical" href="https://showmethemoney.gr/tools.html">
 <link rel="icon" href="./logo.png">
 <link rel="stylesheet" href="./assets/site.css">
@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="./assets/fees.css">
 <link rel="stylesheet" href="./assets/checklist.css">
 <link rel="stylesheet" href="./assets/dividends.css">
+<link rel="stylesheet" href="./assets/screener.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
  {"@type":"ListItem","position":1,"name":"Αρχική","item":"https://showmethemoney.gr/"},
@@ -74,6 +75,7 @@
       <a href="#calculator" aria-current="page"><span class="sub-el"><span class="tool-long">Υπολογιστής προμηθειών</span><span class="tool-short">Προμήθειες</span></span><span class="sub-en"><span class="tool-long">Fee calculator</span><span class="tool-short">Fees</span></span></a>
       <a href="#checklist"><span class="sub-el"><span class="tool-long">Σύγκριση broker</span><span class="tool-short">Broker</span></span><span class="sub-en"><span class="tool-long">Broker checklist</span><span class="tool-short">Brokers</span></span></a>
       <a href="#dividends"><span class="sub-el"><span class="tool-long">Μερισματικές Μετοχές ΧΑ</span><span class="tool-short">Μερίσματα</span></span><span class="sub-en"><span class="tool-long">ATHEX dividend stocks</span><span class="tool-short">Dividends</span></span></a>
+      <a href="#screener"><span class="sub-el"><span class="tool-long">Φίλτρο Μετοχών ΧΑ</span><span class="tool-short">Φίλτρο ΧΑ</span></span><span class="sub-en"><span class="tool-long">ATHEX stock screener</span><span class="tool-short">Screener</span></span></a>
     </nav>
     <div id="calculator-view">
     <h1 class="h1" tabindex="-1"><span class="sub-el">Υπολογιστής προμηθειών ΧΑ</span><span class="sub-en">ATHEX fee calculator</span></h1>
@@ -218,6 +220,10 @@
       <h1 class="h1" tabindex="-1"><span class="sub-el">Μερισματικές Μετοχές ΧΑ</span><span class="sub-en">ATHEX dividend stocks</span></h1>
       <div id="dividend-app" aria-busy="true"></div>
     </div>
+    <div id="screener-view" hidden>
+      <h1 class="h1" tabindex="-1"><span class="sub-el">Φίλτρο Μετοχών ΧΑ</span><span class="sub-en">ATHEX stock screener</span></h1>
+      <div id="screener-app"></div>
+    </div>
     <h2 class="more-tools"><span class="sub-el">Επόμενα εργαλεία</span><span class="sub-en">More tools coming soon</span></h2>
     <div class="lang lang-el">
     <div class="tlist">
@@ -341,6 +347,6 @@
 })();
 </script>
 <script src="./assets/nav.js"></script>
-<script type="module" src="./assets/checklist.js?v=dividends"></script>
+<script type="module" src="./assets/checklist.js?v=screen1"></script>
 </body>
 </html>

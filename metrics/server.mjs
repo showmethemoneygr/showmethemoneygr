@@ -31,10 +31,20 @@ const uuid=v=>typeof v==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab]
 const hash=s=>createHash('sha256').update(s).digest();
 const equal=(a,b)=>timingSafeEqual(hash(a),hash(b));
 const root=fileURLToPath(new URL('../',import.meta.url));
-const mime={json:'application/json',html:'text/html; charset=utf-8',js:'text/javascript',css:'text/css',svg:'image/svg+xml',jpg:'image/jpeg',png:'image/png',webp:'image/webp',ttf:'font/ttf',woff2:'font/woff2',mp4:'video/mp4',txt:'text/plain',xml:'application/xml'};
+const mime={gif:'image/gif',json:'application/json',html:'text/html; charset=utf-8',js:'text/javascript',css:'text/css',svg:'image/svg+xml',jpg:'image/jpeg',png:'image/png',webp:'image/webp',ttf:'font/ttf',woff2:'font/woff2',mp4:'video/mp4',txt:'text/plain',xml:'application/xml'};
+db.exec('CREATE TABLE IF NOT EXISTS screener(isin TEXT PRIMARY KEY, settings TEXT NOT NULL)');
+function publishedSettings(){
+ const settings=JSON.parse(readFileSync(root+'assets/screener-settings.json'));
+ for(const row of db.prepare('SELECT * FROM screener').all())settings[row.isin]=JSON.parse(row.settings);
+ return JSON.stringify(settings);
+}
 function site(req,res,path){
+ if(path==='/assets/screener-settings.json'){
+  res.setHeader('Content-Type',mime.json);
+  return res.end(publishedSettings());
+ }
  if(path==='/')path='/index.html';
- if(!/^\/(?:(?:assets\/(?:fonts\/|seasons\/)?)?[\w-]+\.(?:html|css|js|svg|jpg|png|webp|ttf|woff2|mp4)|assets\/dividends\.json|robots\.txt|sitemap\.xml)$/.test(path))return res.writeHead(404).end();
+ if(!/^\/(?:(?:assets\/(?:fonts\/|seasons\/|issuers\/)?)?[\w-]+\.(?:html|css|js|svg|jpg|png|gif|webp|ttf|woff2|mp4)|assets\/(?:dividends|screener)\.json|robots\.txt|sitemap\.xml)$/.test(path))return res.writeHead(404).end();
  const file=root+path, size=statSync(file,{throwIfNoEntry:false})?.size;
  if(!size)return res.writeHead(404).end();
  const ext=path.split('.').pop();
@@ -68,6 +78,29 @@ createServer(async(req,res)=>{
   if(path==='/insights/') {
    res.setHeader('Content-Type',mime.html);
    return send(200,readFileSync(root+'metrics/panel.html'));
+  }
+  if(path==='/insights/editor.html'||path==='/insights/editor.js'){
+   res.setHeader('Content-Type',path.endsWith('.js')?mime.js:mime.html);
+   return send(200,readFileSync(root+'metrics/'+path.split('/').pop()));
+  }
+  if(path==='/insights/screener'){
+   if(!equal(req.headers.authorization||'','Bearer '+token))return send(401);
+   res.setHeader('Content-Type',mime.json);
+   if(req.method==='GET')return send(200,publishedSettings());
+   if(req.method!=='PUT')return send(405);
+   if(req.headers.origin!==origin||req.headers['content-type']!=='application/json')return send(403);
+   const chunks=[];let size=0;
+   for await(const chunk of req){
+    if((size+=chunk.length)>8192)return send(413);
+    chunks.push(chunk);
+   }
+   const {isin,el,en,exclude,hidden}=JSON.parse(Buffer.concat(chunks));
+   const {stocks}=JSON.parse(readFileSync(root+'assets/screener.json'));
+   if(!Object.values(stocks).some(s=>s.isin===isin) || typeof hidden!=='boolean' ||
+     ![el,en].every(text=>typeof text==='string'&&text.length<=500) ||
+     !Array.isArray(exclude)||exclude.length>3||exclude.some(x=>!['growth','smaller','caution'].includes(x)))return send(400);
+   db.prepare('INSERT OR REPLACE INTO screener VALUES (?,?)').run(isin,JSON.stringify({el,en,exclude,hidden}));
+   return send(200,publishedSettings());
   }
   if(path==='/insights/report'){
    if(!equal(req.headers.authorization||'','Bearer '+token))return send(401);

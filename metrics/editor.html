@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Φίλτρο Μετοχών ΧΑ | Show Me The Money</title>
+<style>
+*{box-sizing:border-box}body{max-width:690px;margin:5vh auto;padding:0 5%;box-sizing:content-box;background:#04132f;color:#f4f8ff;font:16px/1.5 system-ui}
+h1,legend,a,#status{color:#ffda85}h1{font:clamp(27px,5vw,41px) Georgia}
+label,fieldset{display:block;margin:1.1rem 0}fieldset{padding:0;border:none}fieldset label{margin:.6rem 0}
+input,button,textarea,select{font:inherit;max-width:100%;accent-color:#ffda85}
+textarea,select,input[type=password]{display:block;background:#10274a;border:1px solid #6982a2;color:inherit;width:100%;margin-top:.45rem;padding:.6rem}
+button{padding:10px 16px;background:#ffda85;color:#04132f;border:none;cursor:pointer}
+#exit,#reset{background:none;color:#ffda85}#exit{float:right}button:disabled{opacity:.6}
+#status{min-height:1.5em}small, p{color:#d3e1f7}
+</style>
+</head>
+<body>
+<button id="exit" hidden>Έξοδος</button>
+<a href="../tools.html#screener">← Εργαλεία</a>
+<h1>Φίλτρο Μετοχών ΧΑ</h1>
+<p>Οι μετοχές ενημερώνονται και ταξινομούνται αυτόματα. Οι αλλαγές εδώ είναι προαιρετικές.</p>
+<form id="login" autocomplete="off">
+<label><span id="key-label">Κλειδί διαχείρισης</span><input type="password" id="key" required autocomplete="off"></label>
+<button>Σύνδεση</button>
+</form>
+<form id="edit" hidden autocomplete="off">
+<label>Εταιρεία<select id="stock"></select></label>
+<p id="matches"></p>
+<fieldset>
+<legend>Εμφάνιση όταν πληρούνται τα κριτήρια</legend>
+<label><input type="checkbox" value="growth"> Σταθερή αύξηση κερδών</label>
+<label><input type="checkbox" value="smaller"> Μικρότερες εταιρείες με προοπτικές</label>
+<label><input type="checkbox" value="caution"> Μετοχές που θέλουν προσοχή</label>
+</fieldset>
+<label><input id="hide" type="checkbox"> Απόκρυψη από το εργαλείο</label>
+<label>Σχόλιο Ανέστη στα ελληνικά<textarea rows="3" id="el" maxlength="500"></textarea></label>
+<label>Σχόλιο Ανέστη στα αγγλικά<textarea lang="en" rows="3" id="en" maxlength="500"></textarea></label>
+<p>Τα σχόλια δημοσιεύονται με το όνομα Ανέστης.</p>
+<button id="save">Δημοσίευση</button>
+<button id="reset" type="button">Αυτόματες ρυθμίσεις</button>
+</form>
+<p role="status" id="status"></p>
+<script type="module" src="./editor.js"></script>
+</body>
+</html>

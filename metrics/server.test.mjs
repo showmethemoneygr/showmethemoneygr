@@ -26,6 +26,24 @@ test('private reporting and signed attribution',async t=>{
  assert.equal((await fetch(origin+'/metrics.sqlite')).status,404);
  assert.match(await (await fetch(origin)).text(),/measure\.js/);
  assert.equal((await fetch(origin+'/assets/fonts/serif-display.ttf')).headers.get('content-type'),'font/ttf');
+ const snapshot=await (await fetch(origin+'/assets/screener.json')).json();
+ const stock=Object.values(snapshot.stocks)[0];
+ assert.equal((await fetch(origin+'/assets/issuers/'+stock.logo)).status,200);
+ assert.equal((await fetch(api+'editor.html')).status,200);
+ assert.equal((await fetch(api+'screener')).status,401);
+ const settings={isin:stock.isin,el:'δοκιμή',en:'Test',hidden:false,exclude:['growth']};
+ const update=(data,key=token,source=origin)=>fetch(api+'screener',{method:'PUT',
+  headers:{Authorization:'Bearer '+key,Origin:source,'Content-Type':'application/json'},body:JSON.stringify(data)});
+ assert.equal((await update(settings,'wrong')).status,401);
+ assert.equal((await update(settings,token,'https://example.org')).status,403);
+ assert.equal((await update({...settings,exclude:['fake']})).status,400);
+ assert.equal((await update({...settings,isin:'invalid'})).status,400);
+ assert.equal((await update({...settings,en:'A'.repeat(501)})).status,400);
+ assert.equal((await update(settings)).status,200);
+ const published=await (await fetch(origin+'/assets/screener-settings.json')).json();
+ assert.equal(published[stock.isin].el,settings.el);
+ assert.deepEqual(published[stock.isin].exclude,['growth']);
+ assert.equal((await fetch(api+'screener',{headers:{Authorization:'Bearer '+token}})).status,200);
  const stats=async()=> (await fetch(api+'report',{headers:{Authorization:'Bearer '+token}})).json();
  const send=(events,source=origin)=>fetch(api+'events',{method:'POST',headers:{Origin:source,'Content-Type':'application/json'},body:JSON.stringify({visit,events})});
  assert.equal((await send(['visit'],'https://example.org')).status,403);

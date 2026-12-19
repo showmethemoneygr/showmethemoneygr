@@ -26,7 +26,7 @@ export function screen(stock, capMedian, distributions, asOf) {
   if (current<1) flags.push('current');
   if (eps[4]<eps[3]) flags.push('fall');
   if (cuts.length>=2 || Math.min(...eps)<0 && Math.max(...eps)>0) flags.push('uneven');
-  if (turnover===0) flags.push('dry');
+  if (turnover===0 || stock.liquidity==='low') flags.push('dry');
   const groups = [];
   if (profitable && gains.length>=3 && eps[4]>eps[0]) groups.push('growth');
   if (stock.capitalisation<capMedian && profitable && current>=1 && leverage!=null &&
@@ -42,6 +42,6 @@ export function screen(stock, capMedian, distributions, asOf) {
   const declared = cash.filter(e=>ordinary(e) && e.fy===f.year);
   const dps = declared.some(e=>e.kind==='ordinary') ? sum(declared) : null;
   const payout = dps!=null && eps[4]>0 ? dps/eps[4]*100 : null;
-  return {...stock,local:distributions?.local||stock.ticker,years,eps,gains,cuts,current,leverage,
+  return {...stock,local:stock.local||distributions?.local||stock.ticker,years,eps,gains,cuts,current,leverage,
     growth,turnover,dry,groups,flags,dividends,dps,payout,declared};
 }

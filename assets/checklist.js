@@ -324,26 +324,32 @@ window.addEventListener('afterprint',()=>{
   if (closeAfterPrint && details) details.open = false;
 });
 function showTool() {
-  const checklist = location.hash==='#checklist';
-  byId('checklist-view').hidden = !checklist;
-  const dividends = location.hash.split('/')[0]==='#dividends';
-  byId('dividends-view').hidden = !dividends;
-  byId('calculator-view').hidden = checklist || dividends;
-  if (dividends) {
-    const app = byId('dividend-app');
+  const titles = {
+    '#calculator':t('Υπολογιστής προμηθειών ΧΑ','ATHEX Fee Calculator'),
+    '#checklist':t('Σύγκριση broker','Broker checklist'),
+    '#dividends':t('Μερισματικές Μετοχές ΧΑ','ATHEX dividend stocks'),
+    '#screener':t('Φίλτρο Μετοχών ΧΑ','ATHEX stock screener')
+  };
+  const hash = location.hash.split('/')[0];
+  const active = Object.hasOwn(titles,hash) ? hash : '#calculator';
+  document.querySelector('.tool-nav').setAttribute('aria-label',t('Εργαλεία','Tools'));
+  document.querySelectorAll('.tool-nav a').forEach(link=>{
+    byId(link.hash.slice(1)+'-view').hidden = link.hash!==active;
+    if (link.hash===active) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  });
+  document.title = titles[active]+' | ShowMeTheMoney.gr';
+  if (active==='#checklist') { quoting=null; render(); }
+  if (active==='#dividends'||active==='#screener') {
+    const screen = active==='#screener';
+    const app = byId(screen?'screener-app':'dividend-app');
     if (!app.childElementCount) app.textContent = t('Φόρτωση μετοχών…','Loading stocks…');
-    import('./dividends.js').then(m => m.showDividends()).catch(() => {
+    const load = screen ? import('./screener.js') : import('./dividends.js');
+    load.then(m => screen?m.showScreener():m.showDividends()).catch(() => {
       app.textContent = t('Δεν έγινε η φόρτωση. Ανανέωσε τη σελίδα.', 'Could not load. Refresh this page.');
       app.setAttribute('aria-busy','false');
     });
   }
-  document.querySelector('.tool-nav').setAttribute('aria-label',t('Εργαλεία','Tools'));
-  document.querySelectorAll('.tool-nav a').forEach(link=>{
-    if (link.hash === (dividends ? '#dividends' : checklist ? '#checklist' : '#calculator')) link.setAttribute('aria-current','page');
-    else link.removeAttribute('aria-current');
-  });
-  document.title = (dividends ? t('Μερισματικές Μετοχές ΧΑ','ATHEX dividend stocks') : checklist ? t('Σύγκριση broker','Broker checklist') : t('Υπολογιστής προμηθειών ΧΑ','ATHEX Fee Calculator'))+' | ShowMeTheMoney.gr';
-  if (checklist) { quoting=null; render(); }
   updateQuote();
 }
 window.addEventListener('hashchange',()=>{

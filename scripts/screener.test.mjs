@@ -20,6 +20,7 @@ test('Median session turnover resists a spike. Equity, leverage, liquidity, and 
   assert.equal(median([3,2,1,8]),2.5);
   assert.deepEqual(evaluate({currentAssets:9,borrowings:12},{values:[0,0,200]}).flags,['borrowing','current','dry']);
   assert.equal(evaluate({equity:-1}).leverage,null);
+  assert.deepEqual(evaluate({},{liquidity:'low'}).flags,['dry']);
   assert.ok(evaluate({eps:{...base.annual.eps,2025:-1}}).flags.includes('loss'));
 });
 test('Fiscal payout excludes specials and capital and does not assume interim is final',()=>{
