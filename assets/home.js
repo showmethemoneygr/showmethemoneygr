@@ -23,7 +23,9 @@
       const url=SMTM.checkout[key][amount];
       const el=button.closest('.lang').lang==='el';
       const subject=(el?'Σύνδεσμος πληρωμής για ':'Payment link for ')+plans[key]+' €'+amount;
-      const destination=url||'mailto:'+mail+'?subject='+encodeURIComponent(subject);
+      const destination=url
+        ? url+'?locale='+(el?'el':'en')
+        : 'mailto:'+mail+'?subject='+encodeURIComponent(subject);
       const note=plan.querySelector('.order-info small');
       if(!note.dataset.label)note.dataset.label=note.textContent;
       note.textContent=url?note.dataset.label:(el?'Ζήτησε σύνδεσμο πληρωμής με email.':'Request a payment link by email.');
@@ -134,6 +136,12 @@
     }
     if(navs)onScroll();
   }
+  // Land directly on shared FAQ links, then restore smooth in-page navigation.
+  if (/^#faq-(el|en)$/.test(location.hash)) {
+    const style=document.documentElement.style;
+    style.scrollBehavior='auto';
+    addEventListener('pageshow',()=>requestAnimationFrame(()=>style.removeProperty('scroll-behavior')),{once:true});
+  }
   var targetLang=location.hash.match(/-(el|en)$/);
   if(targetLang)setLang(targetLang[1]);
   else if(document.referrer.startsWith(location.origin+'/')){
@@ -176,7 +184,8 @@
         var closing=sticky.parentElement.querySelector('.final').getBoundingClientRect();
         var chart=sticky.parentElement.querySelector(".model").getBoundingClientRect();
         const practice=sticky.parentElement.querySelector('.syllabus').getBoundingClientRect();
-        show=[practice,chart,pricing].every(rect=>rect.top>innerHeight || rect.bottom<0) && closing.top>innerHeight;
+        const faq=sticky.parentElement.querySelector('.faq').getBoundingClientRect();
+        show=[practice,chart,pricing,faq].every(rect=>rect.top>innerHeight || rect.bottom<0) && closing.top>innerHeight;
       }
       sticky.classList.toggle('show',show);
     });

@@ -9,7 +9,10 @@ const home = read('index.html');
 test('Live checkout links are unique, keyed by euro amount, and free access stays on Discord', () => {
   const window = {};
   runInNewContext(home.match(/<script>\s*(window\.SMTM = [\s\S]*?)<\/script>/)[1], {window});
-  assert.match(window.SMTM.free, /^https:\/\/discord\.gg\//);
+  assert.equal(window.SMTM.free, 'https://discord.gg/fuRXzjDGcT');
+  const invites = [...read('thankyou.html').matchAll(/href="(https:\/\/discord\.gg\/[^"]+)"/g)];
+  assert.ok(invites.length);
+  assert.ok(invites.every(([,url]) => url === window.SMTM.free));
   const urls = new Set();
   for (const [plan, price] of Object.entries({core:49, elite:199, otoStd:297, otoFull:327})) {
     const links = window.SMTM.checkout[plan];
@@ -44,6 +47,26 @@ test('Greek FAQ answers match the public structured data', () => {
   assert.equal(faq.length,answers.length/2);
   for (const q of faq) {
     const visible = answers.find(([,title]) => title===q.name);
-    assert.equal(visible?.[2].replaceAll('&amp;', '&'), q.acceptedAnswer.text);
+    assert.equal(visible?.[2].replace(/<\/?a\b[^>]*>/g, '').replaceAll('&amp;', '&'), q.acceptedAnswer.text);
+  }
+});
+
+test('Both menus go straight to the eight questions, outside the optional quiz steps', () => {
+  for (const lang of ['el', 'en']) {
+    const id = 'faq-'+lang;
+    assert.equal(home.split('href="#'+id+'"').length-1, 2);
+    const section = home.split('id="faq-section-'+lang+'"')[1].split('</section>')[0];
+    const [intro, faq] = section.split('id="'+id+'"');
+    assert.ok(faq);
+    assert.match(intro, /data-step="3" hidden>/);
+    const ancestors = [];
+    for (const [tag] of intro.matchAll(/<\/?div\b[^>]*>/g)) {
+      if (tag === '</div>') ancestors.pop();
+      else ancestors.push(tag);
+    }
+    assert.ok(!ancestors.some(tag => /hidden|data-step/.test(tag)));
+    assert.equal(faq.match(/<details data-topic=/g).length, 8);
+    assert.match(faq, /Stripe Customer Portal/);
+    assert.doesNotMatch(faq, /Onelink/i);
   }
 });
