@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="./assets/components.css?v=50eb85d023b2">
 <link rel="stylesheet" href="./assets/home.css?v=4dce73bda766">
 <link rel="stylesheet" href="./assets/guidance.css?v=c576d630c5e9">
-<link rel="stylesheet" href="./assets/plans.css?v=99b5f6f96bf7">
+<link rel="stylesheet" href="./assets/plans.css?v=ffa32728ab26">
 
 <script type="application/ld+json">
 {
@@ -688,6 +688,11 @@ window.SMTM = {
           </div>
         </div>
       </div>
+      <button type="button" class="vault-preview" aria-haspopup="dialog" aria-controls="vault-en">
+        <span class="vault-art"></span>
+        <span class="vault-copy"><strong>See what Full adds</strong>7 more lessons for <b data-vault-difference>€30</b> extra</span>
+        <span class="vault-play"><svg aria-hidden="true" viewBox="0 0 20 22" width="18" height="20" fill="currentColor"><path d="M2 2Q2 0 4 1L19 10Q21 11 19 12L4 21Q2 22 2 20Z"/></svg><span class="sr-only">Play video</span>2:11</span>
+      </button>
       <div class="plan-details">
         <div class="price-line">
           <span class="plan-price" data-price="otoStd">€297</span>
@@ -714,6 +719,11 @@ window.SMTM = {
           </div>
         </div>
       </div>
+      <button type="button" class="vault-preview" aria-haspopup="dialog" aria-controls="vault-en">
+        <span class="vault-art"></span>
+        <span class="vault-copy"><strong>The Vault</strong>Watch the Module 8 preview</span>
+        <span class="vault-play"><svg aria-hidden="true" viewBox="0 0 20 22" width="18" height="20" fill="currentColor"><path d="M2 2Q2 0 4 1L19 10Q21 11 19 12L4 21Q2 22 2 20Z"/></svg><span class="sr-only">Play video</span>2:11</span>
+      </button>
       <div class="plan-details">
         <div class="price-line">
           <span class="plan-price" data-price="otoFull">€327</span>
@@ -731,6 +741,19 @@ window.SMTM = {
       </div>
     </div>
   </div>
+
+  <dialog class="cinema vault-player" id="vault-en" aria-label="The Vault">
+    <form method="dialog"><button type="submit" aria-label="Close">✕</button></form>
+    <video controls playsinline preload="none" lang="el" src="./assets/vault.mp4?v=68bc4952efae" aria-label="The Vault">
+      <track kind="subtitles" srclang="en" label="English" src="./assets/vault-en.vtt" default>
+      <track kind="subtitles" srclang="el" label="Ελληνικά" src="./assets/vault-el.vtt">
+    </video>
+    <p role="status" hidden>The video couldn’t load. <a href="./assets/vault.mp4?v=68bc4952efae">Open video</a></p>
+    <div class="movie-foot">
+      <div><strong>The Vault</strong><span>7 lessons in Module 8</span></div>
+      <a class="btn btn--gold" href="#full-en">Choose Full <span data-price="otoFull">€327</span> <span aria-hidden="true">→</span></a>
+    </div>
+  </dialog>
 
   <div class="core-value">
     <div class="shell tuition">
@@ -1433,6 +1456,11 @@ window.SMTM = {
           </div>
         </div>
       </div>
+      <button type="button" class="vault-preview" aria-haspopup="dialog" aria-controls="vault-el">
+        <span class="vault-art"></span>
+        <span class="vault-copy"><strong>Δες τι προσθέτει το Full</strong>7 ακόμη μαθήματα με <b data-vault-difference>€30</b> επιπλέον</span>
+        <span class="vault-play"><svg aria-hidden="true" viewBox="0 0 20 22" width="18" height="20" fill="currentColor"><path d="M2 2Q2 0 4 1L19 10Q21 11 19 12L4 21Q2 22 2 20Z"/></svg><span class="sr-only">Αναπαραγωγή</span>2:11</span>
+      </button>
       <div class="plan-details">
         <div class="price-line">
           <span class="plan-price" data-price="otoStd">€297</span>
@@ -1459,6 +1487,11 @@ window.SMTM = {
           </div>
         </div>
       </div>
+      <button type="button" class="vault-preview" aria-haspopup="dialog" aria-controls="vault-el">
+        <span class="vault-art"></span>
+        <span class="vault-copy"><strong>Το Θησαυροφυλάκιο</strong>Δες την ενότητα 8</span>
+        <span class="vault-play"><svg aria-hidden="true" viewBox="0 0 20 22" width="18" height="20" fill="currentColor"><path d="M2 2Q2 0 4 1L19 10Q21 11 19 12L4 21Q2 22 2 20Z"/></svg><span class="sr-only">Αναπαραγωγή</span>2:11</span>
+      </button>
       <div class="plan-details">
         <div class="price-line">
           <span class="plan-price" data-price="otoFull">€327</span>
@@ -1476,6 +1509,19 @@ window.SMTM = {
       </div>
     </div>
   </div>
+
+  <dialog class="cinema vault-player" id="vault-el" aria-label="Το Θησαυροφυλάκιο">
+    <form method="dialog"><button type="submit" aria-label="Κλείσιμο">✕</button></form>
+    <video controls playsinline preload="none" lang="el" src="./assets/vault.mp4?v=68bc4952efae" aria-label="Το Θησαυροφυλάκιο">
+      <track kind="subtitles" srclang="en" label="English" src="./assets/vault-en.vtt">
+      <track kind="subtitles" srclang="el" label="Ελληνικά" src="./assets/vault-el.vtt">
+    </video>
+    <p role="status" hidden>Το βίντεο δεν φορτώθηκε. <a href="./assets/vault.mp4?v=68bc4952efae">Άνοιξε το βίντεο</a></p>
+    <div class="movie-foot">
+      <div><strong>Το Θησαυροφυλάκιο</strong><span>7 μαθήματα στην ενότητα 8</span></div>
+      <a class="btn btn--gold" href="#full-el">Επιλέγω Full <span data-price="otoFull">€327</span> <span aria-hidden="true">→</span></a>
+    </div>
+  </dialog>
 
   <div class="core-value">
     <div class="shell tuition">
@@ -1614,11 +1660,11 @@ window.SMTM = {
 </div>
 
 </div><!-- /lang-el -->
-<script src="./assets/home.js?v=54eea9aa137e"></script>
+<script src="./assets/home.js?v=b0f7f4a4fe81"></script>
 <script src="./assets/nav.js?v=02b4dbd057f6"></script>
 <script src="./assets/guidance.js?v=2b71e81aca7c"></script>
-<script src="./assets/captions.js?v=c48601f15212"></script>
-<script src="./assets/folio.js?v=6af88eec5ec4"></script>
+<script src="./assets/captions.js?v=ff2fc0fea13c"></script>
+<script src="./assets/folio.js?v=36aa4e283c24"></script>
 <script src="./assets/landscape.js?v=11930f69d5c2"></script>
 <script type="module" src="./assets/vibe.js?v=851a4eb40b4e"></script>
 <script type="module" src="/insights/bootstrap.js?v=26d4bd39bb62"></script>

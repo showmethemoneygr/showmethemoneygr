@@ -45,7 +45,7 @@
  [170, "How does the company make money? What’s it worth? What would make you change your mind?", "Πώς βγάζει χρήματα η εταιρεία; Πόσο αξίζει; Τι θα σε έκανε να αλλάξεις γνώμη;"],
  [178, "Anestis shows you the process. Write your own rules and test them on paper first. Returns are never guaranteed.", "Ο Ανέστης δείχνει τη διαδικασία. Γράψε τους κανόνες σου και δοκίμασε πρώτα στο χαρτί. Καμία απόδοση δεν είναι εγγυημένη."]
  ];
- for(const video of document.querySelectorAll('.cinema video')){
+ for(const video of document.querySelectorAll('.cinema:not(.vault-player) video')){
   const english=video.closest('.lang').lang==='en';
   const line=document.createElement('p');
   line.className='subtitle';

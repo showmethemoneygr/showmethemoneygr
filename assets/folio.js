@@ -215,7 +215,23 @@
   });
   document.addEventListener('click', e => {
     const link = e.target.closest('a[href^="#"]');
-    if (link) destination(link.hash);
+    if (!link || e.defaultPrevented) return;
+    if (!link.matches('.vault-player .btn')) return destination(link.hash);
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    // The dialog has closed. Select Full and bring its actual checkout into view.
+    e.preventDefault();
+    const scope = link.closest('.lang');
+    scope.querySelector('[data-tier="full"]').click();
+    const checkout = scope.querySelector('.plan--full [data-cta]');
+    const price = scope.querySelector('.plan--full .price-line');
+    checkout.focus({preventScroll:true});
+    const top = price.getBoundingClientRect().top;
+    const bottom = checkout.getBoundingClientRect().bottom;
+    const header = scope.querySelector('.nav').offsetHeight;
+    if (top < header || bottom > innerHeight - 16) {
+      if (bottom - top + header + 42 < innerHeight) price.scrollIntoView({block:'start'});
+      else checkout.scrollIntoView({block:'center'});
+    }
   });
   choose('core', false);
   destination(location.hash);

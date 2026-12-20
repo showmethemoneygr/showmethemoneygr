@@ -47,6 +47,7 @@
     setCheckouts(current);
     ['en','el'].forEach(function(lang){
       var scope=document.querySelector('.lang-'+lang);if(!scope)return;
+      scope.querySelector('[data-vault-difference]').textContent='€'+(current.otoFull-current.otoStd);
       var campaign=lang==='el' ? offer.heroEl : offer.heroEn;
       scope.querySelector('[data-hero-offer]').textContent=campaign;
       const closing=scope.querySelector('[data-closing]');
@@ -80,17 +81,27 @@
     json.textContent=JSON.stringify(schema);
   });
 
-  /* The video is fetched only when the visitor opens the player. */
-  document.querySelectorAll('.lang').forEach(function(scope){
-    var dialog=scope.querySelector('.cinema');
-    var video=dialog.querySelector('video');
-    scope.querySelector('.watch').addEventListener('click',function(){
-      dialog.showModal();
-      video.play().catch(function(){ /* Native controls remain available. */ });
+  /* Both one-time plans share the same preview within each language. */
+  document.querySelectorAll('.cinema').forEach(dialog=>{
+    const scope=dialog.closest('.lang');
+    const video=dialog.querySelector('video');
+    const vault=dialog.classList.contains('vault-player');
+    if(vault) {
+      const status=dialog.querySelector('[role=status]');
+      video.addEventListener('error',()=>{status.hidden=false});
+      video.addEventListener('playing',()=>{status.hidden=true});
+    }
+    scope.querySelectorAll(vault?'.vault-preview':'.watch').forEach(button=>{
+      button.addEventListener('click',()=>{
+        dialog.showModal();
+        if(video.error)video.load();
+        if(video.ended)video.currentTime=0;
+        video.play().catch(()=>{ /* Native controls remain available. */ });
+      });
     });
-    dialog.addEventListener('close',function(){video.pause()});
-    dialog.addEventListener('click',function(e){
-      if(e.target===dialog||e.target.closest('a'))dialog.close();
+    dialog.addEventListener('close',()=>video.pause());
+    dialog.addEventListener('click',event=>{
+      if(event.target===dialog||event.target.closest('a'))dialog.close();
     });
   });
 

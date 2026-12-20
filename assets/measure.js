@@ -181,7 +181,7 @@
    if(t.matches('.lock-demo select'))log('lock.compare');
 
   });
-  document.querySelectorAll('video').forEach(video=>{
+  document.querySelectorAll('.cinema:not(.vault-player) video').forEach(video=>{
    video.addEventListener('play',()=>log('film.play'));
    video.addEventListener('error',()=>log('film.error'));
    video.addEventListener('ended',()=>log('film.end'));

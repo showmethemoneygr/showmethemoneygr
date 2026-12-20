@@ -70,3 +70,18 @@ test('Both menus go straight to the eight questions, outside the optional quiz s
     assert.doesNotMatch(faq, /Onelink/i);
   }
 });
+
+test('Only the one-time tiers offer the Vault preview and it selects the localized Full plan', () => {
+  for (const lang of ['el','en']) {
+    const pricing = home.split('id="pricing-'+lang+'"')[1].split('</section>')[0];
+    const previews = [...pricing.matchAll(/<div class="plan plan--(\w+)"[\s\S]*?(?=<div class="plan plan--|<dialog)/g)]
+      .filter(([html]) => html.includes('aria-controls="vault-'+lang+'"'));
+    assert.deepEqual(previews.map(([,tier]) => tier), ['standard','full']);
+    assert.ok(previews[0][0].includes('data-vault-difference'));
+    const dialog = pricing.split('id="vault-'+lang+'"')[1].split('</dialog>')[0];
+    assert.match(dialog, /<video [^>]*preload="none"[^>]*src="\.\/assets\/vault\.mp4\?v=/);
+    assert.ok(dialog.includes('href="#full-'+lang+'"'));
+    assert.ok(dialog.includes('data-price="otoFull"'));
+    assert.doesNotMatch(dialog, /buy\.stripe\.com/);
+  }
+});
