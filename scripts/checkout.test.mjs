@@ -42,6 +42,18 @@ test('Subscription links go directly to the same live Stripe login in both langu
   assert.equal(destinations.size, 1);
 });
 
+test('After payment both languages show one invite, private verification and a cancellation fallback', () => {
+  for (const lang of ['el','en']) {
+    const main = read('thankyou.html').split('<main class="lang lang-'+lang+'"')[1].split('</main>')[0];
+    const steps = [...main.matchAll(/data-discord="(\w+)"/g)].map(m => m[1]);
+    assert.deepEqual(steps, ['login','register','join','channel']);
+    assert.match(main, /ιδιωτικά|private message/);
+    assert.match(main, /24 (ώρες|hours)/);
+    assert.match(main, /<summary>(Θέλεις να ακυρώσεις;|Want to cancel\?)<\/summary>/);
+    assert.match(main, /<details>[\s\S]+mailto:info\.showmethemoneygr@gmail\.com\?subject=[^"]+&amp;body=[^"]+"[\s\S]+<\/details>/);
+  }
+});
+
 test('All paid plans link to billing, withdrawal and privacy in both languages', () => {
   for (const lang of ['el', 'en']) {
     const groups = [...home.matchAll(/<p class="order-info">(.+?)<\/p>/g)].filter(m=>m[1].includes('#billing-'+lang));

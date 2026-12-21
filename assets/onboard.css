@@ -1,39 +1,90 @@
 .onboard main{
-  flex:1;position:relative;isolation:isolate;
-  padding:clamp(35px,5vw,65px) max(6%,(100% - 1240px)/2) clamp(45px,6vw,83px)
+  flex:1;
+  --gutter:max(6%,(100% - 1240px)/2);
 }
-.onboard main::before{
-  content:"";position:absolute;z-index:-1;inset:0;
-  background:linear-gradient(90deg,var(--ink) 22%,#03122fee 42%,transparent 74%),
-    linear-gradient(0deg,var(--ink),transparent 42%),url('seasons/athens.webp') 97% 59%/auto 100% no-repeat
+.access{
+  padding:clamp(28px,3.4vw,56px) var(--gutter);
+  background:linear-gradient(90deg,var(--ink) 25%,#03122ff2 43%,transparent 74%),
+    linear-gradient(0deg,var(--ink),transparent 32%),url('seasons/athens.webp') right 55%/auto 100% no-repeat
 }
-.onboard h1{max-width:18ch;text-wrap:balance}
-.join-steps{counter-reset:join;list-style:none;max-width:min(61%,655px);margin:clamp(20px,3vw,38px) 0 26px}
-.join-steps li{display:grid;grid-template-columns:62px 1fr;padding:20px 0;border-bottom:1px solid var(--hair);counter-increment:join}
-.join-steps li::before{content:counter(join,decimal-leading-zero);color:var(--gold);font:600 1.58rem/1.14 var(--display)}
-.join-steps h2{font-size:clamp(1.17rem,2vw,1.4rem)}
-.join-steps p,.join-help,.test-note{margin-top:7px;color:var(--dim);font-size:1rem;line-height:1.5;text-wrap:pretty}
-.onboard main a:not(.btn){color:var(--gold-lt);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--hair-gold)}
-.onboard main a:not(.btn):hover{text-decoration-color:currentColor}
-.join-steps .btn{margin-top:17px;min-width:260px;min-height:57px;font-size:1.1rem;gap:33px}
-.join-steps .join-url{margin:13px 0 0 18px;font-size:.9rem;display:inline-block}
-.join-help,.test-note{max-width:min(60%,650px)}
-.test-note{font-size:.92rem;color:var(--dimmer)}
-@media(max-width:950px){
- .onboard main::before{background:linear-gradient(90deg,var(--ink),#03122fb0 60%,transparent),
-  linear-gradient(0deg,var(--ink) 10%,transparent),url('seasons/athens.webp') right top/auto 510px no-repeat}
- .join-steps,.join-help,.test-note{max-width:80%}
+.access h1{font-size:clamp(2.2rem,3.7vw,3.6rem);text-wrap:balance;max-width:68%}
+.access .lede{margin-top:12px;font-size:clamp(1.12rem,1.5vw,1.35rem)}
+.join-steps{
+  list-style:none;counter-reset:join;max-width:min(58%,615px);
+  margin-top:clamp(25px,2.4vw,40px);display:grid;gap:22px
 }
-@media(max-width:680px){
- .onboard main{padding-inline:5%}
- .onboard main::before{background:linear-gradient(0deg,var(--ink) 18%,#03122f7a),url('seasons/athens.webp') right center/auto 115% no-repeat;height:224px}
- .join-steps,.join-help,.test-note{max-width:none}
- .join-steps{margin:16px 0 20px}
- .join-steps li{padding:17px 0;grid-template-columns:40px minmax(0,1fr)}
- .join-steps li::before{font-size:1.18rem}
- .join-steps .btn{min-width:0;width:100%;gap:12px;padding:13px 9px;margin-top:12px}
- .join-steps .join-url{display:block;text-align:center;margin:10px 0 0}
- .join-help a{overflow-wrap:anywhere}
- .onboard .brand-txt{font-size:1rem}
+.join-steps li{
+  counter-increment:join;display:grid;grid-template-columns:52px minmax(0,1fr);
+  font-size:1.14rem;line-height:1.5;font-weight:500
 }
-.join-steps a[data-discord="channel"]{white-space:nowrap}
+.join-steps li::before{
+  content:counter(join,decimal-leading-zero);color:var(--gold);
+  font:600 1.36rem/1.2 var(--display)
+}
+.join-steps [data-discord="channel"]{white-space:nowrap}
+.join-steps li:nth-child(2){align-items:center}
+.join-steps .btn{justify-self:start;min-height:54px;gap:26px;font-size:1.08rem}
+.join-steps p,.billing p,.join-help{color:var(--dim);font:400 1rem/1.5 var(--body);text-wrap:pretty}
+.join-steps p,.billing p{margin-top:8px}
+.join-steps strong{color:var(--bone);font-weight:600}
+.onboard main a:not(.btn),.billing summary{
+  color:var(--gold-lt);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--hair-gold)
+}
+.onboard main a:not(.btn):hover,.billing summary:hover{text-decoration-color:currentColor}
+.billing{
+  background:var(--ink-2);padding:28px var(--gutter);display:grid;
+  grid-template-columns:1fr auto auto;gap:0 clamp(20px,3vw,46px);align-items:center
+}
+.billing h2{font-size:1.45rem}
+.billing-info p{font-size:.96rem}
+.onboard .billing>a[href]{
+  display:inline-flex;justify-content:center;align-items:center;padding:12px 22px;
+  border:1px solid var(--hair-gold);border-radius:var(--r);font:600 1rem/1.4 var(--disp);
+  color:var(--gold-lt);text-decoration:none
+}
+.onboard .billing>a:hover{border-color:var(--gold)}
+.billing details{display:contents}
+.billing summary{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  min-height:46px;font-size:1rem;cursor:pointer;list-style:none
+}
+.billing summary::-webkit-details-marker{display:none}
+.billing summary::after{
+  content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+  transition:transform .16s var(--ease);transform:translateY(-2px) rotate(45deg)
+}
+.billing details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.billing details div{grid-column:1/-1;max-width:72ch;margin-top:16px;scroll-margin-bottom:22px}
+.join-help{padding:22px var(--gutter);overflow-wrap:anywhere}
+.join-help a{margin-left:5px}
+@media(max-width:1000px){
+  .billing{grid-template-columns:auto 1fr;gap:16px 26px;justify-items:start}
+  .billing-info{grid-column:1/-1}
+  .billing details div{margin-top:0}
+  .access{background-image:linear-gradient(90deg,var(--ink) 18%,#03122fde 48%,transparent 82%),
+    linear-gradient(0deg,var(--ink),transparent 38%),url('seasons/athens.webp')}
+  .join-steps{max-width:64%}
+}
+@media(max-width:760px){
+  .onboard main{--gutter:5%}
+  .access{
+    background:linear-gradient(0deg,var(--ink) 5%,#03122f40),linear-gradient(90deg,var(--ink),#03122fb8 42%,transparent),
+    url('seasons/athens.webp') right top/auto 100% no-repeat;
+    background-size:100% 230px,100% 230px,auto 230px;background-repeat:no-repeat
+  }
+  .access h1{max-width:18ch;font-size:clamp(2rem,7.8vw,2.55rem)}
+  .access .lede{font-size:1.05rem}
+  .join-steps{max-width:none;gap:18px}
+  .join-steps li{grid-template-columns:37px minmax(0,1fr);font-size:1.05rem}
+  .join-steps li::before{font-size:1.15rem}
+  .join-steps .btn{padding:12px 10px;width:min(100%,310px);gap:12px;font-size:1rem}
+  .onboard .brand-txt{font-size:clamp(.88rem,4vw,1rem)}
+  .onboard .brand{gap:6px}
+  .join-help a{display:block;margin-left:0}
+}
+@media(max-width:540px){
+  .billing{grid-template-columns:1fr;justify-items:stretch;gap:4px;padding-block:22px 12px}
+  .billing-info{margin-bottom:12px}
+  .billing h2{font-size:1.28rem}
+  .billing details div{padding-bottom:16px}
+}
