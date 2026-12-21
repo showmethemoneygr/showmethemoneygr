@@ -29,7 +29,7 @@
 <link rel="preload" href="./assets/fonts/serif-display.ttf" as="font" type="font/ttf" crossorigin>
 <script src="./assets/calendar.js?v=478f07c28759"></script>
 <link rel="stylesheet" href="./assets/site.css?v=337de1bf64d9">
-<link rel="stylesheet" href="./assets/components.css?v=50eb85d023b2">
+<link rel="stylesheet" href="./assets/components.css?v=a75dc8edcc44">
 <link rel="stylesheet" href="./assets/home.css?v=4dce73bda766">
 <link rel="stylesheet" href="./assets/guidance.css?v=c576d630c5e9">
 <link rel="stylesheet" href="./assets/plans.css?v=ffa32728ab26">
@@ -85,7 +85,7 @@
         {"@type":"Question","name":"Θα μου λες τι να αγοράσω;","acceptedAnswer":{"@type":"Answer","text":"Όχι. Δεν είμαι αδειοδοτημένος επενδυτικός σύμβουλος. Σου δείχνω πώς διαβάζω έναν ισολογισμό και εξηγώ τις δικές μου κινήσεις. Ούτε στο Elite θα σου πω τι να αγοράσεις, να πουλήσεις ή να κρατήσεις."}},
         {"@type":"Question","name":"Υπάρχουν εγγυημένα κέρδη;","acceptedAnswer":{"@type":"Answer","text":"Όχι. Αν πέσει η τιμή μιας μετοχής, μπορεί να χάσεις χρήματα ακόμη κι αν πάρεις μέρισμα. Δες πώς υπολογίζεται το κέρδος σε μια αγορά €500."}},
         {"@type":"Question","name":"Ποιος απαντά στις ερωτήσεις μου και πόσο γρήγορα;","acceptedAnswer":{"@type":"Answer","text":"Στο Core, η ομάδα μου κι εγώ δίνουμε μία απάντηση ανά γενική ερώτηση. Τις περισσότερες τις αναλαμβάνουν οι ειδικοί της ομάδας μου. Στο Elite συνεχίζεις τη συζήτηση ιδιωτικά μαζί μου. Συνήθως παίρνεις απάντηση μέσα σε 24 ώρες και το αργότερο σε επτά ημερολογιακές ημέρες."}},
-        {"@type":"Question","name":"Μπορώ να συζητήσω μαζί σου τις κινήσεις μου ή το χαρτοφυλάκιό μου;","acceptedAnswer":{"@type":"Answer","text":"Ναι, στο Elite. Μπορούμε να δούμε μαζί το χαρτοφυλάκιό σου και να συζητήσουμε κινδύνους που ίσως σου ξέφυγαν. Για παράδειγμα, πόσο εξαρτάσαι από μία εταιρεία; Δεν θα σου πω τι να αγοράσεις, να κρατήσεις ή να πουλήσεις. Αφαίρεσε τα προσωπικά στοιχεία πριν το μοιραστείς. Δέχομαι έως 10 μέλη."}},
+        {"@type":"Question","name":"Μπορώ να συζητήσω μαζί σου τις κινήσεις μου ή το χαρτοφυλάκιό μου;","acceptedAnswer":{"@type":"Answer","text":"Ναι. Δέχομαι έως 10 μέλη στο Elite για να μπορώ να συζητάω μαζί σου ιδιωτικά κάθε απορία. Μπορούμε, για παράδειγμα, να δούμε πόσο εξαρτάται το χαρτοφυλάκιό σου από μία εταιρεία. Δεν θα σου πω τι να αγοράσεις, να κρατήσεις ή να πουλήσεις. Αφαίρεσε τα προσωπικά σου στοιχεία πριν το μοιραστείς."}},
         {"@type":"Question","name":"Κρατάω την έκπτωση αν αυξηθεί η τιμή;","acceptedAnswer":{"@type":"Answer","text":"Ναι. Η μηνιαία τιμή του Core μένει σταθερή όσο συνεχίζεις τη συνδρομή σου, ακόμη κι αν αυξήσω τις τιμές. Το ίδιο ισχύει για το Elite. Αν ακυρώσεις και επιστρέψεις, ισχύει η τιμή της ημέρας που ξαναγράφτηκες, μαζί με τυχόν έκπτωση."}},
         {"@type":"Question","name":"Μπορώ να ακυρώσω όποτε θέλω;","acceptedAnswer":{"@type":"Answer","text":"Ναι. Ακύρωσε την ανανέωση στο Stripe Customer Portal ή στείλε μου αίτημα ακύρωσης με email ή στο Discord. Θα το διεκπεραιώσω μέσα σε 24 ώρες και θα σου επιστρέψω τυχόν χρέωση ανανέωσης που έγινε στο μεταξύ. Κρατάς την πρόσβαση μέχρι να λήξει η περίοδος που πλήρωσες."}},
         {"@type":"Question","name":"Ποια η διαφορά του Core από την εφάπαξ αγορά;","acceptedAnswer":{"@type":"Answer","text":"Με μία πληρωμή παίρνεις την έκδοση των μαθημάτων, των εργαλείων και των PDF που αγοράζεις. Βλέπεις τα βίντεο όσο λειτουργούν οι σύνδεσμοι στο YouTube. Δεν περιλαμβάνονται επόμενες εκδόσεις. Το Core είναι μηνιαία συνδρομή με 37 μαθήματα, Daily Gems, εβδομαδιαία live, κοινότητα και απαντήσεις στις ερωτήσεις σου."}},
@@ -107,11 +107,6 @@ window.SMTM = {
     otoStd:{297: "https://buy.stripe.com/3cIcN74A6bJc0O42gC5J602"},
     otoFull:{327:"https://buy.stripe.com/eVq4gB2rY28CaoE08u5J603"}
   },
-
-  /* --- REVIEWS ---
-     Set to true ONLY after you replace the placeholder reviews in the HTML
-     with real ones from real members. While false, the section stays hidden. */
-  showReviews: false,
 
   /* --- ELITE SEATS ---
      Manually maintained occupancy, 0 to 10. Update as seats fill. */
@@ -545,45 +540,6 @@ window.SMTM = {
   <div class="movie-foot"><b>Anestis</b><a class="btn btn--gold" href="#core-en">Join Core <span class="arr">→</span></a></div>
 </dialog>
 
-<!-- ============================================================================
-     REVIEWS: HIDDEN UNTIL YOU TURN THEM ON.
-     Replace every quote, name and line with real words from real members,
-     then set showReviews: true in the config at the top of this file.
-     ============================================================================ -->
-<section class="sec reviews" aria-label="From the members">
-  <div class="shell">
-    <div class="sec-head center">
-      <h2 class="h2">What people say<br>after they start.</h2>
-    </div>
-    <div class="rev-grid">
-        <article class="rev">
-          <div class="stars" aria-label="5/5"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div>
-          <p class="rev-q">[Paste a real member's words here.]</p>
-          <div class="rev-who">
-            <span class="rev-av">Χ</span>
-            <span><span class="rev-n">[Member name]</span><span class="rev-m">[City], Core member since [month]</span></span>
-          </div>
-        </article>
-        <article class="rev">
-          <div class="stars" aria-label="5/5"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div>
-          <p class="rev-q">[Second real quote.]</p>
-          <div class="rev-who">
-            <span class="rev-av">Χ</span>
-            <span><span class="rev-n">[Member name]</span><span class="rev-m">[City], Core member since [month]</span></span>
-          </div>
-        </article>
-        <article class="rev">
-          <div class="stars" aria-label="5/5"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div>
-          <p class="rev-q">[Third real quote.]</p>
-          <div class="rev-who">
-            <span class="rev-av">Χ</span>
-            <span><span class="rev-n">[Member name]</span><span class="rev-m">[City], Elite member since [month]</span></span>
-          </div>
-        </article>
-    </div>
-  </div>
-</section>
-
 <section class="sec pricing-sec" id="pricing-en" data-pricing-sec aria-labelledby="plans-en">
   <div class="shell plans">
     <h2 class="h2" id="plans-en">Choose how you want to learn.</h2>
@@ -671,7 +627,7 @@ window.SMTM = {
           <li>Access to advanced tools</li>
           <li>Private Q&amp;A with me, including follow-ups</li>
           <li>Monthly session on portfolio risk</li>
-          <li>Private chat for up to 10 members</li>
+          <li>I limit the private chat to 10 members so I can give you individual attention</li>
         </ul>
         <p class="plan-lock"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.75 10V7a5.25 5.25 0 0 1 10.5 0v3"/><rect x="4" y="10" width="16" height="12" rx="1.8"/><path d="M12 15v2.5"/></svg><span>Rate locked while you’re subscribed.</span></p>
         <a class="btn btn--gold check-elite" href="#" data-cta="elite">Check availability <span aria-hidden="true">→</span></a>
@@ -819,7 +775,7 @@ window.SMTM = {
         <details data-topic="advice"><summary>Will you tell me what to buy?</summary><div class="acc-wrap"><div class="faq-a">No. I’m not a licensed investment adviser. I’ll show you how I read a company’s accounts and explain my own trades. I won’t tell you what to buy, sell or hold, even in Elite.</div></div></details>
         <details data-topic="risk"><summary>Are any returns guaranteed?</summary><div class="acc-wrap"><div class="faq-a">No. If the share price falls, you can lose money even after collecting a dividend. <a href="./xrimatistirio.html">See how to calculate your profit on a €500 trade.</a></div></div></details>
         <details data-topic="support"><summary>Who answers my questions and how soon?</summary><div class="acc-wrap"><div class="faq-a">In Core, my team of experts and I answer general questions, one reply per question. My team handles most replies. In Elite, you can follow up with me privately. Expect a reply within 24 hours in most cases and within seven calendar days at the latest.</div></div></details>
-        <details data-topic="personal"><summary>Can I discuss my own trades or portfolio with you?</summary><div class="acc-wrap"><div class="faq-a">Yes, in Elite. We can look at your portfolio together and discuss risks you may have missed. For example, how much depends on a single company? I won’t tell you what to buy, hold or sell. Remove personal details before sharing. Elite is limited to 10 members.</div></div></details>
+        <details data-topic="personal"><summary>Can I discuss my own trades or portfolio with you?</summary><div class="acc-wrap"><div class="faq-a">Yes. I limit Elite to 10 members so I can take the time to answer your questions one-on-one. For example, we can look at how much of your portfolio depends on one company. I won’t tell you what to buy, hold or sell. Remove personal details before sharing.</div></div></details>
         <details data-topic="lock"><summary>Will I keep my discount if the price goes up?</summary><div class="acc-wrap"><div class="faq-a">Yes. Your monthly Core price stays fixed while your subscription stays active, even if I raise prices. The same rule applies to Elite. If you cancel and rejoin, you pay the rate available then, including any active discount.</div></div></details>
         <details data-topic="cancel"><summary>Can I cancel any time?</summary><div class="acc-wrap"><div class="faq-a">Yes. Cancel renewal in the <a href="https://billing.stripe.com/p/login/4gM9AVfeKaF840g3kG5J600" rel="noreferrer">Stripe Customer Portal</a> or send me a <!--email_off--><a href="mailto:info.showmethemoneygr@gmail.com">cancellation request</a><!--/email_off--> by email or on Discord. I’ll handle your request within 24 hours and refund any renewal charge made while you wait. You keep access through the period you paid for.</div></div></details>
         <details data-topic="plans"><summary>What is the difference between Core and the one-time option?</summary><div class="acc-wrap"><div class="faq-a">One payment covers your edition of the lessons, tools and PDFs. Videos are available while their YouTube links work. Future editions are excluded. Core is a monthly subscription with all 37 lessons, Daily Gems, weekly live sessions, community access and Q&amp;A.</div></div></details>
@@ -1313,45 +1269,6 @@ window.SMTM = {
   <div class="movie-foot"><b>Ανέστης</b><a class="btn btn--gold" href="#core-el">Πάρε το Core <span class="arr">→</span></a></div>
 </dialog>
 
-<!-- ============================================================================
-     REVIEWS: HIDDEN UNTIL YOU TURN THEM ON.
-     Replace every quote, name and line with real words from real members,
-     then set showReviews: true in the config at the top of this file.
-     ============================================================================ -->
-<section class="sec reviews" aria-label="Από τα μέλη">
-  <div class="shell">
-    <div class="sec-head center">
-      <h2 class="h2">Τι λένε όσοι<br>ξεκίνησαν.</h2>
-    </div>
-    <div class="rev-grid">
-        <article class="rev">
-          <div class="stars" aria-label="5/5"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div>
-          <p class="rev-q">[Βάλε εδώ τα πραγματικά λόγια ενός μέλους.]</p>
-          <div class="rev-who">
-            <span class="rev-av">Χ</span>
-            <span><span class="rev-n">[Όνομα μέλους]</span><span class="rev-m">[Πόλη], μέλος Core από [μήνας]</span></span>
-          </div>
-        </article>
-        <article class="rev">
-          <div class="stars" aria-label="5/5"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div>
-          <p class="rev-q">[Δεύτερο πραγματικό σχόλιο.]</p>
-          <div class="rev-who">
-            <span class="rev-av">Χ</span>
-            <span><span class="rev-n">[Όνομα μέλους]</span><span class="rev-m">[Πόλη], μέλος Core από [μήνας]</span></span>
-          </div>
-        </article>
-        <article class="rev">
-          <div class="stars" aria-label="5/5"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div>
-          <p class="rev-q">[Τρίτο πραγματικό σχόλιο.]</p>
-          <div class="rev-who">
-            <span class="rev-av">Χ</span>
-            <span><span class="rev-n">[Όνομα μέλους]</span><span class="rev-m">[Πόλη], μέλος Elite από [μήνας]</span></span>
-          </div>
-        </article>
-    </div>
-  </div>
-</section>
-
 <section class="sec pricing-sec" id="pricing-el" data-pricing-sec aria-labelledby="plans-el">
   <div class="shell plans">
     <h2 class="h2" id="plans-el">Πώς θέλεις να μάθεις;</h2>
@@ -1439,7 +1356,7 @@ window.SMTM = {
           <li>Πρόσβαση στα προηγμένα εργαλεία</li>
           <li>Ιδιωτική συζήτηση και ερωτήσεις μαζί μου</li>
           <li>Μηνιαία ανάλυση ρίσκου χαρτοφυλακίου</li>
-          <li>Ιδιωτικό κανάλι για έως 10 μέλη</li>
+          <li>Ιδιωτικό κανάλι με έως 10 μέλη, ώστε να έχω χρόνο για τον καθένα σας</li>
         </ul>
         <p class="plan-lock"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.75 10V7a5.25 5.25 0 0 1 10.5 0v3"/><rect x="4" y="10" width="16" height="12" rx="1.8"/><path d="M12 15v2.5"/></svg><span>Ίδια τιμή όσο μένεις μέλος.</span></p>
         <a class="btn btn--gold check-elite" href="#" data-cta="elite">Έλεγξε τη διαθεσιμότητα <span aria-hidden="true">→</span></a>
@@ -1587,7 +1504,7 @@ window.SMTM = {
         <details data-topic="advice"><summary>Θα μου λες τι να αγοράσω;</summary><div class="acc-wrap"><div class="faq-a">Όχι. Δεν είμαι αδειοδοτημένος επενδυτικός σύμβουλος. Σου δείχνω πώς διαβάζω έναν ισολογισμό και εξηγώ τις δικές μου κινήσεις. Ούτε στο Elite θα σου πω τι να αγοράσεις, να πουλήσεις ή να κρατήσεις.</div></div></details>
         <details data-topic="risk"><summary>Υπάρχουν εγγυημένα κέρδη;</summary><div class="acc-wrap"><div class="faq-a">Όχι. Αν πέσει η τιμή μιας μετοχής, μπορεί να χάσεις χρήματα ακόμη κι αν πάρεις μέρισμα. <a href="./xrimatistirio.html">Δες πώς υπολογίζεται το κέρδος σε μια αγορά €500.</a></div></div></details>
         <details data-topic="support"><summary>Ποιος απαντά στις ερωτήσεις μου και πόσο γρήγορα;</summary><div class="acc-wrap"><div class="faq-a">Στο Core, η ομάδα μου κι εγώ δίνουμε μία απάντηση ανά γενική ερώτηση. Τις περισσότερες τις αναλαμβάνουν οι ειδικοί της ομάδας μου. Στο Elite συνεχίζεις τη συζήτηση ιδιωτικά μαζί μου. Συνήθως παίρνεις απάντηση μέσα σε 24 ώρες και το αργότερο σε επτά ημερολογιακές ημέρες.</div></div></details>
-        <details data-topic="personal"><summary>Μπορώ να συζητήσω μαζί σου τις κινήσεις μου ή το χαρτοφυλάκιό μου;</summary><div class="acc-wrap"><div class="faq-a">Ναι, στο Elite. Μπορούμε να δούμε μαζί το χαρτοφυλάκιό σου και να συζητήσουμε κινδύνους που ίσως σου ξέφυγαν. Για παράδειγμα, πόσο εξαρτάσαι από μία εταιρεία; Δεν θα σου πω τι να αγοράσεις, να κρατήσεις ή να πουλήσεις. Αφαίρεσε τα προσωπικά στοιχεία πριν το μοιραστείς. Δέχομαι έως 10 μέλη.</div></div></details>
+        <details data-topic="personal"><summary>Μπορώ να συζητήσω μαζί σου τις κινήσεις μου ή το χαρτοφυλάκιό μου;</summary><div class="acc-wrap"><div class="faq-a">Ναι. Δέχομαι έως 10 μέλη στο Elite για να μπορώ να συζητάω μαζί σου ιδιωτικά κάθε απορία. Μπορούμε, για παράδειγμα, να δούμε πόσο εξαρτάται το χαρτοφυλάκιό σου από μία εταιρεία. Δεν θα σου πω τι να αγοράσεις, να κρατήσεις ή να πουλήσεις. Αφαίρεσε τα προσωπικά σου στοιχεία πριν το μοιραστείς.</div></div></details>
         <details data-topic="lock"><summary>Κρατάω την έκπτωση αν αυξηθεί η τιμή;</summary><div class="acc-wrap"><div class="faq-a">Ναι. Η μηνιαία τιμή του Core μένει σταθερή όσο συνεχίζεις τη συνδρομή σου, ακόμη κι αν αυξήσω τις τιμές. Το ίδιο ισχύει για το Elite. Αν ακυρώσεις και επιστρέψεις, ισχύει η τιμή της ημέρας που ξαναγράφτηκες, μαζί με τυχόν έκπτωση.</div></div></details>
         <details data-topic="cancel"><summary>Μπορώ να ακυρώσω όποτε θέλω;</summary><div class="acc-wrap"><div class="faq-a">Ναι. Ακύρωσε την ανανέωση στο <a href="https://billing.stripe.com/p/login/4gM9AVfeKaF840g3kG5J600" rel="noreferrer">Stripe Customer Portal</a> ή στείλε μου <!--email_off--><a href="mailto:info.showmethemoneygr@gmail.com">αίτημα ακύρωσης</a><!--/email_off--> με email ή στο Discord. Θα το διεκπεραιώσω μέσα σε 24 ώρες και θα σου επιστρέψω τυχόν χρέωση ανανέωσης που έγινε στο μεταξύ. Κρατάς την πρόσβαση μέχρι να λήξει η περίοδος που πλήρωσες.</div></div></details>
         <details data-topic="plans"><summary>Ποια η διαφορά του Core από την εφάπαξ αγορά;</summary><div class="acc-wrap"><div class="faq-a">Με μία πληρωμή παίρνεις την έκδοση των μαθημάτων, των εργαλείων και των PDF που αγοράζεις. Βλέπεις τα βίντεο όσο λειτουργούν οι σύνδεσμοι στο YouTube. Δεν περιλαμβάνονται επόμενες εκδόσεις. Το Core είναι μηνιαία συνδρομή με 37 μαθήματα, Daily Gems, εβδομαδιαία live, κοινότητα και απαντήσεις στις ερωτήσεις σου.</div></div></details>
@@ -1660,7 +1577,7 @@ window.SMTM = {
 </div>
 
 </div><!-- /lang-el -->
-<script src="./assets/home.js?v=90a895833bdc"></script>
+<script src="./assets/home.js?v=47c9efb4c745"></script>
 <script src="./assets/nav.js?v=02b4dbd057f6"></script>
 <script src="./assets/guidance.js?v=2b71e81aca7c"></script>
 <script src="./assets/captions.js?v=ff2fc0fea13c"></script>

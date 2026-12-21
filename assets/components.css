@@ -34,20 +34,6 @@
 .race-verdict{margin-top:1.45rem;padding-top:1.2rem;border-top:1px solid var(--hair);text-align:center;font-size:clamp(.98rem,1.6vw,1.12rem);color:var(--dim);line-height:1.6}
 .race-verdict b{color:var(--gold);font-variant-numeric:tabular-nums}
 
-/* reviews */
-.reviews{display:none}
-body.reviews-on .reviews{display:block}
-.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
-@media(max-width:980px){.rev-grid{grid-template-columns:1fr;max-width:560px;margin-inline:auto}}
-.rev{padding:1rem 0;display:flex;flex-direction:column}
-.stars{display:flex;gap:3px;margin-bottom:1.1rem}
-.stars svg{color:var(--gold)}
-.rev-q{font-size:.99rem;line-height:1.65;color:var(--bone);margin-bottom:1.5rem}
-.rev-who{display:flex;align-items:center;gap:.8rem;margin-top:auto;padding-top:1.1rem;border-top:1px solid var(--hair)}
-.rev-av{font-family:var(--disp);font-weight:650;font-size:1rem;color:var(--gold-lt)}
-.rev-n{font-weight:600;font-size:.92rem;line-height:1.3}
-.rev-m{font-size:.92rem;color:var(--dimmer);margin-top:.25rem}
-
 /* faq: smooth accordion matching modules */
 .acc-wrap{overflow:hidden}
 .faq{border-top:1px solid var(--hair)}

@@ -1,6 +1,4 @@
 (function(){
-  if(window.SMTM&&SMTM.showReviews)document.body.classList.add('reviews-on');
-
   const mail=SMTM.contactEmail;
   const plans={core:'Core', elite:'Elite', otoStd:'Standard Access', otoFull:'Full Access'};
   const checkoutButtons=[...document.querySelectorAll('.plan [data-cta]')];
