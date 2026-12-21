@@ -136,7 +136,7 @@
     }
     document.body.classList.remove('en','el');document.body.classList.add(l);
     document.documentElement.lang=l==='el'?'el':'en';
-    document.title=l==='el'?greekTitle:'The road towards €10,000 a month. | ShowMeTheMoney.gr';
+    document.title=l==='el'?greekTitle:'Greek stock market lessons for beginners | ShowMeTheMoney.gr';
     try{sessionStorage.setItem('smtm-lang',l)}catch(e){}
     document.dispatchEvent(new Event('languagechange'));
     if(scroll){

@@ -1,28 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://showmethemoney.gr/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://showmethemoney.gr/tools.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://showmethemoney.gr/letter.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://showmethemoney.gr/terms.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://showmethemoney.gr/privacy.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
+  <url><loc>https://showmethemoney.gr/</loc></url>
+  <url><loc>https://showmethemoney.gr/xrimatistirio.html</loc></url>
+  <url><loc>https://showmethemoney.gr/letter.html</loc></url>
+  <url><loc>https://showmethemoney.gr/tools.html</loc></url>
 </urlset>

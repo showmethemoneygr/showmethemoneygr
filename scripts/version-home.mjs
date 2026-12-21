@@ -19,6 +19,6 @@ function refresh(name, pattern) {
 // Hash the lazy player before hashing its entry module in both pages.
 refresh('assets/room-player.js', /(from ')(\.\/drive\.js)(?:\?v=[\da-f]+)?(?=')/g);
 refresh('assets/vibe.js', /(import\(')(\.\/room-player\.js)(?:\?v=[\da-f]+)?(?=')/g);
-for (const page of ['index.html','vibe.html','thankyou.html']) {
+for (const page of ['index.html','vibe.html','thankyou.html','xrimatistirio.html']) {
   refresh(page, /((?:href|src)=")(\.\/assets\/[\w-]+\.(?:js|css|mp4))(?:\?v=[\da-f]+)?(?=")/g);
 }

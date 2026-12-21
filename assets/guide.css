@@ -1,0 +1,38 @@
+.guide{background:#f6f9fd;color:#132741}
+.guide-cover{
+  background:linear-gradient(90deg,var(--ink) 32%,#03122fe6 50%,transparent 78%),url(seasons/athens.webp) right 60%/auto 125% no-repeat var(--ink);
+  padding:clamp(42px,5vw,88px) max(6%,(100% - 1240px)/2);color:var(--bone)
+}
+.guide-cover h1{max-width:min(62%,23ch);text-wrap:balance}
+.guide-cover p{max-width:min(56%,57ch);margin-top:22px;color:var(--dim);font-size:clamp(1.08rem,1.45vw,1.3rem);line-height:1.57;text-wrap:pretty}
+.reading{width:min(88%,720px);margin:0 auto;padding-bottom:70px;font-size:clamp(1.05rem,1.4vw,1.2rem);line-height:1.7}
+.reading h2{margin:2em 0 .65em;text-wrap:balance}
+.reading li{margin-block:1em}
+.reading ol{padding-left:1.35em}
+.reading li::marker{color:#11529c;font-weight:600}
+.reading a:not(.btn){color:#104f92;text-decoration:underline;text-underline-offset:3px}
+.reading a:not(.btn):hover{color:#08284d}
+.reading aside{margin:32px auto 20px;font-size:1rem;color:#425470}
+.reading dl{font-variant-numeric:tabular-nums;font-size:1rem;margin:20px 0}
+.reading dl div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;line-height:1.5}
+.reading dd{font-weight:600;text-align:right}
+.dates div{border-bottom:1px solid #ccd7e6}
+.trade{background:var(--ink-2);color:var(--bone);padding:clamp(22px,4vw,44px);margin:36px max(-44px,-5vw)}
+.trade h3{font-size:clamp(1.35rem,2.25vw,1.8rem);line-height:1.25;text-wrap:balance;margin-bottom:12px}
+.trade p{color:var(--dim);font-size:1.04rem;line-height:1.6}
+.trade small{font-size:.93rem;display:block;color:var(--dimmer);margin-top:10px}
+.trade label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:22px;line-height:1.35;font-weight:600}
+.trade label span{color:var(--gold);font-size:1.35rem;white-space:nowrap}
+.trade input{display:block;width:100%;height:44px;cursor:pointer;accent-color:var(--gold)}
+.trade dl{margin-top:0}
+.trade dl div:last-child{margin-top:8px;padding-top:16px;border-top:1px solid var(--hair);font-size:1.15rem;font-weight:600;color:var(--gold-lt)}
+.trade dd{white-space:nowrap}
+@media(max-width:780px){
+ .guide-cover{padding-block:34px 100px;background:linear-gradient(var(--ink) 20%,#03122fee 62%,#03122fba 74%,transparent 94%),url(seasons/athens.webp) right bottom/auto 78% no-repeat var(--ink)}
+ .guide-cover h1{font-size:clamp(1.95rem,7.45vw,3rem);max-width:21ch}
+ .guide-cover p{max-width:52ch;font-size:1rem;color:var(--bone);text-shadow:0 1px 4px var(--ink)}
+ .trade{margin-inline:calc(-6vw);padding-inline:6vw}
+ .guide .brand-txt{font-size:clamp(.88rem,4vw,1rem)}
+ .guide .brand{gap:6px}
+ .dates div{flex-wrap:wrap;row-gap:0}
+}
