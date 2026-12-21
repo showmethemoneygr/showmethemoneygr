@@ -11,10 +11,64 @@
     }
   });
 
+  const opensAt = Date.parse(SMTM.paidOpensAt);
+  const timers = [];
+  let waiting = Date.now() < opensAt;
+  let latestOffer;
+
+  function addCountdown(button) {
+    const greek = button.closest('.lang').lang === 'el';
+    const date = new Intl.DateTimeFormat(greek ? 'el-GR' : 'en-GB', {
+      day:'numeric', month:'long', timeZone:'Europe/Athens'
+    }).format(opensAt);
+    const labels = greek ? ['Ημέρες','Ώρες','Λεπτά','Δευτ.'] : ['Days','Hours','Minutes','Seconds'];
+    const timer = document.createElement('div');
+    timer.className = 'launch-clock';
+    timer.tabIndex = -1;
+    timer.innerHTML = `
+      <time datetime="${SMTM.paidOpensAt}">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>
+        </svg>
+        ${greek ? 'Ανοίγει στις ' : 'Opens on '}${date}
+      </time>
+      <div role="timer">${labels.map(label => '<span><b></b>'+label+'</span>').join('')}</div>`;
+    button.before(timer);
+    timers.push({timer,button,digits:timer.querySelectorAll('b')});
+  }
+
+  // One deadline for every plan, language and visitor, including tabs left open.
+  let tick;
+  function updateLaunch() {
+    clearTimeout(tick);
+    const remaining = opensAt - Date.now();
+    if (remaining <= 0) {
+      waiting = false;
+      document.removeEventListener('visibilitychange', updateLaunch);
+      window.removeEventListener('pageshow', updateLaunch);
+      applyOffer(latestOffer);
+      for (const {timer,button} of timers) {
+        if (document.activeElement === timer) button.focus({preventScroll:true});
+        timer.remove();
+      }
+      timers.length = 0;
+      return;
+    }
+    const s = Math.ceil(remaining / 1000);
+    const units = [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60];
+    timers.forEach(({digits}) => digits.forEach((digit,i) => {
+      const value = String(units[i]).padStart(2,'0');
+      if (digit.textContent !== value) digit.textContent = value;
+    }));
+    tick = setTimeout(updateLaunch, remaining % 1000 || 1000);
+  }
+
   function setCheckouts(prices){
     document.querySelectorAll('.seat-modal[open]').forEach(modal=>modal.close());
     checkoutButtons.forEach(button=>{
       if(button.dataset.cta==='free')return;
+      if (waiting) return;
+      button.hidden=false;
       const plan=button.closest('.plan');
       const key=plan.querySelector('[data-price]').dataset.price;
       const amount=prices[key];
@@ -28,6 +82,7 @@
       if(!note.dataset.label)note.dataset.label=note.textContent;
       note.textContent=url?note.dataset.label:(el?'Ζήτησε σύνδεσμο πληρωμής με email.':'Request a payment link by email.');
       if(key==='elite'){
+        button.href='#';
         button.dataset.destination=destination;
         return;
       }
@@ -39,7 +94,7 @@
   }
   document.querySelectorAll('[data-mailto]').forEach(function(a){if(mail)a.href='mailto:'+mail});
 
-  Campaigns.watch(function(offer) {
+  function applyOffer(offer) {
     const regular={core:89,elite:299,otoStd:497,otoFull:597};
     const current=offer.sale ? {core:49,elite:199,otoStd:297,otoFull:327} : regular;
     setCheckouts(current);
@@ -74,10 +129,26 @@
       if(!tier)return;
       item.price=String(tier);
       const available=SMTM.checkout[key][tier]&&(key!=='elite'||SMTM.seatsTaken<10);
+      if (waiting) {
+        item.availability = 'https://schema.org/OutOfStock';
+        item.availabilityStarts = SMTM.paidOpensAt;
+        return;
+      }
+      delete item.availabilityStarts;
       item.availability='https://schema.org/'+(available?'InStock':'OutOfStock');
     });
     json.textContent=JSON.stringify(schema);
+  }
+  Campaigns.watch(offer => {
+    latestOffer = offer;
+    applyOffer(offer);
   });
+  if (waiting) {
+    checkoutButtons.filter(button => button.dataset.cta !== 'free').forEach(addCountdown);
+    document.addEventListener('visibilitychange', updateLaunch);
+    window.addEventListener('pageshow', updateLaunch);
+    updateLaunch();
+  }
 
   /* Both one-time plans share the same preview within each language. */
   document.querySelectorAll('.cinema').forEach(dialog=>{
@@ -454,6 +525,7 @@
     modal.onclose=()=>clearTimeout(timer);
     btn.onclick=e=>{
       e.preventDefault();
+      if (waiting) return;
       spin.hidden=false;link.hidden=true;
       status.textContent=el?'Έλεγχος διαθεσιμότητας…':'Checking availability…';
       modal.showModal();

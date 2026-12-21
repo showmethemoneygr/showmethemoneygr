@@ -222,7 +222,7 @@
     e.preventDefault();
     const scope = link.closest('.lang');
     scope.querySelector('[data-tier="full"]').click();
-    const checkout = scope.querySelector('.plan--full [data-cta]');
+    const checkout = scope.querySelector('.plan--full :is(.launch-clock,[data-cta]:not([hidden]))');
     const price = scope.querySelector('.plan--full .price-line');
     checkout.focus({preventScroll:true});
     const top = price.getBoundingClientRect().top;
