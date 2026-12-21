@@ -24,7 +24,22 @@ test('Live checkout links are unique, keyed by euro amount, and free access stay
     }
   }
   for (const page of [home, read('terms.html'), read('privacy.html'), read('thankyou.html')])
-    assert.doesNotMatch(page, /lemon\s?squeezy|test checkout|checkout is in test mode|δοκιμαστικές/i);
+    assert.doesNotMatch(page, /onelink|lemon\s?squeezy|test checkout|checkout is in test mode|δοκιμαστικές/i);
+});
+
+test('Subscription links go directly to the same live Stripe login in both languages', () => {
+  const destinations = new Set();
+  for (const [file, count] of [['index.html', 4], ['thankyou.html', 2], ['terms.html', 2]]) {
+    const page = read(file);
+    const links = [...page.matchAll(/<a href="([^"]+)"[^>]*>(Manage subscription|Διαχείριση συνδρομής|Stripe Customer Portal)<\/a>/g)];
+    assert.equal(links.length, count, file);
+    for (const [,url] of links) {
+      assert.match(url, /^https:\/\/billing\.stripe\.com\/p\/login\/[A-Za-z0-9]+$/);
+      destinations.add(url);
+    }
+    assert.doesNotMatch(page, /terms\.html#cancel-/);
+  }
+  assert.equal(destinations.size, 1);
 });
 
 test('All paid plans link to billing, withdrawal and privacy in both languages', () => {
@@ -47,7 +62,7 @@ test('Greek FAQ answers match the public structured data', () => {
   assert.equal(faq.length,answers.length/2);
   for (const q of faq) {
     const visible = answers.find(([,title]) => title===q.name);
-    assert.equal(visible?.[2].replace(/<\/?a\b[^>]*>/g, '').replaceAll('&amp;', '&'), q.acceptedAnswer.text);
+    assert.equal(visible?.[2].replace(/<!--\/?email_off-->/g, '').replace(/<\/?a\b[^>]*>/g, '').replaceAll('&amp;', '&'), q.acceptedAnswer.text);
   }
 });
 
