@@ -22,3 +22,8 @@ refresh('assets/vibe.js', /(import\(')(\.\/room-player\.js)(?:\?v=[\da-f]+)?(?='
 for (const page of ['index.html','vibe.html','thankyou.html','xrimatistirio.html']) {
   refresh(page, /((?:href|src)=")(\.\/assets\/[\w-]+\.(?:js|css|mp4))(?:\?v=[\da-f]+)?(?=")/g);
 }
+
+// Give link previews a fresh image URL whenever the shared artwork changes.
+for (const page of ['index.html','xrimatistirio.html']) {
+  refresh(page, /("https:\/\/showmethemoney\.gr\/)(og\.jpg)(?:\?v=[\da-f]+)?(?=")/g);
+}

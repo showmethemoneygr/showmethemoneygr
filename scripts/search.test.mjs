@@ -39,3 +39,21 @@ test('The public Greek investing guide and its sources are available before scri
   }
   assert.doesNotMatch(read('index.html'), /schema\.org\/OutOfStock/);
 });
+
+test('Course and guide previews use the current artwork and the right page URL', () => {
+  for (const file of ['index.html','xrimatistirio.html']) {
+    const page = read(file);
+    const meta = key => page.match(new RegExp('<meta (?:name|property)="'+key+'" content="([^"]+)"'))?.[1];
+    assert.equal(meta('og:url'),origin+(file==='index.html' ? '' : file));
+    assert.match(meta('og:image'), /^https:\/\/showmethemoney\.gr\/og\.jpg\?v=[a-f0-9]{12}$/);
+    assert.equal(meta('twitter:card'),'summary_large_image');
+    for (const field of ['title','description','image','image:alt']) {
+      assert.ok(meta('og:'+field));
+      assert.equal(meta('twitter:'+field),meta('og:'+field));
+    }
+    if (file==='index.html') {
+      const [modules, lessons] = page.match(/class="mods-meta">(\d+) modules, (\d+) lessons/).slice(1);
+      assert.ok(meta('og:description').includes(lessons+' μαθήματα σε '+modules+' ενότητες'));
+    }
+  }
+});
