@@ -29,3 +29,4 @@ for (const page of [...searchPages,'vibe.html','thankyou.html']) {
 for (const page of searchPages) {
   refresh(page, /("https:\/\/showmethemoney\.gr\/)(og\.jpg|assets\/vault\.mp4)(?:\?v=[\da-f]+)?(?=")/g);
 }
+refresh('sitemap.xml', /(<video:content_loc>https:\/\/showmethemoney\.gr\/)(assets\/vault\.mp4)(?:\?v=[\da-f]+)?(?=<)/g);

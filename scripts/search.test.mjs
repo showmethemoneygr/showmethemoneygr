@@ -127,3 +127,15 @@ test('The public watch pages describe the actual preview, chapter links and subt
     }
   }
 });
+
+test('The video sitemap matches the Greek watch page and its source file', () => {
+  const video = entities(read('ogkos-synallagon.html'))[0];
+  const entry = read('sitemap.xml').split('<url>').find(row=>row.includes('<video:video>'));
+  assert.ok(entry.includes('<loc>'+video.mainEntityOfPage+'</loc>'));
+  for (const [key,value] of Object.entries({
+    title:video.name, description:video.description, thumbnail_loc:video.thumbnailUrl,
+    content_loc:video.contentUrl, publication_date:video.uploadDate, duration:131
+  })) {
+    assert.ok(entry.includes('<video:'+key+'>'+value+'</video:'+key+'>'), key);
+  }
+});
