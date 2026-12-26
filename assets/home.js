@@ -550,9 +550,9 @@
     var race=scope.querySelector('.race');
     if(race){
       var S=race.querySelector('.race-slider'),T=RACE_STR[lang];
-      var START=10000,INF=1.03,GROW=1.07,RENT=800,MAX=40;
+      var START=10000,INF=1.03,GROW=1.15,RENT=800,MAX=40;
       var el=function(c){return race.querySelector('.'+c)};
-      // A stack represents ten months. Keep partial coins proportional.
+      // Ten coins per stack. Keep partial coins proportional.
       function makeStacks(container) {
         const stacks = Array.from({length: MAX / 10}, function() {
           const stack = document.createElement('span');
@@ -597,7 +597,9 @@
         el('inv-gain').textContent='+'+euros(investedReal-START);
         el('cash-months').textContent=tenths.format(START/rent);
         el('inv-months').textContent=tenths.format(invNom/rent);
-        const unit=Math.max(1, START*Math.pow(GROW/INF,30)/(RENT*MAX));
+        // One coin per month until the larger balance needs more than 40 coins.
+        // Rescale both sides together to preserve the ratio at the selected year.
+        const unit=Math.max(1, invNom/(rent*MAX));
         displayCash(START / rent / unit);
         displayInvested(invNom / rent / unit);
         // Both portfolios pay the same future rent. Comparing a nominal
@@ -615,7 +617,7 @@
       S.addEventListener('pointerdown',stop);
       S.addEventListener('input',e=>{if(e.isTrusted||+S.value)stop();render()});
       const note=document.createElement('small');
-      note.textContent=lang==='el'?'Υποθετική απόδοση 7% με ετήσιο ανατοκισμό και πληθωρισμό 3%. Υπάρχει κίνδυνος απώλειας.':'Illustration with 7% compounded annually and 3% inflation. Losses are possible.';
+      note.textContent=lang==='el'?'Υποθετική απόδοση 15% με ετήσιο ανατοκισμό και πληθωρισμό 3%. Υπάρχει κίνδυνος απώλειας.':'Illustration with 15% compounded annually and 3% inflation. Losses are possible.';
       race.append(note);
       render();
     }
