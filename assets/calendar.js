@@ -56,10 +56,21 @@ const Campaigns = (() => {
       heroEn: en ? en + ': up to 45% off' : ''
     };
   }
+  // Start fetching the hero in the head, before the rest of the page is parsed.
+  // Only development hosts can preview a different campaign.
+  const live = /(^|\.)showmethemoney\.gr$/i.test(location.hostname);
+  const preview = live ? null : new URLSearchParams(location.search).get('promo');
+  const first = get(new Date(), preview);
+  const detail = first.art === 'christmas' && matchMedia('(min-width:901px)').matches;
+  const preload = document.createElement('link');
+  preload.rel = 'preload';
+  preload.as = 'image';
+  preload.fetchPriority = 'high';
+  preload.href = new URL((detail ? 'christmas-detail' : first.art) + '.webp', artDir).href;
+  document.head.append(preload);
+  if ('IntersectionObserver' in window) document.documentElement.classList.add('defer-art');
+
   function watch(paint) {
-    // Campaign previews must not change the price shown on the public site.
-    const live = /(^|\.)showmethemoney\.gr$/i.test(location.hostname);
-    const preview = live ? null : new URLSearchParams(location.search).get('promo');
     let current;
     function refresh() {
       const next = get(new Date(), preview);

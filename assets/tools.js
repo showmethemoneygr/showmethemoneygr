@@ -130,7 +130,7 @@ async function render(navigate=false,reveal=false){
   if(!active){
     directory.hidden=false;
     workbench.hidden=true;
-    document.title=t('Εργαλεία ΧΑ','ATHEX Tools')+' | ShowMeTheMoney.gr';
+    document.title=t('Εργαλεία ΧΑ για προμήθειες, μερίσματα και μετοχές','ATHEX tools for fees, dividends and stock research')+' | ShowMeTheMoney.gr';
     if(link){
       if(!dialog.open){resetDialog();dialog.showModal();}
       return;

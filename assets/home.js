@@ -124,7 +124,7 @@
     var schema=JSON.parse(json.textContent);
     var course=schema['@graph'].find(item=>item['@type']==='Course');
     course.offers.forEach(function(item){
-      const key=item.name.toLowerCase();
+      const key=Object.keys(plans).find(key=>plans[key]===item.name);
       const tier=current[key];
       if(!tier)return;
       item.price=String(tier);

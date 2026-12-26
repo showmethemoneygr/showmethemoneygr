@@ -41,7 +41,7 @@ test('The public Greek investing guide and its sources are available before scri
 });
 
 test('Course and guide previews use the current artwork and the right page URL', () => {
-  for (const file of ['index.html','xrimatistirio.html']) {
+  for (const file of ['index.html','xrimatistirio.html','letter.html','tools.html','course.html','mathimata.html']) {
     const page = read(file);
     const meta = key => page.match(new RegExp('<meta (?:name|property)="'+key+'" content="([^"]+)"'))?.[1];
     assert.equal(meta('og:url'),origin+(file==='index.html' ? '' : file));
@@ -54,6 +54,76 @@ test('Course and guide previews use the current artwork and the right page URL',
     if (file==='index.html') {
       const [modules, lessons] = page.match(/class="mods-meta">(\d+) modules, (\d+) lessons/).slice(1);
       assert.ok(meta('og:description').includes(lessons+' μαθήματα σε '+modules+' ενότητες'));
+    }
+  }
+});
+
+function entities(page) {
+  return Array.from(page.matchAll(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/g), m => JSON.parse(m[1]));
+}
+
+test('Every sitemap entry is reachable through public links without JavaScript', () => {
+  const seen = new Set([origin]);
+  for (const url of seen) {
+    const html = read(url.slice(origin.length) || 'index.html');
+    assert.ok(entities(html).length, url);
+    for (const [, href] of html.matchAll(/<a\s[^>]*?href="(\.\/[^"]*)"/g)) {
+      const target = new URL(href,url);
+      if (locations.includes(target.href)) seen.add(target.href);
+    }
+  }
+  assert.deepEqual(seen,new Set(locations));
+});
+
+test('Greek and English course pages have reciprocal language links and match the actual modules', () => {
+  const home = read('index.html');
+  const curriculum = entities(home)[0]['@graph'].find(item => item['@type']==='Course');
+  assert.deepEqual(curriculum.offers.map(offer=>offer.name),['Free','Core','Elite','Standard Access','Full Access']);
+  for (const [lang,outline,lesson] of [
+    ['el','mathimata.html','ogkos-synallagon.html'], ['en','course.html','trading-volume.html']
+  ]) {
+    for (const [file,el,en] of [[outline,'mathimata.html','course.html'],[lesson,'ogkos-synallagon.html','trading-volume.html']]) {
+      const page = read(file);
+      assert.ok(page.includes('<html lang="'+lang+'">'));
+      for (const [code,alternate] of Object.entries({el,en,'x-default':el})) {
+        assert.ok(page.includes('hreflang="'+code+'" href="'+origin+alternate+'"'));
+      }
+    }
+    assert.ok(home.includes('href="./'+outline+'"'));
+    const page = read(outline);
+    assert.ok(page.includes('href="./'+lesson+'"'));
+    const course = entities(page)[0].mainEntity;
+    assert.equal(course['@id'],curriculum['@id']);
+    const deck = home.split('id="lessons-'+lang+'"')[1].split('</section>')[0];
+    const names = [...deck.matchAll(/class="face front">[\s\S]*?<h4>(.*?)<\/h4>/g)].map(m=>m[1].replaceAll('&amp;','&'));
+    assert.equal(names.length,8);
+    assert.deepEqual(course.hasPart.map(part=>part.name),names);
+    for (const [index,part] of course.hasPart.entries()) {
+      assert.equal(part.url,origin+outline+'#module-'+(index+1));
+      assert.ok(page.includes('id="module-'+(index+1)+'"'));
+    }
+  }
+});
+
+test('The public watch pages describe the actual preview, chapter links and subtitles', () => {
+  for (const file of ['ogkos-synallagon.html','trading-volume.html']) {
+    const page = read(file);
+    const video = entities(page)[0];
+    assert.equal(video['@type'],'VideoObject');
+    assert.equal(video.mainEntityOfPage,origin+file);
+    assert.equal(video.name,page.match(/<h1[^>]*>(.*?)<\/h1>/)[1]);
+    assert.equal(video.contentUrl,origin+page.match(/<video [^>]*src="\.\/([^"]+)"/)[1]);
+    assert.equal(video.thumbnailUrl,origin+page.match(/poster="\.\/([^"]+)"/)[1]);
+    assert.equal(video.isAccessibleForFree,true);
+    for (const lang of video.subtitleLanguage) {
+      assert.ok(page.includes('srclang="'+lang+'" src="./assets/vault-'+lang+'.vtt"'));
+      assert.match(read('assets/vault-'+lang+'.vtt'),/^WEBVTT/);
+    }
+    for (const [index,clip] of video.hasPart.entries()) {
+      assert.equal(clip.url,origin+file+'?t='+clip.startOffset);
+      assert.ok(page.includes('href="?t='+clip.startOffset+'"'));
+      assert.ok(page.includes('</span>'+clip.name+'</a>'));
+      assert.equal(clip.endOffset,video.hasPart[index+1]?.startOffset ?? 131);
     }
   }
 });

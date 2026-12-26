@@ -131,9 +131,18 @@
     }
   }
   if ('IntersectionObserver' in window) {
+    const art = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('nearby');
+        art.unobserve(entry.target);
+      }
+    }, {rootMargin:'1000px 0px'});
+    document.querySelectorAll('.library,.final').forEach(section => art.observe(section));
     const approaching = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting)) return;
       approaching.disconnect();
+      document.querySelectorAll('[data-pricing-sec]').forEach(section => section.classList.add('nearby'));
       preparePasses();
     }, {rootMargin:'1500px 0px'});
     document.querySelectorAll('[data-pricing-sec]').forEach(section => approaching.observe(section));

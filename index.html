@@ -31,10 +31,10 @@
 <link rel="preload" href="./assets/fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./assets/fonts/commissioner-greek.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./assets/fonts/serif-display.ttf" as="font" type="font/ttf" crossorigin>
-<script src="./assets/calendar.js?v=478f07c28759"></script>
+<script src="./assets/calendar.js?v=a4a3ee9807e3"></script>
 <link rel="stylesheet" href="./assets/site.css?v=337de1bf64d9">
 <link rel="stylesheet" href="./assets/components.css?v=a75dc8edcc44">
-<link rel="stylesheet" href="./assets/home.css?v=4dce73bda766">
+<link rel="stylesheet" href="./assets/home.css?v=ea8b19cb23f0">
 <link rel="stylesheet" href="./assets/guidance.css?v=c576d630c5e9">
 <link rel="stylesheet" href="./assets/plans.css?v=a9ea23bd17cc">
 
@@ -63,6 +63,16 @@
       "publisher":{"@id":"https://showmethemoney.gr/#org"}
     },
     {
+      "@type":"WebPage",
+      "@id":"https://showmethemoney.gr/#home",
+      "url":"https://showmethemoney.gr/",
+      "name":"Μαθήματα χρηματιστηρίου για αρχάριους | ShowMeTheMoney.gr",
+      "inLanguage":["el","en"],
+      "isPartOf":{"@id":"https://showmethemoney.gr/#site"},
+      "mainEntity":{"@id":"https://showmethemoney.gr/#curriculum-el"},
+      "publisher":{"@id":"https://showmethemoney.gr/#org"}
+    },
+    {
       "@type":"Course",
       "@id":"https://showmethemoney.gr/#curriculum-el",
       "url":"https://showmethemoney.gr/",
@@ -70,6 +80,11 @@
       "description":"Εκπαιδευτικό πρόγραμμα 8 ενοτήτων και 44 μαθημάτων για επενδύσεις στο Χρηματιστήριο Αθηνών, με καθημερινά σχόλια αγοράς και κλειστή κοινότητα.",
       "inLanguage":"el",
       "educationalLevel":"Beginner to advanced",
+      "author":{"@id":"https://showmethemoney.gr/#anestis-el"},
+      "subjectOf":[
+        {"@type":"WebPage","url":"https://showmethemoney.gr/mathimata.html","inLanguage":"el"},
+        {"@type":"WebPage","url":"https://showmethemoney.gr/course.html","inLanguage":"en"}
+      ],
       "teaches":"Ανάλυση ελληνικών μετοχών, στρατηγική εισόδου και εξόδου, διαχείριση ρίσκου, μεγέθυνση θέσης, μερίσματα",
       "provider":{"@id":"https://showmethemoney.gr/#org"},
       "hasCourseInstance":{
@@ -79,8 +94,10 @@
       },
       "offers":[
         {"@type":"Offer","name":"Free","price":"0","priceCurrency":"EUR","category":"Free","availability":"https://schema.org/InStock","url":"https://showmethemoney.gr/#pricing-el"},
-        {"@type":"Offer","name":"Core","priceCurrency":"EUR","url":"https://showmethemoney.gr/#pricing-el"},
-        {"@type":"Offer","name":"Elite","priceCurrency":"EUR","url":"https://showmethemoney.gr/#pricing-el"}
+        {"@type":"Offer","name":"Core","category":"Μηνιαία συνδρομή","priceCurrency":"EUR","url":"https://showmethemoney.gr/#core-el"},
+        {"@type":"Offer","name":"Elite","category":"Μηνιαία συνδρομή","priceCurrency":"EUR","url":"https://showmethemoney.gr/#elite-el"},
+        {"@type":"Offer","name":"Standard Access","category":"Εφάπαξ","description":"Ενότητες 1 έως 7","priceCurrency":"EUR","url":"https://showmethemoney.gr/#standard-el"},
+        {"@type":"Offer","name":"Full Access","category":"Εφάπαξ","description":"Ενότητες 1 έως 8","priceCurrency":"EUR","url":"https://showmethemoney.gr/#full-el"}
       ]
     },
     {
@@ -315,7 +332,7 @@ window.SMTM = {
     <div class="library" role="region" aria-label="What you’ll be able to do" tabindex="0" id="lessons-en">
       <div class="mods-head">
           <h3 class="h3">What you’ll be able to do</h3>
-          <span class="mods-meta">8 modules, 44 lessons</span>
+          <a href="./course.html" class="outline-link" aria-label="Course outline, 8 modules, 44 lessons"><span class="mods-meta">8 modules, 44 lessons</span> <span aria-hidden="true">→</span></a>
         </div>
       <div class="deck">
         <article class="leaf" data-index="0" aria-label="M01 Mindset &amp; Preparation" style="--x:0.000%;--y:0%">
@@ -823,7 +840,7 @@ window.SMTM = {
         <span class="brand-txt">Show Me The <b>Money</b><span>ATHEX GR</span></span>
       </a>
       <nav class="foot-links">
-        <a href="#curriculum-en">The System</a><a href="./tools.html">Tools</a><a href="#pricing-en">Join</a><a href="#faq-en">FAQ</a><a href="./xrimatistirio.html">ATHEX for beginners</a><a href="./thankyou.html">After payment</a><a href="https://billing.stripe.com/p/login/4gM9AVfeKaF840g3kG5J600" rel="noreferrer">Manage subscription</a>
+        <a href="./course.html">Course outline</a><a href="./tools.html">Tools</a><a href="#pricing-en">Join</a><a href="#faq-en">FAQ</a><a href="./xrimatistirio.html">ATHEX for beginners</a><a href="./thankyou.html">After payment</a><a href="https://billing.stripe.com/p/login/4gM9AVfeKaF840g3kG5J600" rel="noreferrer">Manage subscription</a>
         <a href="./terms.html">Terms</a><a href="./terms.html#withdraw-en">Withdrawal</a><a href="./privacy.html">Privacy</a><a href="#" data-mailto>Contact</a>
       </nav>
       <div class="foot-socials" aria-label="Social media">
@@ -1044,7 +1061,7 @@ window.SMTM = {
     <div class="library" role="region" aria-label="Τι θα μπορείς να κάνεις" tabindex="0" id="lessons-el">
       <div class="mods-head">
           <h3 class="h3">Τι θα μπορείς να κάνεις</h3>
-          <span class="mods-meta">8 ενότητες, 44 μαθήματα</span>
+          <a href="./mathimata.html" class="outline-link" aria-label="Πρόγραμμα μαθημάτων, 8 ενότητες, 44 μαθήματα"><span class="mods-meta">8 ενότητες, 44 μαθήματα</span> <span aria-hidden="true">→</span></a>
         </div>
       <div class="deck">
         <article class="leaf" data-index="0" aria-label="Ε01 Νοοτροπία &amp; Προετοιμασία" style="--x:0.000%;--y:0%">
@@ -1552,7 +1569,7 @@ window.SMTM = {
         <span class="brand-txt">Show Me The <b>Money</b><span>ΧΑ GR</span></span>
       </a>
       <nav class="foot-links">
-        <a href="#curriculum-el">Το Σύστημα</a><a href="./tools.html">Εργαλεία</a><a href="#pricing-el">Εγγραφή</a><a href="#faq-el">Ερωτήσεις</a><a href="./xrimatistirio.html">Χρηματιστήριο για αρχάριους</a><a href="./thankyou.html">Μετά την πληρωμή</a><a href="https://billing.stripe.com/p/login/4gM9AVfeKaF840g3kG5J600" rel="noreferrer">Διαχείριση συνδρομής</a>
+        <a href="./mathimata.html">Πρόγραμμα μαθημάτων</a><a href="./tools.html">Εργαλεία</a><a href="#pricing-el">Εγγραφή</a><a href="#faq-el">Ερωτήσεις</a><a href="./xrimatistirio.html">Χρηματιστήριο για αρχάριους</a><a href="./thankyou.html">Μετά την πληρωμή</a><a href="https://billing.stripe.com/p/login/4gM9AVfeKaF840g3kG5J600" rel="noreferrer">Διαχείριση συνδρομής</a>
         <a href="./terms.html">Όροι</a><a href="./terms.html#withdraw-el">Υπαναχώρηση</a><a href="./privacy.html">Απόρρητο</a><a href="#" data-mailto>Επικοινωνία</a>
       </nav>
       <div class="foot-socials" aria-label="Social media">
@@ -1582,11 +1599,11 @@ window.SMTM = {
 </div>
 
 </div><!-- /lang-el -->
-<script src="./assets/home.js?v=c84e1a5c69c7"></script>
+<script src="./assets/home.js?v=b828f366509e"></script>
 <script src="./assets/nav.js?v=02b4dbd057f6"></script>
 <script src="./assets/guidance.js?v=2b71e81aca7c"></script>
 <script src="./assets/captions.js?v=ff2fc0fea13c"></script>
-<script src="./assets/folio.js?v=f34d89ce8fff"></script>
+<script src="./assets/folio.js?v=f0f1d26a5437"></script>
 <script src="./assets/landscape.js?v=11930f69d5c2"></script>
 <script type="module" src="./assets/vibe.js?v=851a4eb40b4e"></script>
 <script type="module" src="/insights/bootstrap.js?v=26d4bd39bb62"></script>

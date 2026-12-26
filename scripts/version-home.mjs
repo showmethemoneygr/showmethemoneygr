@@ -19,11 +19,13 @@ function refresh(name, pattern) {
 // Hash the lazy player before hashing its entry module in both pages.
 refresh('assets/room-player.js', /(from ')(\.\/drive\.js)(?:\?v=[\da-f]+)?(?=')/g);
 refresh('assets/vibe.js', /(import\(')(\.\/room-player\.js)(?:\?v=[\da-f]+)?(?=')/g);
-for (const page of ['index.html','vibe.html','thankyou.html','xrimatistirio.html']) {
+const searchPages = ['index.html','xrimatistirio.html','letter.html','tools.html',
+  'mathimata.html','course.html','ogkos-synallagon.html','trading-volume.html'];
+for (const page of [...searchPages,'vibe.html','thankyou.html']) {
   refresh(page, /((?:href|src)=")(\.\/assets\/[\w-]+\.(?:js|css|mp4))(?:\?v=[\da-f]+)?(?=")/g);
 }
 
 // Give link previews a fresh image URL whenever the shared artwork changes.
-for (const page of ['index.html','xrimatistirio.html']) {
-  refresh(page, /("https:\/\/showmethemoney\.gr\/)(og\.jpg)(?:\?v=[\da-f]+)?(?=")/g);
+for (const page of searchPages) {
+  refresh(page, /("https:\/\/showmethemoney\.gr\/)(og\.jpg|assets\/vault\.mp4)(?:\?v=[\da-f]+)?(?=")/g);
 }
