@@ -161,15 +161,10 @@
    }
    if(a.matches('.buy'))log(a.closest('.final')?'action.final':'action.hero');
    if(a.matches('.sticky a,.nav a[href*="core"]'))log('action.nav');
-   if(a.matches('.sail a'))log('action.map');
    if(a.matches('[data-setlang]'))log('language.switch');
    if(d.tier)log('plan.'+d.tier);
    if(d.page)log('module.'+(+d.page+1));
    if(a.matches('[data-turn]'))log('module.goal');
-   if(a.matches('[data-stop],[data-next],[data-prev]')){
-    const map=a.closest('.journey');
-    queueMicrotask(()=>log('map.'+(+map.querySelector('[aria-pressed=true]').dataset.stop+1)));
-   }
    if(d.chapter)log('chapter.'+d.chapter);
    if(d.s2)log('concern.'+d.s2);
    if(a.matches('[data-topic]:not([open]) summary'))log('faq.'+a.parentElement.dataset.topic);

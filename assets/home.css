@@ -208,7 +208,7 @@ body:has(dialog[open]){overflow:hidden}
 .course .sec-head .h2{font-size:clamp(2.05rem,3.15vw,3rem);text-wrap:pretty}
 .library{margin:clamp(64px,6vw,94px) auto;overflow:clip;text-align:center;scroll-margin-top:36px}
 .library:focus-visible{outline:none}
-.library:focus-visible .mods-head{text-decoration:underline;text-underline-offset:7px}
+.library:focus-visible .mods-head h3{text-decoration:underline;text-underline-offset:7px}
 .mods-head{display:flex;flex-wrap:wrap;gap:10px 32px;align-items:baseline;justify-content:center}
 .mods-head .h3{font-size:clamp(1.5rem,2.4vw,2.1rem);font-weight:580}
 .outline-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--gold-lt)}

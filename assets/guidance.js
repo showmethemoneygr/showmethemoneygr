@@ -1,49 +1,5 @@
 (() => {
   const scopes=[...document.querySelectorAll('body > .lang')];
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let step=0;
-  function move(n) {
-    const previous=step;
-    step=Math.max(0,Math.min(4,n));
-    for (const scope of scopes) {
-      const map=scope.querySelector('.journey');
-      map.querySelectorAll('.pin').forEach((el,i)=>el.setAttribute('aria-pressed',String(step===i)));
-      const paths=map.querySelectorAll('.chart-map path');
-      paths.forEach((path,i)=>path.classList.toggle('crossed',i<step));
-      if(previous!==step && !reduced.matches && map.offsetWidth){
-        const svg=map.querySelector('svg');
-        svg.querySelector('circle')?.remove();
-        const cursor=document.createElementNS(svg.namespaceURI,'circle');
-        cursor.setAttribute('r','12');cursor.setAttribute('stroke','#081b39');cursor.setAttribute('fill','#fff1bc');
-        svg.append(cursor);
-        const a=Math.min(previous,step),b=Math.max(previous,step);
-        const route=[...paths].slice(a,b).map(p=>[p,p.getTotalLength()]);
-        const start=performance.now();
-        function sail(now){
-          if(!cursor.isConnected)return;
-          const t=Math.min(1,Math.max(0,(now-start)/(500+150*(b-a-1))));
-          const d=(step>previous?t:1-t)*route.length;
-          const i=Math.min(route.length-1,Math.floor(d));
-          const point=route[i][0].getPointAtLength((d-i)*route[i][1]);
-          cursor.setAttribute('cx',point.x);cursor.setAttribute('cy',point.y);
-          if(t<1)requestAnimationFrame(sail);else cursor.remove();
-        }
-        requestAnimationFrame(sail);
-      }
-      map.querySelectorAll('article').forEach((panel,i)=>{
-        panel.hidden=i!==step;
-        if (!panel.hidden && !reduced.matches) panel.animate([{opacity:.35},{opacity:1}],{duration:320});
-      });
-      map.querySelector('.sail span').textContent=(step+1)+' / 5';
-      const next=map.querySelector('[data-next]');
-      const finish=map.querySelector('.sail a');
-      const lastFocused=next===document.activeElement;
-      next.hidden=step===4;
-      finish.hidden=!next.hidden;
-      if (lastFocused && next.hidden) finish.focus({preventScroll:true});
-      map.querySelector('[data-prev]').disabled=step===0;
-    }
-  }
   const format=(n,el)=>new Intl.NumberFormat(el?'el-GR':'en-GB',{maximumFractionDigits:1,useGrouping:'always'}).format(n);
   function calculate(scope){
     const el=scope.lang==='el';
@@ -82,9 +38,6 @@
     }
   }
   for (const scope of scopes){
-    scope.querySelectorAll('[data-stop]').forEach(btn=>btn.onclick=()=>move(+btn.dataset.stop));
-    scope.querySelector('[data-next]').onclick=()=>move(step+1);
-    scope.querySelector('[data-prev]').onclick=()=>move(step-1);
     scope.querySelectorAll('[data-money]').forEach(input=>input.oninput=()=>{
       for(const target of scopes){
         if(scope!==target) target.querySelector('[data-money='+input.dataset.money+']').value=input.value;
@@ -117,7 +70,7 @@
     savings();
   }));
   document.addEventListener('campaignchange',savings);
-  move(0); savings();
+  savings();
 })();
 
 // Show the final step as it enters the viewport. The public question is a demo only.

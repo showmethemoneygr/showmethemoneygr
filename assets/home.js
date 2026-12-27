@@ -182,7 +182,7 @@
   /* language */
   const greekTitle = document.title;
   function rememberPosition(from, to){
-    const landmarks = 'section, .journey, .assessment, .library, .syllabus, .prices, .model, .counsel, .reply, .tier-picker, .plan, .lock-demo, .core-value, .questions details, footer';
+    const landmarks = 'section, .library, .assessment, .syllabus, .prices, .model, .counsel, .reply, .tier-picker, .plan, .lock-demo, .core-value, .questions details, footer';
     const before = [...from.querySelectorAll(landmarks)];
     const after = to.querySelectorAll(landmarks);
     const index = before.findLastIndex(element => element.offsetHeight && element.getBoundingClientRect().top <= innerHeight * .32);
@@ -222,7 +222,7 @@
     if(navs)onScroll();
   }
   // Land directly on shared sections, then restore smooth in-page navigation.
-  if (/^#(faq|compare|progress|practice)-(el|en)$/.test(location.hash)) {
+  if (/^#(faq|compare|lessons|progress|practice)-(el|en)$/.test(location.hash)) {
     const style=document.documentElement.style;
     style.scrollBehavior='auto';
     addEventListener('pageshow',()=>requestAnimationFrame(()=>style.removeProperty('scroll-behavior')),{once:true});

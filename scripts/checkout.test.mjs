@@ -135,8 +135,11 @@ test('Core compares four paid hours in each language and has its own preview act
 test('Only Core and Elite require graded progression, with the same public sample in both languages', () => {
   for (const lang of ['el','en']) {
     const section = home.split('id="curriculum-'+lang+'"')[1].split('</section>')[0];
-    assert.ok(section.includes('href="#progress-'+lang+'"'));
-    const steps = section.split('id="progress-'+lang+'"')[1].split('class="library"')[0];
+    assert.doesNotMatch(section, /chart-map|voyage\.webp/);
+    const modules = section.split('id="lessons-'+lang+'"')[1];
+    const [deck, progress] = modules.split('id="progress-'+lang+'"');
+    assert.equal(deck.match(/class="leaf"/g).length, 8);
+    const steps = progress.split('id="practice-'+lang+'"')[0];
     assert.equal(steps.match(/<li>/g).length, 4);
     assert.ok(steps.includes('href="#practice-'+lang+'"'));
     const sample = section.split('id="practice-'+lang+'"')[1];
