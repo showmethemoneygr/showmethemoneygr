@@ -33,7 +33,9 @@ test('The public Greek investing guide and its sources are available before scri
   assert.equal(article.headline,guide.match(/<h1>([^<]+)<\/h1>/)[1]);
   assert.match(guide, /<h2>Πώς μπορώ να βγάλω χρήματα από μετοχές;/);
   assert.ok(guide.includes('https://athens.euronext.com/el/node/960864'));
-  assert.ok(guide.includes('href="./#curriculum-el"'));
+  for (const outline of ['mathimata.html', 'course.html']) {
+    assert.ok(guide.includes('href="./'+outline+'"'));
+  }
   for (const page of ['index.html','letter.html','tools.html']) {
     assert.ok(read(page).includes('href="./'+file+'"'), page);
   }
@@ -137,5 +139,28 @@ test('The video sitemap matches the Greek watch page and its source file', () =>
     content_loc:video.contentUrl, publication_date:video.uploadDate, duration:131
   })) {
     assert.ok(entry.includes('<video:'+key+'>'+value+'</video:'+key+'>'), key);
+  }
+});
+
+test('Course comparisons show regular and promotional fees from the matching homepage plan', () => {
+  const home = read('index.html');
+  for (const [lang, file] of [['el','mathimata.html'], ['en','course.html']]) {
+    const html = read(file);
+    const course = entities(html)[0].mainEntity;
+    assert.equal(course.url, origin+file);
+    assert.equal(course.inLanguage, 'el');
+    assert.ok(course.hasCourseInstance.courseMode.includes('online'));
+    assert.ok(course.hasCourseInstance.courseMode.includes('asynchronous'));
+    assert.equal(course.hasCourseInstance.instructor['@id'], course.author['@id']);
+    const watch = lang==='el' ? 'ogkos-synallagon.html' : 'trading-volume.html';
+    assert.equal(course.video['@id'], entities(read(watch))[0]['@id']);
+    const rows = [...html.matchAll(/<tr><th scope="row"><a href="\.\/#(\w+)-(\w+)".*?<td>€(\d+)<\/td><td>€(\d+)<\/td>/g)];
+    assert.deepEqual(rows.map(row=>row[1]).sort(),['core','elite','full','standard']);
+    for (const [,plan,locale,regular,sale] of rows) {
+      assert.equal(locale,lang);
+      const block = home.split('id="plan-'+plan+'-'+lang+'"')[1].split('</ul>')[0];
+      assert.equal(block.match(/data-was="\w+">€(\d+)/)[1], regular);
+      assert.equal(block.match(/data-price="\w+">€(\d+)/)[1], sale);
+    }
   }
 });
