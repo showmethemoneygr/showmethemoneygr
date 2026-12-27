@@ -182,7 +182,7 @@
   /* language */
   const greekTitle = document.title;
   function rememberPosition(from, to){
-    const landmarks = 'section, .journey, .library, .syllabus, .prices, .model, .counsel, .reply, .tier-picker, .plan, .lock-demo, .core-value, .questions details, footer';
+    const landmarks = 'section, .journey, .assessment, .library, .syllabus, .prices, .model, .counsel, .reply, .tier-picker, .plan, .lock-demo, .core-value, .questions details, footer';
     const before = [...from.querySelectorAll(landmarks)];
     const after = to.querySelectorAll(landmarks);
     const index = before.findLastIndex(element => element.offsetHeight && element.getBoundingClientRect().top <= innerHeight * .32);
@@ -221,8 +221,8 @@
     }
     if(navs)onScroll();
   }
-  // Land directly on shared FAQ and comparison links, then restore smooth in-page navigation.
-  if (/^#(faq|compare)-(el|en)$/.test(location.hash)) {
+  // Land directly on shared sections, then restore smooth in-page navigation.
+  if (/^#(faq|compare|progress|practice)-(el|en)$/.test(location.hash)) {
     const style=document.documentElement.style;
     style.scrollBehavior='auto';
     addEventListener('pageshow',()=>requestAnimationFrame(()=>style.removeProperty('scroll-behavior')),{once:true});
@@ -268,9 +268,10 @@
         var pricing=sticky.parentElement.querySelector('[data-pricing-sec]').getBoundingClientRect();
         var closing=sticky.parentElement.querySelector('.final').getBoundingClientRect();
         var chart=sticky.parentElement.querySelector(".model").getBoundingClientRect();
+        const assessment=sticky.parentElement.querySelector('.assessment').getBoundingClientRect();
         const practice=sticky.parentElement.querySelector('.syllabus').getBoundingClientRect();
         const faq=sticky.parentElement.querySelector('.faq').getBoundingClientRect();
-        show=[practice,chart,pricing,faq].every(rect=>rect.top>innerHeight || rect.bottom<0) && closing.top>innerHeight;
+        show=[assessment,practice,chart,pricing,faq].every(rect=>rect.top>innerHeight || rect.bottom<0) && closing.top>innerHeight;
       }
       sticky.classList.toggle('show',show);
     });

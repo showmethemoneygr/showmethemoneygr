@@ -264,8 +264,7 @@ body:has(dialog[open]){overflow:hidden}
 .answers{display:flex;gap:10px;margin-top:22px}
 .answers button{flex:1;max-width:130px;min-height:52px;font-weight:600;border:1px solid var(--gold);color:var(--gold)}
 .answers button:is(:hover,:focus-visible){background:#233f63}
-.solved .answers button:last-child{background:var(--gold);color:var(--ink)}
-.solved .answers button[aria-pressed=true]:not(:last-child){border-color:#b2bfd0;color:#c6d2df;text-decoration:line-through}
+.solved .answers button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
 .challenge .explain{color:var(--gold-lt);min-height:3em;font-size:1rem}
 .lesson-actions{display:flex;align-items:center;gap:26px}
 @media(max-width:1040px){

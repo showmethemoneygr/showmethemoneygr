@@ -131,3 +131,21 @@ test('Core compares four paid hours in each language and has its own preview act
     assert.ok(dialog.includes('href="#core-'+lang+'" hidden'));
   }
 });
+
+test('Only Core and Elite require graded progression, with the same public sample in both languages', () => {
+  for (const lang of ['el','en']) {
+    const section = home.split('id="curriculum-'+lang+'"')[1].split('</section>')[0];
+    assert.ok(section.includes('href="#progress-'+lang+'"'));
+    const steps = section.split('id="progress-'+lang+'"')[1].split('class="library"')[0];
+    assert.equal(steps.match(/<li>/g).length, 4);
+    assert.ok(steps.includes('href="#practice-'+lang+'"'));
+    const sample = section.split('id="practice-'+lang+'"')[1];
+    assert.ok(sample.includes('class="passed-note" hidden'));
+    assert.deepEqual([...sample.matchAll(/<button type="button">\+(\d+)%/g)].map(m=>m[1]), ['15','20','25']);
+    for (const tier of ['free','core','elite','standard','full']) {
+      const benefits = home.split('id="plan-'+tier+'-'+lang+'"')[1].split('</ul>')[0];
+      assert.equal(benefits.includes('href="#progress-'+lang+'"'), ['core','elite'].includes(tier));
+      assert.equal(/without graded tests|χωρίς εξετάσεις/.test(benefits), ['standard','full'].includes(tier));
+    }
+  }
+});

@@ -120,27 +120,51 @@
   move(0); savings();
 })();
 
-// Keep the practice answer in sync when the reader switches language.
+// Show the final step as it enters the viewport. The public question is a demo only.
 (() => {
+  const locks = document.querySelectorAll('.study-steps li:last-child .study-art');
+  if ('IntersectionObserver' in window) {
+    const reveal = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.closest('.assessment').classList.add('unlocked');
+        reveal.unobserve(entry.target);
+      }
+    }, {threshold:.8});
+    locks.forEach(lock => reveal.observe(lock));
+  } else {
+    locks.forEach(lock => lock.closest('.assessment').classList.add('unlocked'));
+  }
+
   const examples = document.querySelectorAll('.syllabus');
   function answer(percent) {
     const amount = 80 * (100 + percent) / 100;
+    const correct = amount === 100;
     for (const example of examples) {
       const greek = example.closest('.lang').lang === 'el';
-      const correct = amount === 100;
-      example.classList.add('solved');
-      example.querySelector('[data-rise]').textContent = '+25%';
       example.querySelectorAll('.answers button').forEach(button => {
         button.setAttribute('aria-pressed', String(parseInt(button.textContent,10) === percent));
+        if (correct) button.setAttribute('aria-disabled','true');
       });
-      const result = correct ? (greek ? 'Σωστά!' : 'Exactly!') :
-        (greek ? 'Με +'+percent+'% φτάνεις στα €'+amount+'.' : 'A '+percent+'% rise gets you to €'+amount+'.');
-      example.querySelector('.explain').textContent = result + (greek ?
-        ' Για να κερδίσεις €20 από τα €80, χρειάζεσαι άνοδο 25%. Γι’ αυτό σου δείχνω πρώτα πώς να μετράς το ρίσκο.' :
-        ' Earning €20 on €80 takes a 25% gain. That’s why I teach you how to measure risk first.');
+      const message = example.querySelector('.explain');
+      if (!correct) {
+        message.textContent = greek
+          ? 'Με άνοδο '+percent+'% φτάνεις στα €'+amount+'. Ξαναδοκίμασε. Τι ποσοστό των €80 είναι τα €20 που θέλεις να ανακτήσεις;'
+          : 'A '+percent+'% rise takes you to €'+amount+'. Try again. What percentage of €80 is the €20 you need to recover?';
+        continue;
+      }
+      example.classList.add('solved');
+      example.querySelector('[data-rise]').textContent = '+'+percent+'%';
+      example.querySelector('.sample-label span').textContent = greek ? 'Πέρασες τη δοκιμή!' : 'Sample passed!';
+      message.textContent = greek
+        ? 'Σωστά! Χρειάζεσαι €20 πάνω στα €80. Άρα €20 ÷ €80 = 25%.'
+        : 'Correct! You need €20 on top of €80. That’s €20 ÷ €80 = 25%.';
+      example.querySelector('.passed-note').hidden = false;
     }
   }
-  for (const button of document.querySelectorAll('.answers button')) {
-    button.addEventListener('click',()=>answer(parseInt(button.textContent,10)));
-  }
+  document.querySelectorAll('.answers button').forEach(button => {
+    button.addEventListener('click', () => {
+      if (!button.hasAttribute('aria-disabled')) answer(parseInt(button.textContent,10));
+    });
+  });
 })();
