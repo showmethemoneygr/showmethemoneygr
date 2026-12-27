@@ -210,8 +210,8 @@
     });
   }
   function destination(hash) {
-    const match = /^#(core|free|elite|standard|full|pricing)-(el|en)$/.exec(hash);
-    if (match) choose(match[1] === 'pricing' ? 'core' : match[1], false);
+    const match = /^#(core|free|elite|standard|full|pricing|compare)-(el|en)$/.exec(hash);
+    if (match) choose(['pricing','compare'].includes(match[1]) ? 'core' : match[1], false);
   }
   scopes.forEach(scope => {
     course(scope);
@@ -227,12 +227,14 @@
     if (!link || e.defaultPrevented) return;
     if (!link.matches('.vault-player .btn')) return destination(link.hash);
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    // The dialog has closed. Select Full and bring its actual checkout into view.
+    // The dialog has closed. Bring the selected plan’s checkout or countdown into view.
     e.preventDefault();
     const scope = link.closest('.lang');
-    scope.querySelector('[data-tier="full"]').click();
-    const checkout = scope.querySelector('.plan--full :is(.launch-clock,[data-cta]:not([hidden]))');
-    const price = scope.querySelector('.plan--full .price-line');
+    const button = document.getElementById(link.hash.slice(1));
+    button.click();
+    const plan = document.getElementById(button.getAttribute('aria-controls'));
+    const checkout = plan.querySelector('.launch-clock,[data-cta]:not([hidden])');
+    const price = plan.querySelector('.price-line');
     checkout.focus({preventScroll:true});
     const top = price.getBoundingClientRect().top;
     const bottom = checkout.getBoundingClientRect().bottom;

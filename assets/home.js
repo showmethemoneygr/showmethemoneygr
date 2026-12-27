@@ -150,7 +150,7 @@
     updateLaunch();
   }
 
-  /* Both one-time plans share the same preview within each language. */
+  /* Keep the shared lesson preview tied to the plan that opened it. */
   document.querySelectorAll('.cinema').forEach(dialog=>{
     const scope=dialog.closest('.lang');
     const video=dialog.querySelector('video');
@@ -160,8 +160,13 @@
       video.addEventListener('error',()=>{status.hidden=false});
       video.addEventListener('playing',()=>{status.hidden=true});
     }
-    scope.querySelectorAll(vault?'.vault-preview':'.watch').forEach(button=>{
+    scope.querySelectorAll(vault?'.vault-preview, .trial-play':'.watch').forEach(button=>{
       button.addEventListener('click',()=>{
+        if(vault){
+          const core=button.classList.contains('trial-play');
+          dialog.querySelector('[href^="#core-"]').hidden=!core;
+          dialog.querySelector('[href^="#full-"]').hidden=core;
+        }
         dialog.showModal();
         if(video.error)video.load();
         if(video.ended)video.currentTime=0;
@@ -216,8 +221,8 @@
     }
     if(navs)onScroll();
   }
-  // Land directly on shared FAQ links, then restore smooth in-page navigation.
-  if (/^#faq-(el|en)$/.test(location.hash)) {
+  // Land directly on shared FAQ and comparison links, then restore smooth in-page navigation.
+  if (/^#(faq|compare)-(el|en)$/.test(location.hash)) {
     const style=document.documentElement.style;
     style.scrollBehavior='auto';
     addEventListener('pageshow',()=>requestAnimationFrame(()=>style.removeProperty('scroll-behavior')),{once:true});

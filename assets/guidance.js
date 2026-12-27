@@ -70,8 +70,8 @@
     for(const scope of scopes){
       const el=scope.lang==='el';
       const price=Number(scope.querySelector('.plan--core [data-price]').textContent.slice(1));
-      scope.querySelector('[data-daily]').textContent='€'+(price/30).toLocaleString(
-        el?'el-GR':'en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+      const tuition=[...scope.querySelectorAll('[data-tuition]')].map(total=>Number(total.textContent.slice(1)));
+      scope.querySelector('[data-tuition-gap]').textContent=tuition.map(cost=>'€'+(cost-price)).join('–');
       const rate=scope.querySelector('[data-hypo]');
       if(rate.dataset.base!==String(price)){
         rate.dataset.base=price;

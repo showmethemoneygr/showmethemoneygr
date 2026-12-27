@@ -98,7 +98,7 @@ test('Both menus go straight to the eight questions, outside the optional quiz s
   }
 });
 
-test('Only the one-time tiers offer the Vault preview and it selects the localized Full plan', () => {
+test('One-time plan cards offer the Vault preview with a localized Full option', () => {
   for (const lang of ['el','en']) {
     const pricing = home.split('id="pricing-'+lang+'"')[1].split('</section>')[0];
     const previews = [...pricing.matchAll(/<div class="plan plan--(\w+)"[\s\S]*?(?=<div class="plan plan--|<dialog)/g)]
@@ -110,5 +110,24 @@ test('Only the one-time tiers offer the Vault preview and it selects the localiz
     assert.ok(dialog.includes('href="#full-'+lang+'"'));
     assert.ok(dialog.includes('data-price="otoFull"'));
     assert.doesNotMatch(dialog, /buy\.stripe\.com/);
+  }
+});
+
+test('Core compares four paid hours in each language and has its own preview action', () => {
+  for (const lang of ['el','en']) {
+    const pricing = home.split('id="pricing-'+lang+'"')[1].split('</section>')[0];
+    const comparison = pricing.split('id="compare-'+lang+'"')[1];
+    const monthly = Number(pricing.match(/class="plan-price" data-price="core">€(\d+)/)[1]);
+    const rates = [...comparison.matchAll(/data-tuition>€(\d+)<\/span><small>4 (?:ώρες|h) × €(\d+)/g)];
+    assert.equal(rates.length, 2);
+    const differences = rates.map(([,total,hourly]) => {
+      assert.equal(Number(total), 4 * Number(hourly));
+      assert.ok(total > monthly);
+      return '€'+(total-monthly);
+    });
+    assert.ok(comparison.includes('data-tuition-gap>'+differences.join('–')+'<'));
+    assert.ok(comparison.includes('aria-controls="vault-'+lang+'"'));
+    const dialog = pricing.split('id="vault-'+lang+'"')[1].split('</dialog>')[0];
+    assert.ok(dialog.includes('href="#core-'+lang+'" hidden'));
   }
 });

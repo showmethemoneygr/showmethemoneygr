@@ -119,35 +119,83 @@
 }
 .saving-result{font-weight:550;color:var(--gold-lt)}
 
-/* Hourly private tuition listings, beside the monthly group programme. */
-.core-value{color:#10284b;background:var(--ice);padding-block:clamp(58px,6.5vw,98px)}
-.tuition{max-width:1120px;display:grid;grid-template-columns:1.14fr 1fr;gap:9%;align-items:center}
-.day-price{display:flex;align-items:center;gap:6%}
-.day-price .engraving{width:32%;--x:100%;--y:0%}
-.day-price h3{font:600 clamp(2rem,3.3vw,3.25rem)/1.15 var(--display);letter-spacing:-.04em}
-.day-price p{margin-top:14px;font-size:1.08rem}
-.tutor-rates h3{font:600 1.46rem var(--disp);margin-bottom:12px}
-.tutor-rates a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 0;font-size:1.17rem;font-weight:600;line-height:1.38}
-.tutor-rates a+a{border-top:1px solid #15386a38}
-.tutor-rates a:last-child{padding-bottom:0}
-.tutor-rates small{display:block;margin-top:3px;font-size:1rem;font-weight:420;color:#344c69;text-wrap:pretty}
-.tutor-rates a svg{display:inline-block;color:#155a9b;transition:transform .25s}
+/* Four paid hours at the linked rates vs. one month of group learning. */
+.core-value{color:#10284b;background:var(--ice);padding-block:clamp(54px,6vw,88px)}
+.tuition{
+  max-width:1120px;display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(32px,3.5vw,54px) 7%;align-items:center
+}
+.core-case .h2{font-size:clamp(2.1rem,3.34vw,3.2rem);margin-bottom:24px}
+.core-case p{font-size:1.08rem;line-height:1.6;text-wrap:pretty}
+.core-case p:first-of-type{font:470 clamp(1.16rem,1.5vw,1.36rem)/1.45 var(--disp)}
+.core-case strong{color:#08579e;font-weight:680}
+.core-case [data-tuition-gap]{white-space:nowrap}
+.tutor-rates a{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:18px clamp(16px,1.8vw,28px);font:600 1.13rem/1.38 var(--disp)
+}
+.tutor-rates a+a+a{border-top:1px solid #15386a38}
+.tutor-rates small{display:block;margin-top:4px;font:420 .97rem/1.4 var(--body);color:#344c69;text-wrap:pretty}
+.tutor-rates svg{display:inline-block;color:#155a9b;transition:transform .25s}
 .tutor-rates a:hover svg{transform:translate(2px,-2px)}
-.tutor-rates a:hover{color:#004e96}
-.tutor-rates strong{font:620 1.85rem var(--disp);white-space:nowrap;font-variant-numeric:tabular-nums}
-.tutor-rates strong span{font:450 1rem var(--body);margin-left:3px}
-@media(max-width:1080px){
-  .plan,.tuition{gap:6%;grid-template-columns:1fr 1fr}
-  .pass{margin-top:40px}
-  .day-price h3{font-size:3.3vw}
+.tutor-rates a:not(.core-rate):hover{color:#004e96}
+.tutor-rates strong{text-align:right;font:640 1.86rem var(--disp);white-space:nowrap;font-variant-numeric:tabular-nums}
+.core-rate{
+  color:var(--bone);background:var(--ink-2);border-radius:var(--r);
+  transition:background .25s
+}
+.core-rate:hover{background:#102f5a}
+.core-rate img{width:42px}
+.tutor-rates strong small{font-size:.9rem;text-wrap:nowrap}
+.core-rate>span{flex:1}
+.core-rate small{color:var(--dim)}
+.core-rate b,.core-rate strong{color:var(--gold)}
+.core-trial{
+  grid-column:1/-1;border-top:1px solid #15386a38;padding-top:clamp(28px,3.1vw,44px);
+  display:flex;align-items:center;justify-content:space-between;gap:24px
+}
+.core-trial h4{font:620 clamp(1.26rem,2vw,1.65rem)/1.28 var(--disp);letter-spacing:-.02em;text-wrap:balance}
+.core-trial p{margin-top:8px;line-height:1.5;color:#304968;text-wrap:pretty}
+.trial-play{
+  display:inline-flex;align-items:center;justify-content:center;gap:14px;white-space:nowrap;
+  padding:16px 24px;border-radius:var(--r);background:var(--ink-2);color:var(--bone);
+  font:600 1.05rem/1.3 var(--disp);transition:background .25s
+}
+.trial-play svg{color:var(--gold);transition:transform .25s}
+.trial-play span{border-left:1px solid #ffffff55;padding-left:14px;color:var(--dim);font:500 .96rem var(--body)}
+.trial-play:is(:hover,:focus-visible){background:#123967}
+.trial-play:is(:hover,:focus-visible) svg{transform:scale(1.15)}
+@media(max-width:1100px){
+  .tuition{gap:32px 4%}
+  .core-rate img{display:none}
 }
 @media(max-width:830px){
-  .plan,.tuition{grid-template-columns:1fr;max-width:510px;margin-inline:auto;gap:42px}
+  .tuition{grid-template-columns:1fr;max-width:540px;gap:24px}
+  .core-case .h2{margin-bottom:18px}
+  .core-case p,.core-trial p{font-size:1rem}
+  .core-trial{flex-direction:column;align-items:flex-start;gap:18px}
+  .tutor-rates a{padding:16px;gap:10px;font-size:1.04rem}
+  .tutor-rates a:last-child{padding-bottom:0}
+  .tutor-rates strong{font-size:1.55rem}
+  .tutor-rates small{font-size:.93rem}
+  .tutor-rates strong small{font-size:.84rem}
+  .trial-play{width:100%}
+}
+@media(max-width:370px){
+  .tutor-rates a{font-size:1rem;padding-inline:10px;gap:8px}
+  .tutor-rates strong{font-size:1.36rem}
+  .tutor-rates strong small{white-space:normal;text-wrap:balance}
+  .core-trial h4{font-size:1.15rem}
+}
+@media(max-width:1080px){
+  .plan{gap:6%;grid-template-columns:1fr 1fr}
+  .pass{margin-top:40px}
+}
+@media(max-width:830px){
+  .plan{grid-template-columns:1fr;max-width:510px;margin-inline:auto;gap:42px}
   .pass{width:85%;margin:0 auto}
   .pass-print{transform:perspective(1200px) rotateX(0deg) rotateY(0deg) rotateZ(-2deg)}
   .price-line{justify-content:center}
-  .day-price h3{font-size:clamp(1.9rem,6.7vw,2.5rem)}
-  .tutor-rates h3{font-size:1.3rem}
   .tier-picker{gap:0;flex-wrap:wrap;justify-content:space-between;max-width:500px}
   .tier-picker button{padding:12px 3px;font-size:clamp(.96rem,4vw,1.2rem);scroll-margin-top:10px}
 }
@@ -163,14 +211,10 @@
   .plan-details .btn{margin-top:20px;min-height:54px}
   .order-info{font-size:.9rem}
   .order-info a{display:inline-block;min-width:44px;padding:8px 0;margin-block:-8px}
-  .tutor-rates a{font-size:1.1rem}
-  .tutor-rates strong{font-size:1.6rem}
-  .day-price p{margin-top:8px;font-size:1rem;text-wrap:balance}
-  .day-price .engraving{width:27%}
 }
 @media(prefers-reduced-motion:reduce){
   .pass-print,.pass-print::after,.tier-picker button::after,.lock-demo summary::after,
-  .plan-details .btn span,.tutor-rates a svg{transition:none}
+  .plan-details .btn span,.tutor-rates svg,.core-rate,.trial-play,.trial-play svg{transition:none}
 }
 
 /* The Vault preview sits under the pass, across from the purchase action. */

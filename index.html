@@ -36,7 +36,7 @@
 <link rel="stylesheet" href="./assets/components.css?v=a75dc8edcc44">
 <link rel="stylesheet" href="./assets/home.css?v=58a2c2eb2d1a">
 <link rel="stylesheet" href="./assets/guidance.css?v=c576d630c5e9">
-<link rel="stylesheet" href="./assets/plans.css?v=a9ea23bd17cc">
+<link rel="stylesheet" href="./assets/plans.css?v=17e85fc4d6a5">
 
 <script type="application/ld+json">
 {
@@ -732,28 +732,41 @@ window.SMTM = {
     <div class="movie-foot">
       <div><strong>The Vault</strong><span>7 lessons in Module 8</span></div>
       <a class="btn btn--gold" href="#full-en">Choose Full <span data-price="otoFull">€327</span> <span aria-hidden="true">→</span></a>
+      <a class="btn btn--gold" href="#core-en" hidden>Choose Core <span><span data-price="core">€49</span>/mo</span> <span aria-hidden="true">→</span></a>
     </div>
   </dialog>
 
-  <div class="core-value">
+  <div class="core-value" id="compare-en">
     <div class="shell tuition">
-      <div class="day-price">
-        <div class="engraving" aria-hidden="true"></div>
-        <div>
-          <h3><span data-daily>€1.63</span> a day</h3>
-          <p>Core group membership at <b data-price="core">€49</b>/month</p>
-        </div>
+      <div class="core-case">
+        <h3 class="h2">Core or private lessons?</h3>
+        <p>A month of Core costs <strong><span data-tuition-gap>€43–€111</span> less</strong> than four paid hours of private lessons at these rates.</p>
+        <p>Join me live each week as I analyse Greek stocks with the group. Between classes, check profits and debt with my stock screener. Stuck? Ask my team without paying for another hour.</p>
       </div>
       <div class="tutor-rates">
-        <h3>Private lessons</h3>
+        <a class="core-rate" href="#core-en">
+          <img src="./logo.png" width="48" height="48" alt="">
+          <span>Show Me The Money <b>Core</b><small>44 lessons, ATHEX tools &amp; weekly live classes</small></span>
+          <strong><span data-price="core">€49</span><small>1 month</small></strong>
+        </a>
         <a href="https://www.instateacher.gr/idiaitera-mathimata/panepisthmiaka/aksiologisi-ependiseon" target="_blank" rel="noopener">
-          <span>Instateacher <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 14 14 2M3 2h11v11"/></svg><small>Investment analysis, average rate</small></span>
-          <strong>€23<span>/hour</span></strong>
+          <span>Instateacher <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 14 14 2M3 2h11v11"/></svg><small>Investment appraisal</small></span>
+          <strong><span data-tuition>€92</span><small>4 h × €23 avg.</small></strong>
         </a>
         <a href="https://www.superprof.gr/idia-tera-math-mata-risk-management-portfolio-management-wealth-management-finance-panepistimiak-pedo.html" target="_blank" rel="noopener">
-          <span>Superprof <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 14 14 2M3 2h11v11"/></svg><small>Portfolio management with Ioannis T.</small></span>
-          <strong>€40<span>/hour</span></strong>
+          <span>Superprof <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 14 14 2M3 2h11v11"/></svg><small>Portfolio management with Ioannis T.</small><small>Free 30-minute introduction</small></span>
+          <strong><span data-tuition>€160</span><small>4 h × €40</small></strong>
         </a>
+      </div>
+      <div class="core-trial">
+        <div>
+          <h4>Waiting costs €0. So does this lesson.</h4>
+          <p>In two minutes, see why a stock can fall on good news. No sign-up.</p>
+        </div>
+        <button type="button" class="trial-play" aria-haspopup="dialog" aria-controls="vault-en">
+          <svg aria-hidden="true" viewBox="0 0 20 22" width="15" height="17" fill="currentColor"><path d="M2 2Q2 0 4 1L19 10Q21 11 19 12L4 21Q2 22 2 20Z"/></svg>
+          Watch free <span>2:11</span>
+        </button>
       </div>
     </div>
   </div>
@@ -1480,28 +1493,41 @@ window.SMTM = {
     <div class="movie-foot">
       <div><strong>Το Θησαυροφυλάκιο</strong><span>7 μαθήματα στην ενότητα 8</span></div>
       <a class="btn btn--gold" href="#full-el">Επιλέγω Full <span data-price="otoFull">€327</span> <span aria-hidden="true">→</span></a>
+      <a class="btn btn--gold" href="#core-el" hidden>Επιλέγω Core <span><span data-price="core">€49</span>/μήνα</span> <span aria-hidden="true">→</span></a>
     </div>
   </dialog>
 
-  <div class="core-value">
+  <div class="core-value" id="compare-el">
     <div class="shell tuition">
-      <div class="day-price">
-        <div class="engraving" aria-hidden="true"></div>
-        <div>
-          <h3><span data-daily>€1,63</span> τη μέρα</h3>
-          <p>Συνδρομή Core με <b data-price="core">€49</b>/μήνα</p>
-        </div>
+      <div class="core-case">
+        <h3 class="h2">Core ή ιδιαίτερα;</h3>
+        <p>Για έναν μήνα Core δίνεις <strong><span data-tuition-gap>€43–€111</span> λιγότερα</strong> απ’ ό,τι για 4 ώρες ιδιαιτέρων με αυτές τις τιμές.</p>
+        <p>Κάθε εβδομάδα αναλύουμε μαζί ελληνικές μετοχές στο ομαδικό live. Ενδιάμεσα, ελέγχεις κέρδη και χρέη με το Φίλτρο Μετοχών ΧΑ. Αν κολλήσεις, ρωτάς την ομάδα μου χωρίς να πληρώσεις άλλη ώρα.</p>
       </div>
       <div class="tutor-rates">
-        <h3>Ιδιαίτερα μαθήματα</h3>
+        <a class="core-rate" href="#core-el">
+          <img src="./logo.png" width="48" height="48" alt="">
+          <span>Show Me The Money <b>Core</b><small>44 μαθήματα, εργαλεία ΧΑ και εβδομαδιαίο live</small></span>
+          <strong><span data-price="core">€49</span><small>1 μήνας</small></strong>
+        </a>
         <a href="https://www.instateacher.gr/idiaitera-mathimata/panepisthmiaka/aksiologisi-ependiseon" target="_blank" rel="noopener">
-          <span>Instateacher <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 14 14 2M3 2h11v11"/></svg><small>Μέση τιμή για αξιολόγηση επενδύσεων</small></span>
-          <strong>€23<span>/ώρα</span></strong>
+          <span>Instateacher <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 14 14 2M3 2h11v11"/></svg><small>Αξιολόγηση επενδύσεων</small></span>
+          <strong><span data-tuition>€92</span><small>4 ώρες × €23 μ.ό.</small></strong>
         </a>
         <a href="https://www.superprof.gr/idia-tera-math-mata-risk-management-portfolio-management-wealth-management-finance-panepistimiak-pedo.html" target="_blank" rel="noopener">
-          <span>Superprof <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 14 14 2M3 2h11v11"/></svg><small>Χαρτοφυλάκιο με τον Ioannis T.</small></span>
-          <strong>€40<span>/ώρα</span></strong>
+          <span>Superprof <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 14 14 2M3 2h11v11"/></svg><small>Διαχείριση χαρτοφυλακίου με τον Ioannis T.</small><small>Δωρεάν γνωριμία 30 λεπτών</small></span>
+          <strong><span data-tuition>€160</span><small>4 ώρες × €40</small></strong>
         </a>
+      </div>
+      <div class="core-trial">
+        <div>
+          <h4>Η αναμονή κοστίζει €0. Το ίδιο κι αυτό το μάθημα.</h4>
+          <p>Σε δύο λεπτά θα δεις γιατί μια μετοχή μπορεί να πέσει μετά από καλά νέα. Χωρίς εγγραφή.</p>
+        </div>
+        <button type="button" class="trial-play" aria-haspopup="dialog" aria-controls="vault-el">
+          <svg aria-hidden="true" viewBox="0 0 20 22" width="15" height="17" fill="currentColor"><path d="M2 2Q2 0 4 1L19 10Q21 11 19 12L4 21Q2 22 2 20Z"/></svg>
+          Δες το δωρεάν <span>2:11</span>
+        </button>
       </div>
     </div>
   </div>
@@ -1639,11 +1665,11 @@ window.SMTM = {
 </div>
 
 </div><!-- /lang-el -->
-<script src="./assets/home.js?v=fda8ea2da776"></script>
+<script src="./assets/home.js?v=77d15e987cb2"></script>
 <script src="./assets/nav.js?v=02b4dbd057f6"></script>
-<script src="./assets/guidance.js?v=2b71e81aca7c"></script>
+<script src="./assets/guidance.js?v=3f47c58fbcfe"></script>
 <script src="./assets/captions.js?v=ff2fc0fea13c"></script>
-<script src="./assets/folio.js?v=f0f1d26a5437"></script>
+<script src="./assets/folio.js?v=32fbac7c140d"></script>
 <script src="./assets/landscape.js?v=11930f69d5c2"></script>
 <script type="module" src="./assets/vibe.js?v=851a4eb40b4e"></script>
 <script type="module" src="/insights/bootstrap.js?v=26d4bd39bb62"></script>
