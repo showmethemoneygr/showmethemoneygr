@@ -189,12 +189,11 @@ body:has(dialog[open]){overflow:hidden}
   max-width:52ch;margin-top:20px;color:var(--dim);font-size:clamp(1.02rem,1.27vw,1.16rem);
   line-height:1.57;text-wrap:pretty
 }
-.solution-copy p+p,.biography p+p{margin-top:14px}
+.biography p+p{margin-top:14px}
 .solution-copy p.decision{
   margin-top:clamp(22px,2.5vw,36px);font:580 clamp(1.16rem,1.62vw,1.45rem)/1.36 var(--disp);
   letter-spacing:-.015em;color:var(--bone);text-wrap:balance
 }
-.solution-copy .decision+p{max-width:43ch;margin-top:10px}
 .course-sample{display:block;position:relative;isolation:isolate;aspect-ratio:16/9;background:#030918;overflow:hidden}
 .course-sample img{width:100%;height:100%;transition:transform .6s var(--ease)}
 .course-sample:hover img{transform:scale(1.025)}
@@ -397,7 +396,6 @@ body:has(dialog[open]){overflow:hidden}
   .inside{margin:0 0 20px}
   .library h3{font-size:1.15rem;gap:14px;margin-bottom:4px}
   .solution-copy p.decision{margin-top:20px;font-size:1.14rem}
-  .solution-copy .decision+p{margin-top:8px}
   .library .guide-links button{padding-block:12px}
   .volume-example p,.answers button{font-size:1rem}
   .volume-bars dd{font-size:1.2rem}
