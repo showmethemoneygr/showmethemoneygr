@@ -114,7 +114,8 @@ html:not(.sales-open) [data-when-open],.sales-open [data-before-open]{display:no
   .panorama{bottom:38px}
   .headline{width:93%}
   .headline h1{font-size:9.1vw;line-height:1.15;letter-spacing:-.032em}
-  .headline .lede{font-size:clamp(1rem,4.2vw,1.1rem);max-width:32ch;margin-top:22px}
+  .headline .lede{font-size:clamp(1rem,4.2vw,1.1rem);margin-top:22px}
+  .headline .lede span{display:block}
   .buy{min-height:54px;gap:14px;padding-inline:20px;font-size:1rem;margin-top:22px}
   .buy span{padding-left:14px;font-size:.8rem}
   .buy b{font-size:1.02rem}
