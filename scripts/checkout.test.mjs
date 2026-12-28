@@ -27,6 +27,31 @@ test('Live checkout links are unique, keyed by euro amount, and free access stay
     assert.doesNotMatch(page, /onelink|lemon\s?squeezy|test checkout|checkout is in test mode|δοκιμαστικές/i);
 });
 
+test('Both homepages offer one action at a time and share the free lesson invite with the course and preview', () => {
+  const window = {};
+  runInNewContext(home.match(/<script>\s*(window\.SMTM = [\s\S]*?)<\/script>/)[1], {window});
+  const invite = window.SMTM.free;
+  for (const [lang, course, video] of [
+    ['el','mathimata.html','ogkos-synallagon.html'],
+    ['en','course.html','trading-volume.html']
+  ]) {
+    const page = home.split('<div class="lang lang-'+lang+'"')[1].split('</main>')[0];
+    const lead = page.split('<div class="headline">')[1].split('</div>')[0];
+    const actions = [...lead.matchAll(/<a ([^>]+)>/g)].map(m => m[1]);
+    assert.equal(actions.length, 2);
+    assert.ok(actions.some(a => a.includes('data-before-open') && a.includes('href="'+invite+'"')));
+    assert.ok(actions.some(a => a.includes('data-when-open') && a.includes('href="#core-'+lang+'"')));
+    assert.doesNotMatch(lead, /discord-path|rate-lock|data-plan-offer/);
+    const free = page.split('id="plan-free-'+lang+'"')[1].split('id="plan-core-'+lang+'"')[0];
+    for (const source of [free,read(course),read(video)]) {
+      const join = source.match(/<a [^>]*data-discord="join"[^>]*>/)?.[0];
+      assert.ok(join?.includes('href="'+invite+'"'));
+      assert.match(join, /rel="noopener noreferrer"/);
+      assert.ok(source.includes('#🎁δωρεάν-μαθήματα'));
+    }
+  }
+});
+
 test('Subscription links go directly to the same live Stripe login in both languages', () => {
   const destinations = new Set();
   for (const [file, count] of [['index.html', 4], ['thankyou.html', 2], ['terms.html', 2]]) {

@@ -34,9 +34,9 @@
 <script src="./assets/calendar.js?v=a4a3ee9807e3"></script>
 <link rel="stylesheet" href="./assets/site.css?v=337de1bf64d9">
 <link rel="stylesheet" href="./assets/components.css?v=a75dc8edcc44">
-<link rel="stylesheet" href="./assets/home.css?v=f134442b8168">
+<link rel="stylesheet" href="./assets/home.css?v=74b1914697ce">
 <link rel="stylesheet" href="./assets/guidance.css?v=c4c35de01d87">
-<link rel="stylesheet" href="./assets/plans.css?v=17e85fc4d6a5">
+<link rel="stylesheet" href="./assets/plans.css?v=307365e035eb">
 
 <script type="application/ld+json">
 {
@@ -95,7 +95,7 @@
         "instructor":{"@id":"https://showmethemoney.gr/#anestis-el"}
       },
       "offers":[
-        {"@type":"Offer","name":"Free","price":"0","priceCurrency":"EUR","category":"Free","availability":"https://schema.org/InStock","url":"https://showmethemoney.gr/#pricing-el"},
+        {"@type":"Offer","name":"Free","price":"0","priceCurrency":"EUR","category":"Free","availability":"https://schema.org/InStock","url":"https://showmethemoney.gr/#free-el"},
         {"@type":"Offer","name":"Core","category":"Μηνιαία συνδρομή","priceCurrency":"EUR","url":"https://showmethemoney.gr/#core-el"},
         {"@type":"Offer","name":"Elite","category":"Μηνιαία συνδρομή","priceCurrency":"EUR","url":"https://showmethemoney.gr/#elite-el"},
         {"@type":"Offer","name":"Standard Access","category":"Εφάπαξ","description":"Ενότητες 1 έως 7","priceCurrency":"EUR","url":"https://showmethemoney.gr/#standard-el"},
@@ -194,16 +194,17 @@ window.SMTM = {
     </a>
     <button class="menu-toggle" aria-controls="nav-en" aria-expanded="false" aria-label="Menu" type="button"><span></span><span></span></button>
     <nav class="navlinks" id="nav-en">
-      <a href="#truth-en">THE PROBLEM</a>
-      <a href="#curriculum-en">THE SYSTEM</a>
-      <a href="#anestis-en">YOUR MENTOR</a>
-      <a href="./tools.html">TOOLS</a>
-      <a href="#pricing-en">JOIN</a>
+      <a href="#truth-en">The problem</a>
+      <a href="#curriculum-en">Lessons</a>
+      <a href="#anestis-en">About Anestis</a>
+      <a href="./tools.html">Tools</a>
+      <a href="#pricing-en">Plans</a>
       <a href="#faq-en">FAQ</a>
-      <a class="menu-free" href="#free-en">START FREE</a>
+      <a class="menu-free" href="#free-en">Start free</a>
     </nav>
     <button class="lang-btn" data-setlang="el"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20Z"/></svg>ΕΛ</button>
-    <a class="btn btn--gold btn--sm" href="#core-en">Join Core <span class="arr">→</span></a>
+    <a class="btn btn--gold btn--sm" data-before-open data-discord="join" href="#top-en">Free on Discord <span class="arr" aria-hidden="true">→</span></a>
+    <a class="btn btn--gold btn--sm" data-when-open href="#core-en">Join Core <span class="arr">→</span></a>
   </div>
 </header>
 <main>
@@ -215,12 +216,11 @@ window.SMTM = {
     </div>
     <div class="headline">
       <h1>The road towards<br>€10,000 a month.</h1>
-      <p class="lede">I’ve invested on the Athens Stock Exchange for over 20 years. <strong>In 44 video lessons in Greek, I’ll show you how I choose stocks, what I risk and when I sell.</strong></p>
-      <a class="btn btn--gold buy" href="#core-en">Join Core <span><b data-price="core">€49</b>/mo</span><svg viewBox="0 0 36 16" width="36" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8H34L27 1M34 8L27 15"/></svg></a>
-      <p class="rate-lock"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.75 10V7a5.25 5.25 0 0 1 10.5 0v3"/><rect x="4" y="10" width="16" height="12" rx="1.8"/><path d="M12 15v2.5"/></svg>Your rate stays locked while you’re subscribed.</p>
-      <a class="promotion" href="#pricing-en" data-hero-offer></a>
+      <p class="lede">See how I pick stocks on the Athens Exchange.</p>
+      <a class="btn btn--gold buy" data-before-open href="https://discord.gg/fuRXzjDGcT" target="_blank" rel="noopener noreferrer" data-discord="join">Free lessons on Discord <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <a class="btn btn--gold buy" data-when-open href="#core-en">Join Core <span><b data-price="core">€49</b>/mo</span><svg viewBox="0 0 36 16" width="36" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8H34L27 1M34 8L27 15"/></svg></a>
     </div>
-    <a class="system-link" href="#truth-en">See what it costs you <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+    <a class="system-link" href="#truth-en" aria-label="See what it costs you"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
     <button class="motion" type="button" aria-label="Pause motion" aria-pressed="false">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 5V19M16 5V19"/><path d="M7 4L19 12L7 20Z"/></svg>
     </button>
@@ -568,8 +568,9 @@ window.SMTM = {
         <p class="passed-note" hidden>Imagine getting feedback like this at every step, from me and my team.</p>
       </div>
       <div class="lesson-actions">
-          <a class="btn btn--gold" href="#core-en">Join Core <span class="arr">→</span></a>
-          <a class="free-link" href="#free-en">Start free →</a>
+          <a class="btn btn--gold" data-before-open data-discord="join" href="#top-en">Free lessons on Discord <span class="arr" aria-hidden="true">→</span></a>
+          <a data-when-open class="btn btn--gold" href="#core-en">Join Core <span class="arr">→</span></a>
+          <a data-when-open class="free-link" href="#free-en">Start free →</a>
         </div>
     </div>
   </section>
@@ -598,12 +599,17 @@ window.SMTM = {
   <dialog class="cinema" aria-label="Your Mentor">
   <form method="dialog"><button aria-label="Close" type="submit">✕</button></form>
   <video controls playsinline preload="none" poster="./assets/anestis-film.webp" lang="el" src="./assets/anestis.mp4?v=1885e747d217"></video>
-  <div class="movie-foot"><b>Anestis</b><a class="btn btn--gold" href="#core-en">Join Core <span class="arr">→</span></a></div>
+  <div class="movie-foot">
+    <b>Anestis</b>
+    <a class="btn btn--gold" data-before-open data-discord="join" href="#top-en">Join Discord for free <span class="arr" aria-hidden="true">→</span></a>
+    <a data-when-open class="btn btn--gold" href="#core-en">Join Core <span class="arr">→</span></a>
+  </div>
 </dialog>
 
 <section class="sec pricing-sec" id="pricing-en" data-pricing-sec aria-labelledby="plans-en">
   <div class="shell plans">
     <h2 class="h2" id="plans-en">Choose how you want to learn.</h2>
+    <p class="plan-offer" data-plan-offer></p>
     <div class="tier-picker" role="group" aria-label="Choose a plan">
       <button type="button" data-tier="free" id="free-en" aria-controls="plan-free-en" aria-pressed="false">Free</button>
       <button type="button" data-tier="core" id="core-en" aria-controls="plan-core-en" aria-pressed="true">Core</button>
@@ -629,7 +635,8 @@ window.SMTM = {
           <li>Try my first lessons on Discord</li>
           <li>No card required</li>
         </ul>
-        <a class="btn btn--gold" href="#" data-cta="free">Join free <span aria-hidden="true">→</span></a>
+        <a class="btn btn--gold" href="https://discord.gg/fuRXzjDGcT" target="_blank" rel="noopener noreferrer" data-discord="join" data-cta="free">Join Discord for free <span class="arr" aria-hidden="true">→</span></a>
+        <p class="discord-path">Read the rules, then open <strong lang="el">#🎁δωρεάν-μαθήματα</strong>.</p>
       </div>
     </div>
 
@@ -772,8 +779,9 @@ window.SMTM = {
     <p role="status" hidden>The video couldn’t load. <a href="./assets/vault.mp4?v=68bc4952efae">Open video</a></p>
     <div class="movie-foot">
       <div><strong>The Vault</strong><span>7 lessons in Module 8</span></div>
-      <a class="btn btn--gold" href="#full-en">Choose Full <span data-price="otoFull">€327</span> <span aria-hidden="true">→</span></a>
-      <a class="btn btn--gold" href="#core-en" hidden>Choose Core <span><span data-price="core">€49</span>/mo</span> <span aria-hidden="true">→</span></a>
+      <a class="btn btn--gold" data-before-open data-discord="join" href="#top-en">Join Discord for free <span class="arr" aria-hidden="true">→</span></a>
+      <a data-when-open class="btn btn--gold" href="#full-en">Choose Full <span data-price="otoFull">€327</span> <span aria-hidden="true">→</span></a>
+      <a data-when-open class="btn btn--gold" href="#core-en" hidden>Choose Core <span><span data-price="core">€49</span>/mo</span> <span aria-hidden="true">→</span></a>
     </div>
   </dialog>
 
@@ -879,10 +887,16 @@ window.SMTM = {
     </div>
     <div class="close-message">
       <h2 class="h2">A year from now, will you still be saying “next month”?</h2>
-      <p class="lede">Imagine how differently you’d read a company’s results if you’d started a year ago. You can open the first lesson today and post your first question in Ask the Team.</p>
-      <p class="offer-close" data-closing></p>
-      <a class="btn btn--gold buy" href="#core-en">Lock in Core <span><b data-price="core">€49</b>/month</span><svg viewBox="0 0 36 16" width="36" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8H34M27 1L34 8L27 15"/></svg></a>
-      <p class="rate-lock"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.75 10V7a5.25 5.25 0 0 1 10.5 0v3"/><rect x="4" y="10" width="16" height="12" rx="1.8"/><path d="M12 15v2.5"/></svg>Keep your rate through every price rise while you stay subscribed.</p>
+      <div data-before-open>
+        <p class="lede">Watch your first lesson today. Join my Discord for free, no card needed.</p>
+        <a class="btn btn--gold" data-discord="join" href="#top-en">Free lessons on Discord <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <div data-when-open>
+        <p class="lede">Imagine how differently you’d read a company’s results if you’d started a year ago. You can open the first lesson today and post your first question in Ask the Team.</p>
+        <p class="offer-close" data-closing></p>
+        <a class="btn btn--gold buy" href="#core-en">Lock in Core <span><b data-price="core">€49</b>/month</span><svg viewBox="0 0 36 16" width="36" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8H34M27 1L34 8L27 15"/></svg></a>
+        <p class="rate-lock"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.75 10V7a5.25 5.25 0 0 1 10.5 0v3"/><rect x="4" y="10" width="16" height="12" rx="1.8"/><path d="M12 15v2.5"/></svg>Keep your rate through every price rise while you stay subscribed.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -939,9 +953,10 @@ window.SMTM = {
 </footer>
 
 <div class="sticky">
-  <div class="sticky-txt">Core <b data-price="core">€49</b><span>/mo</span></div>
-  <a class="free-link" href="#free-en">Start free →</a>
-  <a class="btn btn--gold" href="#core-en">Join Core <span class="arr">→</span></a>
+  <a class="btn btn--gold" data-before-open data-discord="join" href="#top-en">Free lessons on Discord <span class="arr" aria-hidden="true">→</span></a>
+  <div data-when-open class="sticky-txt">Core <b data-price="core">€49</b><span>/mo</span></div>
+  <a data-when-open class="free-link" href="#free-en">Start free →</a>
+  <a data-when-open class="btn btn--gold" href="#core-en">Join Core <span class="arr">→</span></a>
 </div>
 
 </div><!-- /lang-en -->
@@ -955,16 +970,17 @@ window.SMTM = {
     </a>
     <button class="menu-toggle" aria-controls="nav-el" aria-expanded="false" aria-label="Μενού" type="button"><span></span><span></span></button>
     <nav class="navlinks" id="nav-el">
-      <a href="#truth-el">ΤΟ ΠΡΟΒΛΗΜΑ</a>
-      <a href="#curriculum-el">ΤΟ ΣΥΣΤΗΜΑ</a>
-      <a href="#anestis-el">Ο ΜΕΝΤΟΡΑΣ</a>
-      <a href="./tools.html">ΕΡΓΑΛΕΙΑ</a>
-      <a href="#pricing-el">ΕΓΓΡΑΦΗ</a>
-      <a href="#faq-el">ΕΡΩΤΗΣΕΙΣ</a>
-      <a class="menu-free" href="#free-el">ΞΕΚΙΝΑ ΔΩΡΕΑΝ</a>
+      <a href="#truth-el">Το πρόβλημα</a>
+      <a href="#curriculum-el">Μαθήματα</a>
+      <a href="#anestis-el">Ο Ανέστης</a>
+      <a href="./tools.html">Εργαλεία</a>
+      <a href="#pricing-el">Πακέτα</a>
+      <a href="#faq-el">Ερωτήσεις</a>
+      <a class="menu-free" href="#free-el">Ξεκίνα δωρεάν</a>
     </nav>
     <button class="lang-btn" data-setlang="en"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20Z"/></svg>EN</button>
-    <a class="btn btn--gold btn--sm" href="#core-el">Πάρε το Core <span class="arr">→</span></a>
+    <a class="btn btn--gold btn--sm" data-before-open data-discord="join" href="#top-el">Δωρεάν στο Discord <span class="arr" aria-hidden="true">→</span></a>
+    <a class="btn btn--gold btn--sm" data-when-open href="#core-el">Πάρε το Core <span class="arr">→</span></a>
   </div>
 </header>
 <main>
@@ -976,12 +992,11 @@ window.SMTM = {
     </div>
     <div class="headline">
       <h1>Ο δρόμος προς τα<br>€10.000 τον μήνα.</h1>
-      <p class="lede">Επενδύω στο Χρηματιστήριο Αθηνών πάνω από 20 χρόνια. <strong>Σε 44 βιντεομαθήματα σου δείχνω από την αρχή πώς διαλέγω μετοχές, τι ρισκάρω και πότε πουλάω.</strong></p>
-      <a class="btn btn--gold buy" href="#core-el">Πάρε το Core <span><b data-price="core">€49</b>/μήνα</span><svg viewBox="0 0 36 16" width="36" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8H34L27 1M34 8L27 15"/></svg></a>
-      <p class="rate-lock"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.75 10V7a5.25 5.25 0 0 1 10.5 0v3"/><rect x="4" y="10" width="16" height="12" rx="1.8"/><path d="M12 15v2.5"/></svg>Η τιμή σου μένει ίδια όσο συνεχίζεις τη συνδρομή.</p>
-      <a class="promotion" href="#pricing-el" data-hero-offer></a>
+      <p class="lede">Δες πώς διαλέγω μετοχές στο Χρηματιστήριο Αθηνών.</p>
+      <a class="btn btn--gold buy" data-before-open href="https://discord.gg/fuRXzjDGcT" target="_blank" rel="noopener noreferrer" data-discord="join">Δωρεάν μαθήματα στο Discord <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <a class="btn btn--gold buy" data-when-open href="#core-el">Πάρε το Core <span><b data-price="core">€49</b>/μήνα</span><svg viewBox="0 0 36 16" width="36" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8H34L27 1M34 8L27 15"/></svg></a>
     </div>
-    <a class="system-link" href="#truth-el">Δες τι σου κοστίζει <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+    <a class="system-link" href="#truth-el" aria-label="Δες τι σου κοστίζει"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
     <button class="motion" type="button" aria-label="Παύση κίνησης" aria-pressed="false">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 5V19M16 5V19"/><path d="M7 4L19 12L7 20Z"/></svg>
     </button>
@@ -1329,8 +1344,9 @@ window.SMTM = {
         <p class="passed-note" hidden>Φαντάσου να έχεις εμένα και την ομάδα μου δίπλα σου σε κάθε βήμα.</p>
       </div>
       <div class="lesson-actions">
-          <a class="btn btn--gold" href="#core-el">Πάρε το Core <span class="arr">→</span></a>
-          <a class="free-link" href="#free-el">Ξεκίνα δωρεάν →</a>
+          <a class="btn btn--gold" data-before-open data-discord="join" href="#top-el">Δωρεάν μαθήματα στο Discord <span class="arr" aria-hidden="true">→</span></a>
+          <a data-when-open class="btn btn--gold" href="#core-el">Πάρε το Core <span class="arr">→</span></a>
+          <a data-when-open class="free-link" href="#free-el">Ξεκίνα δωρεάν →</a>
         </div>
     </div>
   </section>
@@ -1359,12 +1375,17 @@ window.SMTM = {
   <dialog class="cinema" aria-label="Ο μέντοράς σου">
   <form method="dialog"><button aria-label="Κλείσιμο" type="submit">✕</button></form>
   <video controls playsinline preload="none" poster="./assets/anestis-film.webp" lang="el" src="./assets/anestis.mp4?v=1885e747d217"></video>
-  <div class="movie-foot"><b>Ανέστης</b><a class="btn btn--gold" href="#core-el">Πάρε το Core <span class="arr">→</span></a></div>
+  <div class="movie-foot">
+    <b>Ανέστης</b>
+    <a class="btn btn--gold" data-before-open data-discord="join" href="#top-el">Μπες δωρεάν στο Discord <span class="arr" aria-hidden="true">→</span></a>
+    <a data-when-open class="btn btn--gold" href="#core-el">Πάρε το Core <span class="arr">→</span></a>
+  </div>
 </dialog>
 
 <section class="sec pricing-sec" id="pricing-el" data-pricing-sec aria-labelledby="plans-el">
   <div class="shell plans">
     <h2 class="h2" id="plans-el">Πώς θέλεις να μάθεις;</h2>
+    <p class="plan-offer" data-plan-offer></p>
     <div class="tier-picker" role="group" aria-label="Επιλογή πακέτου">
       <button type="button" data-tier="free" id="free-el" aria-controls="plan-free-el" aria-pressed="false">Free</button>
       <button type="button" data-tier="core" id="core-el" aria-controls="plan-core-el" aria-pressed="true">Core</button>
@@ -1390,7 +1411,8 @@ window.SMTM = {
           <li>Δες τα πρώτα μαθήματα στο Discord</li>
           <li>Δεν χρειάζεσαι κάρτα</li>
         </ul>
-        <a class="btn btn--gold" href="#" data-cta="free">Μπες δωρεάν <span aria-hidden="true">→</span></a>
+        <a class="btn btn--gold" href="https://discord.gg/fuRXzjDGcT" target="_blank" rel="noopener noreferrer" data-discord="join" data-cta="free">Μπες δωρεάν στο Discord <span class="arr" aria-hidden="true">→</span></a>
+        <p class="discord-path">Διάβασε τους κανόνες και άνοιξε το <strong lang="el">#🎁δωρεάν-μαθήματα</strong>.</p>
       </div>
     </div>
 
@@ -1533,8 +1555,9 @@ window.SMTM = {
     <p role="status" hidden>Το βίντεο δεν φορτώθηκε. <a href="./assets/vault.mp4?v=68bc4952efae">Άνοιξε το βίντεο</a></p>
     <div class="movie-foot">
       <div><strong>Το Θησαυροφυλάκιο</strong><span>7 μαθήματα στην ενότητα 8</span></div>
-      <a class="btn btn--gold" href="#full-el">Επιλέγω Full <span data-price="otoFull">€327</span> <span aria-hidden="true">→</span></a>
-      <a class="btn btn--gold" href="#core-el" hidden>Επιλέγω Core <span><span data-price="core">€49</span>/μήνα</span> <span aria-hidden="true">→</span></a>
+      <a class="btn btn--gold" data-before-open data-discord="join" href="#top-el">Μπες δωρεάν στο Discord <span class="arr" aria-hidden="true">→</span></a>
+      <a data-when-open class="btn btn--gold" href="#full-el">Επιλέγω Full <span data-price="otoFull">€327</span> <span aria-hidden="true">→</span></a>
+      <a data-when-open class="btn btn--gold" href="#core-el" hidden>Επιλέγω Core <span><span data-price="core">€49</span>/μήνα</span> <span aria-hidden="true">→</span></a>
     </div>
   </dialog>
 
@@ -1640,10 +1663,16 @@ window.SMTM = {
     </div>
     <div class="close-message">
       <h2 class="h2">Σε έναν χρόνο από σήμερα, θα λες ακόμα «από τον άλλο μήνα»;</h2>
-      <p class="lede">Σκέψου πόσο διαφορετικά θα διάβαζες σήμερα τα αποτελέσματα μιας εταιρείας αν είχες ξεκινήσει πέρσι. Άνοιξε το πρώτο μάθημα σήμερα και γράψε την πρώτη σου ερώτηση στο «Ρώτα την Ομάδα».</p>
-      <p class="offer-close" data-closing></p>
-      <a class="btn btn--gold buy" href="#core-el">Κλείδωσε το Core <span><b data-price="core">€49</b>/μήνα</span><svg viewBox="0 0 36 16" width="36" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8H34M27 1L34 8L27 15"/></svg></a>
-      <p class="rate-lock"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.75 10V7a5.25 5.25 0 0 1 10.5 0v3"/><rect x="4" y="10" width="16" height="12" rx="1.8"/><path d="M12 15v2.5"/></svg>Όσο συνεχίζεις τη συνδρομή σου, οι αυξήσεις δεν σε αγγίζουν.</p>
+      <div data-before-open>
+        <p class="lede">Δες το πρώτο μάθημα σήμερα. Μπες δωρεάν στο Discord, χωρίς κάρτα.</p>
+        <a class="btn btn--gold" data-discord="join" href="#top-el">Δωρεάν μαθήματα στο Discord <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <div data-when-open>
+        <p class="lede">Σκέψου πόσο διαφορετικά θα διάβαζες σήμερα τα αποτελέσματα μιας εταιρείας αν είχες ξεκινήσει πέρσι. Άνοιξε το πρώτο μάθημα σήμερα και γράψε την πρώτη σου ερώτηση στο «Ρώτα την Ομάδα».</p>
+        <p class="offer-close" data-closing></p>
+        <a class="btn btn--gold buy" href="#core-el">Κλείδωσε το Core <span><b data-price="core">€49</b>/μήνα</span><svg viewBox="0 0 36 16" width="36" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8H34M27 1L34 8L27 15"/></svg></a>
+        <p class="rate-lock"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.75 10V7a5.25 5.25 0 0 1 10.5 0v3"/><rect x="4" y="10" width="16" height="12" rx="1.8"/><path d="M12 15v2.5"/></svg>Όσο συνεχίζεις τη συνδρομή σου, οι αυξήσεις δεν σε αγγίζουν.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -1700,19 +1729,20 @@ window.SMTM = {
 </footer>
 
 <div class="sticky">
-  <div class="sticky-txt">Core <b data-price="core">€49</b><span>/μήνα</span></div>
-  <a class="free-link" href="#free-el">Ξεκίνα δωρεάν →</a>
-  <a class="btn btn--gold" href="#core-el">Πάρε το Core <span class="arr">→</span></a>
+  <a class="btn btn--gold" data-before-open data-discord="join" href="#top-el">Δωρεάν μαθήματα στο Discord <span class="arr" aria-hidden="true">→</span></a>
+  <div data-when-open class="sticky-txt">Core <b data-price="core">€49</b><span>/μήνα</span></div>
+  <a data-when-open class="free-link" href="#free-el">Ξεκίνα δωρεάν →</a>
+  <a data-when-open class="btn btn--gold" href="#core-el">Πάρε το Core <span class="arr">→</span></a>
 </div>
 
 </div><!-- /lang-el -->
-<script src="./assets/home.js?v=3e13d87a697d"></script>
+<script src="./assets/home.js?v=8f728a5c7761"></script>
 <script src="./assets/nav.js?v=02b4dbd057f6"></script>
 <script src="./assets/guidance.js?v=8659df9ada84"></script>
 <script src="./assets/captions.js?v=ff2fc0fea13c"></script>
 <script src="./assets/folio.js?v=32fbac7c140d"></script>
 <script src="./assets/landscape.js?v=11930f69d5c2"></script>
-<script type="module" src="./assets/vibe.js?v=851a4eb40b4e"></script>
+<script type="module" src="./assets/vibe.js?v=6035a1186712"></script>
 <script type="module" src="/insights/bootstrap.js?v=26d4bd39bb62"></script>
 </body>
 </html>

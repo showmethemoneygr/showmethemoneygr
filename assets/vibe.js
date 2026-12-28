@@ -105,6 +105,7 @@ if (standalone) {
     button.className = 'music-return';
     button.type = 'button';
     button.setAttribute('aria-label','Vibe Room');
+    button.title = 'Vibe Room';
     button.setAttribute('aria-haspopup','dialog');
     button.innerHTML = '<i></i><i></i><i></i>';
     button.addEventListener('click', open);
@@ -115,7 +116,7 @@ if (standalone) {
     link.href = './vibe.html';
     link.className = 'open-room';
     link.setAttribute('aria-haspopup','dialog');
-    link.textContent = nav.matches('.navlinks') ? 'VIBE ROOM' : 'Vibe Room';
+    link.textContent = 'Vibe Room';
     link.addEventListener('click',open);
     nav.querySelector('[href="./tools.html"]').after(link);
   }

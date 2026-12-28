@@ -2,13 +2,11 @@
   const mail=SMTM.contactEmail;
   const plans={core:'Core', elite:'Elite', otoStd:'Standard Access', otoFull:'Full Access'};
   const checkoutButtons=[...document.querySelectorAll('.plan [data-cta]')];
-  checkoutButtons.forEach(button=>{
-    button.dataset.label=button.firstChild.textContent;
-    if(button.dataset.cta==='free'){
-      button.href=SMTM.free;
-      button.target='_blank';
-      button.rel='noopener';
-    }
+  checkoutButtons.forEach(button=>button.dataset.label=button.firstChild.textContent);
+  document.querySelectorAll('[data-discord="join"]').forEach(link=>{
+    link.href=SMTM.free;
+    link.target='_blank';
+    link.rel='noopener noreferrer';
   });
 
   const opensAt = Date.parse(SMTM.paidOpensAt);
@@ -16,11 +14,17 @@
   let waiting = Date.now() < opensAt;
   let latestOffer;
 
-  function addCountdown(button) {
-    const greek = button.closest('.lang').lang === 'el';
-    const date = new Intl.DateTimeFormat(greek ? 'el-GR' : 'en-GB', {
+  function openingDate(lang) {
+    return new Intl.DateTimeFormat(lang === 'el' ? 'el-GR' : 'en-GB', {
       day:'numeric', month:'long', timeZone:'Europe/Athens'
     }).format(opensAt);
+  }
+
+  function addCountdown(button) {
+    const scope = button.closest('.lang');
+    const greek = scope.lang === 'el';
+    const tier = button.closest('.plan').querySelector('h3').textContent;
+    const date = openingDate(scope.lang);
     const labels = greek ? ['Ημέρες','Ώρες','Λεπτά','Δευτ.'] : ['Days','Hours','Minutes','Seconds'];
     const timer = document.createElement('div');
     timer.className = 'launch-clock';
@@ -30,11 +34,14 @@
         <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
           <rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>
         </svg>
-        ${greek ? 'Ανοίγει στις ' : 'Opens on '}${date}
       </time>
       <div role="timer">${labels.map(label => '<span><b></b>'+label+'</span>').join('')}</div>`;
+    timer.querySelector('time').append(greek ? `Το ${tier} ανοίγει στις ${date}` : `${tier} opens on ${date}`);
+    const invite = scope.querySelector('.headline [data-discord]').cloneNode(true);
+    invite.classList.remove('buy');
+    timer.append(invite, scope.querySelector('.plan--free .discord-path').cloneNode(true));
     button.before(timer);
-    timers.push({timer,button,digits:timer.querySelectorAll('b')});
+    timers.push({timer,button,digits:timer.querySelectorAll('[role=timer] b')});
   }
 
   // One deadline for every plan, language and visitor, including tabs left open.
@@ -46,9 +53,15 @@
       waiting = false;
       document.removeEventListener('visibilitychange', updateLaunch);
       window.removeEventListener('pageshow', updateLaunch);
+      const active = document.activeElement;
+      const action = active?.closest('[data-before-open]');
       applyOffer(latestOffer);
+      if (action) {
+        const replacement = action.parentElement.querySelector('a.btn[data-when-open]:not([hidden]), [data-when-open] .btn');
+        replacement?.focus({preventScroll:true});
+      }
       for (const {timer,button} of timers) {
-        if (document.activeElement === timer) button.focus({preventScroll:true});
+        if (timer.contains(active)) button.focus({preventScroll:true});
         timer.remove();
       }
       timers.length = 0;
@@ -95,6 +108,7 @@
   document.querySelectorAll('[data-mailto]').forEach(function(a){if(mail)a.href='mailto:'+mail});
 
   function applyOffer(offer) {
+    document.documentElement.classList.toggle('sales-open', !waiting);
     const regular={core:89,elite:299,otoStd:497,otoFull:597};
     const current=offer.sale ? {core:49,elite:199,otoStd:297,otoFull:327} : regular;
     setCheckouts(current);
@@ -102,7 +116,9 @@
       var scope=document.querySelector('.lang-'+lang);if(!scope)return;
       scope.querySelector('[data-vault-difference]').textContent='€'+(current.otoFull-current.otoStd);
       var campaign=lang==='el' ? offer.heroEl : offer.heroEn;
-      scope.querySelector('[data-hero-offer]').textContent=campaign;
+      scope.querySelector('[data-plan-offer]').textContent=waiting
+        ? (lang==='el' ? 'Οι εγγραφές ανοίγουν στις ' : 'Paid plans open on ')+openingDate(lang)+'.'
+        : campaign;
       const closing=scope.querySelector('[data-closing]');
       if (offer.regularDate) {
         const when=offer.regularDate.toLocaleDateString(lang==='el'?'el-GR':'en-GB', {
@@ -222,7 +238,7 @@
     if(navs)onScroll();
   }
   // Land directly on shared sections, then restore smooth in-page navigation.
-  if (/^#(faq|compare|lessons|progress|practice)-(el|en)$/.test(location.hash)) {
+  if (/^#(faq|compare|lessons|progress|practice|free|core|elite|standard|full|pricing)-(el|en)$/.test(location.hash)) {
     const style=document.documentElement.style;
     style.scrollBehavior='auto';
     addEventListener('pageshow',()=>requestAnimationFrame(()=>style.removeProperty('scroll-behavior')),{once:true});
@@ -254,7 +270,11 @@
   function updateScroll(){
     rafTick=false;
     var y=scrollY||0;
-    navs.forEach(function(n){n.classList.toggle('stuck',y>30)});
+    navs.forEach(function(n){
+      n.classList.toggle('stuck',y>30);
+      const headline=n.parentElement.querySelector('.headline');
+      n.classList.toggle('past-headline',headline.getBoundingClientRect().bottom <= n.offsetHeight);
+    });
     let active;
     for (const entry of sections) {
       if (entry.target.offsetWidth && entry.target.getBoundingClientRect().top <= innerHeight * .4) active = entry;
