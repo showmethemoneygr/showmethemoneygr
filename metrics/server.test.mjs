@@ -15,7 +15,9 @@ test('private reporting and signed attribution',async t=>{
  const service=spawn(process.execPath,[fileURLToPath(new URL('./server.mjs',import.meta.url))],{
   env:{...process.env,SMTM_DIR:dir,SMTM_ADMIN_TOKEN:token,LEMON_WEBHOOK_SECRET:secret,PORT:String(port),SITE_ORIGIN:origin}
  });
- t.after(()=>{service.kill();rmSync(dir,{recursive:true,force:true})});
+ // Windows holds the temporary SQLite files until the server has exited.
+ const stopped=new Promise(resolve=>service.once('close',resolve));
+ t.after(async()=>{service.kill();await stopped;rmSync(dir,{recursive:true,force:true})});
  const api=origin+'/insights/';
  for(let i=0;i<60;i++){
   try{if((await fetch(api)).ok)break}catch{}
