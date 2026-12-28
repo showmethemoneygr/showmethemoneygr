@@ -36,7 +36,7 @@
 <link rel="stylesheet" href="./assets/components.css?v=a75dc8edcc44">
 <link rel="stylesheet" href="./assets/home.css?v=3e0436b7135c">
 <link rel="stylesheet" href="./assets/guidance.css?v=c4c35de01d87">
-<link rel="stylesheet" href="./assets/plans.css?v=eea8b624cf58">
+<link rel="stylesheet" href="./assets/plans.css?v=a8ea2500cf3e">
 
 <script type="application/ld+json">
 {
@@ -143,12 +143,25 @@ window.SMTM = {
 <link rel="icon" href="./logo.png">
 </head>
 <body class="el">
-<!-- Reusable illustrations for the module assessment and sample question. -->
+<!-- Reusable illustrations for assessments and the Elite pass. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="brass" x2="1" y2=".4">
       <stop stop-color="#ad722f"/><stop offset=".3" stop-color="#ffe8ac"/><stop offset=".52" stop-color="#ffd076"/><stop offset="1" stop-color="#b87b31"/>
     </linearGradient>
+    <g id="elite-channel">
+      <circle cx="20" cy="10" r="5.5"/>
+      <path d="M10 32v-3a10 10 0 0 1 20 0v3H10ZM15 27v5m10-5v5"/>
+      <path d="M9.5 10a4.5 4.5 0 1 0 0 9M30.5 10a4.5 4.5 0 1 1 0 9M8 22a7 7 0 0 0-6 7h4m26-7a7 7 0 0 1 6 7h-4"/>
+    </g>
+    <g id="elite-conversation">
+      <path d="M7 5h17a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H14l-7 6v-6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/>
+      <path d="M33 13a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4v5l-7-5h-7a4 4 0 0 1-4-4M9 12h13M9 17h8"/>
+    </g>
+    <g id="elite-portfolio">
+      <path d="M17 6a15.5 15.5 0 1 0 17 17H17ZM22 3v15h15A16 16 0 0 0 22 3Z"/>
+      <path d="m17 23 10 10M26 13l4-4m0 5 2-2"/>
+    </g>
     <g id="study-book">
       <path d="M9 26q23-5 39 8 16-13 39-8v49q-22-4-35 4h-8q-13-8-35-4z" fill="#112c51"/>
       <path d="M14 22q16-4 34 8 18-12 34-8v47q-17-2-34 7-17-9-34-7z" fill="#081936"/>
@@ -693,15 +706,20 @@ window.SMTM = {
           <span>/month</span>
           <s data-was="elite">€299</s>
         </div>
-        <ul class="plan-cmp" role="list">
-          <li>Everything in Core</li>
-          <li><a class="grading-link" href="#progress-en">Tests graded by me and my team. Pass to unlock the next module.</a></li>
-          <li>Access to advanced tools</li>
-          <li>Private Q&amp;A with me, including follow-ups</li>
-          <li>Monthly session on portfolio risk</li>
-          <li>I limit the private chat to 10 members so I can give you individual attention</li>
-          <li><button type="button" class="discord-benefit" aria-haspopup="dialog" aria-controls="news-en">Daily Market News in plain Greek</button></li>
-          <li><button type="button" class="discord-benefit" aria-haspopup="dialog" aria-controls="gems-en">Daily Gems on Discord, 7 days a week</button></li>
+        <a class="includes-core" href="#core-en"><span>Everything in Core</span> <span aria-hidden="true">→</span></a>
+        <ul class="elite-benefits" role="list">
+          <li>
+            <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#elite-channel"/></svg>
+            <div><strong>Private Discord channel</strong>Limited to 10 members.</div>
+          </li>
+          <li>
+            <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#elite-conversation"/></svg>
+            <div><strong>One-on-one Q&amp;A with me</strong>You can ask follow-up questions in private.</div>
+          </li>
+          <li>
+            <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#elite-portfolio"/></svg>
+            <div><strong>Monthly portfolio risk session</strong>We can use your own portfolio as an example.</div>
+          </li>
         </ul>
         <p class="plan-lock"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.75 10V7a5.25 5.25 0 0 1 10.5 0v3"/><rect x="4" y="10" width="16" height="12" rx="1.8"/><path d="M12 15v2.5"/></svg><span>Rate locked while you’re subscribed.</span></p>
         <a class="btn btn--gold check-elite" hidden data-cta="elite">Check availability <span aria-hidden="true">→</span></a>
@@ -1503,15 +1521,20 @@ window.SMTM = {
           <span>/μήνα</span>
           <s data-was="elite">€299</s>
         </div>
-        <ul class="plan-cmp" role="list">
-          <li>Όλα όσα έχει το Core</li>
-          <li><a class="grading-link" href="#progress-el">Η ομάδα μου κι εγώ βαθμολογούμε κάθε τεστ. Περνάς και ξεκλειδώνεις την επόμενη ενότητα.</a></li>
-          <li>Πρόσβαση στα προηγμένα εργαλεία</li>
-          <li>Ιδιωτική συζήτηση και ερωτήσεις μαζί μου</li>
-          <li>Μηνιαία ανάλυση ρίσκου χαρτοφυλακίου</li>
-          <li>Ιδιωτικό κανάλι με έως 10 μέλη, ώστε να έχω χρόνο για τον καθένα σας</li>
-          <li><button type="button" class="discord-benefit" aria-haspopup="dialog" aria-controls="news-el">Καθημερινά νέα στο Discord</button></li>
-          <li><button type="button" class="discord-benefit" aria-haspopup="dialog" aria-controls="gems-el">Daily Gems, 7 μέρες την εβδομάδα</button></li>
+        <a class="includes-core" href="#core-el"><span>Όλα όσα περιλαμβάνει το Core</span> <span aria-hidden="true">→</span></a>
+        <ul class="elite-benefits" role="list">
+          <li>
+            <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#elite-channel"/></svg>
+            <div><strong>Ιδιωτικό κανάλι στο Discord</strong>Έως 10 μέλη.</div>
+          </li>
+          <li>
+            <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#elite-conversation"/></svg>
+            <div><strong>Προσωπική συζήτηση μαζί μου</strong>Μπορείς να επανέλθεις με νέες ερωτήσεις.</div>
+          </li>
+          <li>
+            <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#elite-portfolio"/></svg>
+            <div><strong>Μηνιαία συνάντηση για το ρίσκο</strong>Μπορούμε να δούμε το δικό σου χαρτοφυλάκιο.</div>
+          </li>
         </ul>
         <p class="plan-lock"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.75 10V7a5.25 5.25 0 0 1 10.5 0v3"/><rect x="4" y="10" width="16" height="12" rx="1.8"/><path d="M12 15v2.5"/></svg><span>Ίδια τιμή όσο μένεις μέλος.</span></p>
         <a class="btn btn--gold check-elite" hidden data-cta="elite">Έλεγξε τη διαθεσιμότητα <span aria-hidden="true">→</span></a>
@@ -1809,7 +1832,7 @@ window.SMTM = {
 <script src="./assets/nav.js?v=02b4dbd057f6"></script>
 <script src="./assets/guidance.js?v=8659df9ada84"></script>
 <script src="./assets/captions.js?v=ff2fc0fea13c"></script>
-<script src="./assets/folio.js?v=df9d9417bbd8"></script>
+<script src="./assets/folio.js?v=dfcf6bd4c03c"></script>
 <script src="./assets/landscape.js?v=11930f69d5c2"></script>
 <script type="module" src="./assets/vibe.js?v=6035a1186712"></script>
 <script type="module" src="/insights/bootstrap.js?v=26d4bd39bb62"></script>

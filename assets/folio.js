@@ -215,7 +215,7 @@
   }
   scopes.forEach(scope => {
     course(scope);
-    // Core and Elite open the same two guides in the current language.
+    // Show the Discord guides in the current language.
     scope.querySelectorAll('.discord-benefit').forEach(button => {
       const guide = document.getElementById(button.getAttribute('aria-controls'));
       button.addEventListener('click', () => {

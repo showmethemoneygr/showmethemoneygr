@@ -52,7 +52,7 @@ test('Both homepages offer one action at a time and share the free lesson invite
   }
 });
 
-test('Free previews Sunday news and only Core and Elite include the two Discord guides', () => {
+test('Free previews Sunday news, Core lists both guides and Elite links to Core', () => {
   const week = ['Mikrometoxos Monday','Tale Tuesday','Winning Wednesday','Theory Thursday',
     'Finish-It Friday','Smart-Read Saturday','Self-Analysing Sunday'];
   for (const lang of ['el','en']) {
@@ -64,14 +64,27 @@ test('Free previews Sunday news and only Core and Elite include the two Discord 
     for (const tier of ['free','core','elite','standard','full']) {
       const list = pricing.split('id="plan-'+tier+'-'+lang+'"')[1].split('</ul>')[0];
       const guides = [...list.matchAll(/aria-controls="((?:news|gems)-\w+)"/g)].map(m=>m[1]);
-      assert.deepEqual(guides, ['core','elite'].includes(tier) ? ['news-'+lang,'gems-'+lang] : []);
+      assert.deepEqual(guides, tier === 'core' ? ['news-'+lang,'gems-'+lang] : []);
     }
     const guide = name => pricing.split('id="'+name+'-'+lang+'"')[1].split('</dialog>')[0];
     assert.ok(guide('news').includes('#📰καθημερινά-νέα'));
+    assert.match(guide('news'), /Core (?:and|και του) Elite/);
     const gems = guide('gems');
     assert.ok(gems.includes('#💎καθημερινά-διαμάντια'));
     assert.deepEqual([...gems.matchAll(/<dt\b[^>]*>([^<]+)<\/dt>/g)].map(m=>m[1]), week);
     assert.match(gems, /TradingView[^<]+<strong>#📊finish-it-friday<\/strong>/);
+  }
+});
+
+test('Elite includes Core once and lists only its three additional benefits', () => {
+  for (const lang of ['el','en']) {
+    const elite = home.split('id="plan-elite-'+lang+'"')[1].split('id="plan-standard-'+lang+'"')[0];
+    assert.equal(elite.split('href="#core-'+lang+'"').length-1, 1);
+    assert.doesNotMatch(elite, /grading-link|advanced tools|προηγμένα εργαλεία|Daily Gems|discord-benefit/);
+    assert.equal(elite.match(/<li>/g).length, 3);
+    assert.match(elite, /10 (?:μέλη|members)/);
+    assert.match(elite, /follow-up questions|νέες ερωτήσεις/);
+    assert.match(elite, /Monthly portfolio risk|Μηνιαία συνάντηση για το ρίσκο/);
   }
 });
 
@@ -188,6 +201,7 @@ test('Only Core and Elite require graded progression, with the same public sampl
     const [deck, progress] = modules.split('id="progress-'+lang+'"');
     assert.equal(deck.match(/class="leaf"/g).length, 8);
     const steps = progress.split('id="practice-'+lang+'"')[0];
+    assert.match(steps, /Core (?:and|και) Elite/);
     assert.equal(steps.match(/<li>/g).length, 4);
     assert.ok(steps.includes('href="#practice-'+lang+'"'));
     const sample = section.split('id="practice-'+lang+'"')[1];
@@ -195,7 +209,7 @@ test('Only Core and Elite require graded progression, with the same public sampl
     assert.deepEqual([...sample.matchAll(/<button type="button">\+(\d+)%/g)].map(m=>m[1]), ['15','20','25']);
     for (const tier of ['free','core','elite','standard','full']) {
       const benefits = home.split('id="plan-'+tier+'-'+lang+'"')[1].split('</ul>')[0];
-      assert.equal(benefits.includes('href="#progress-'+lang+'"'), ['core','elite'].includes(tier));
+      assert.equal(benefits.includes('href="#progress-'+lang+'"'), tier === 'core');
       assert.equal(/without graded tests|χωρίς εξετάσεις/.test(benefits), ['standard','full'].includes(tier));
     }
   }
