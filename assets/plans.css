@@ -3,10 +3,8 @@
 .plans{max-width:1120px;padding-bottom:clamp(72px,8vw,132px)}
 .plans .h2{text-align:center}
 .plan-offer:not(:empty){margin-top:16px;color:var(--gold-lt);text-align:center;text-wrap:balance}
-.tier-picker{
-  display:flex;justify-content:center;align-items:stretch;gap:clamp(22px,4.3vw,76px);
-  margin:clamp(32px,4vw,58px) auto clamp(46px,5vw,76px)
-}
+.tier-picker{margin:clamp(24px,2.8vw,42px) auto clamp(26px,3vw,44px);text-align:center}
+.tier-picker [role=group]{display:flex;justify-content:center;align-items:stretch;gap:clamp(32px,5vw,76px)}
 .tier-picker button{
   font:530 clamp(1.12rem,1.65vw,1.36rem)/1.24 var(--disp);color:var(--dimmer);
   min-height:44px;min-width:44px;padding:12px 4px;position:relative;scroll-margin-top:28px;transition:color .24s
@@ -18,6 +16,13 @@
 .tier-picker button:hover{color:var(--bone)}
 .tier-picker [aria-pressed=true]{color:var(--gold)}
 .tier-picker [aria-pressed=true]::after{transform:scaleX(1)}
+.tier-picker small{display:block;font:450 .92rem/1.4 var(--body);margin-top:3px}
+.payment-path{
+  display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-top:6px;
+  color:var(--dim);font:450 .99rem/1.4 var(--body)
+}
+.payment-path span{font-size:1.21em;color:var(--gold)}
+.payment-path:is(:hover,:focus-visible){color:var(--gold-lt);text-decoration:underline;text-underline-offset:4px}
 .plan{display:grid;grid-template-columns:1.14fr 1fr;gap:9%;align-items:center}
 .pass{
   container-type:inline-size;align-self:start;margin-top:24px;
@@ -76,6 +81,19 @@
 .price-line{display:flex;align-items:baseline;gap:6px;font:450 1.22rem var(--body);color:var(--dim);flex-wrap:wrap}
 .plan-price{font:620 clamp(3.1rem,5vw,4.3rem)/1 var(--disp);color:var(--bone);letter-spacing:-.035em}
 .price-line s{align-self:center;font-size:1.45rem;color:var(--dimmer);margin-left:18px;text-decoration-thickness:1.5px}
+.discount-tag{
+  position:relative;align-self:center;white-space:nowrap;margin-left:10px;padding:7px 13px 7px 23px;
+  clip-path:polygon(0 50%,12px 0,100% 0,100% 100%,12px 100%);
+  color:#091429;background:var(--gold);font:700 1.07rem/1.2 var(--disp);font-variant-numeric:tabular-nums
+}
+.discount-tag::before{
+  content:'';position:absolute;left:10px;top:calc(50% - 2.5px);width:5px;height:5px;
+  background:var(--ink);border-radius:50%
+}
+.discount-note{
+  flex:0 0 100%;margin-top:8px;color:var(--dim);font:450 1.03rem/1.5 var(--body);text-wrap:balance
+}
+.discount-note strong{white-space:nowrap;color:var(--gold-lt);font-weight:620}
 .plan-cmp{display:grid;gap:14px;margin:30px 0 22px;list-style:none;font:460 clamp(1.07rem,1.36vw,1.19rem)/1.42 var(--body)}
 .plan-cmp li{display:flex;align-items:baseline;gap:15px}
 .plan-cmp li::before{
@@ -112,7 +130,7 @@
 .includes-core span[aria-hidden]{color:var(--gold);font-size:1.3em}
 .includes-core:hover{color:var(--gold-lt)}
 .plan--elite .plan-lock{color:var(--dim);font-size:.95rem}
-.plan--elite .check-elite,.seat-modal .btn{background:linear-gradient(105deg,#dca854,#ffe6ab 45%,#f0c376)}
+.plan--elite .check-elite,.plan--elite .discount-tag,.seat-modal .btn{background:linear-gradient(105deg,#dca854,#ffe6ab 45%,#f0c376)}
 .plan--elite .check-elite:hover,.seat-modal .btn:hover{background:#ffe4a9}
 .seat-modal{background:#09090a;border:1px solid var(--hair-gold);color:var(--gold-lt)}
 .seat-modal .spinner{border-color:var(--hair-gold);border-top-color:var(--gold)}
@@ -287,14 +305,15 @@
   .pass{width:85%;margin:0 auto}
   .pass-print{transform:perspective(1200px) rotateX(0deg) rotateY(0deg) rotateZ(-2deg)}
   .price-line{justify-content:center}
-  .tier-picker{gap:0;flex-wrap:wrap;justify-content:space-between;max-width:500px}
-  .tier-picker button{padding:12px 3px;font-size:clamp(.96rem,4vw,1.2rem);scroll-margin-top:10px}
+  .discount-note{text-align:center}
+  .tier-picker button{padding:10px 4px;font-size:clamp(1.05rem,4.5vw,1.2rem);scroll-margin-top:10px}
 }
 @media(max-width:560px){
   .plan{gap:32px}
   .plans .h2{font-size:clamp(1.65rem,7.6vw,2.35rem)}
   .plan-cmp li{text-wrap:pretty}
-  .tier-picker{margin:22px auto 32px}
+  .tier-picker{margin:18px auto 22px}
+  .payment-path{font-size:.91rem;margin-top:2px}
   .pass{width:86%;max-width:330px}
   .price-line{font-size:1.07rem}
   .price-line s{font-size:1.23rem}
@@ -302,6 +321,19 @@
   .plan-details .btn{margin-top:20px;min-height:54px}
   .order-info{font-size:.9rem}
   .order-info a{display:inline-block;min-width:44px;padding:8px 0;margin-block:-8px}
+}
+/* The two-column layout gives prices a phone-sized column on small tablets. */
+@media(max-width:560px),(min-width:831px) and (max-width:1000px){
+  .price-line:has(.discount-tag){font-size:1.04rem}
+  .price-line:has(.discount-tag) s{margin-left:6px;font-size:1.15rem}
+  .discount-tag{margin-left:4px;padding:6px 9px 6px 19px;font-size:.94rem}
+  .discount-tag::before{left:9px;width:4px;height:4px;top:calc(50% - 2px)}
+  .discount-note{font-size:.95rem}
+}
+@media(max-width:390px){
+  .price-line:has(.discount-tag){gap:4px;font-size:.95rem}
+  .price-line:has(.discount-tag) .plan-price{font-size:12vw}
+  .price-line:has(.discount-tag) s{font-size:1.04rem;margin-left:3px}
 }
 @media(prefers-reduced-motion:reduce){
   .pass-print,.pass-print::after,.tier-picker button::after,.lock-demo summary::after,

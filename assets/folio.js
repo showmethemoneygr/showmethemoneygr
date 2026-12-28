@@ -192,7 +192,15 @@
     if (tier !== name) releasePass();
     const previous = tier;
     tier = name;
+    const oneTime = tier === 'standard' || tier === 'full';
     scopes.forEach(scope => {
+      // Keep the last choice in each group, including when switching languages.
+      const memberships = scope.querySelector('.member-options');
+      const purchases = scope.querySelector('.purchase-options');
+      memberships.hidden = oneTime;
+      purchases.hidden = !oneTime;
+      const other = oneTime ? memberships : purchases;
+      other.querySelector('.payment-path').hash = tier + '-' + scope.lang;
       scope.querySelector('.core-value').hidden = tier !== 'core';
       scope.querySelectorAll('[data-tier]').forEach(button => {
         button.setAttribute('aria-pressed', String(button.dataset.tier === tier));
@@ -238,8 +246,8 @@
   document.addEventListener('click', e => {
     const link = e.target.closest('a[href^="#"]');
     if (!link || e.defaultPrevented) return;
-    if (!link.matches('.vault-player .btn')) return destination(link.hash);
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!link.matches('.vault-player .btn')) return destination(link.hash);
     // The dialog has closed. Bring the selected plan’s checkout or countdown into view.
     e.preventDefault();
     const scope = link.closest('.lang');

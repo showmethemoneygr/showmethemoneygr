@@ -36,7 +36,7 @@
 <link rel="stylesheet" href="./assets/components.css?v=a75dc8edcc44">
 <link rel="stylesheet" href="./assets/home.css?v=3e0436b7135c">
 <link rel="stylesheet" href="./assets/guidance.css?v=c4c35de01d87">
-<link rel="stylesheet" href="./assets/plans.css?v=a8ea2500cf3e">
+<link rel="stylesheet" href="./assets/plans.css?v=98245628f8bf">
 
 <script type="application/ld+json">
 {
@@ -623,12 +623,22 @@ window.SMTM = {
   <div class="shell plans">
     <h2 class="h2" id="plans-en">Choose how you want to learn.</h2>
     <p class="plan-offer" data-plan-offer></p>
-    <div class="tier-picker" role="group" aria-label="Choose a plan">
-      <button type="button" data-tier="free" id="free-en" aria-controls="plan-free-en" aria-pressed="false">Free</button>
-      <button type="button" data-tier="core" id="core-en" aria-controls="plan-core-en" aria-pressed="true">Core</button>
-      <button type="button" data-tier="elite" id="elite-en" aria-controls="plan-elite-en" aria-pressed="false">Elite</button>
-      <button type="button" data-tier="standard" aria-label="Standard Access, one-time payment" id="standard-en" aria-controls="plan-standard-en" aria-pressed="false">Standard</button>
-      <button type="button" data-tier="full" aria-label="Full Access, one-time payment" id="full-en" aria-controls="plan-full-en" aria-pressed="false">Full</button>
+    <div class="tier-picker">
+      <div class="member-options">
+        <div role="group" aria-label="Choose a membership">
+          <button type="button" data-tier="free" id="free-en" aria-controls="plan-free-en" aria-pressed="false">Free</button>
+          <button type="button" data-tier="core" id="core-en" aria-controls="plan-core-en" aria-pressed="true">Core</button>
+          <button type="button" data-tier="elite" id="elite-en" aria-controls="plan-elite-en" aria-pressed="false">Elite</button>
+        </div>
+        <a class="payment-path" href="#standard-en">Buy once, no subscription <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="purchase-options" hidden>
+        <div role="group" aria-label="One-time purchase">
+          <button type="button" data-tier="standard" id="standard-en" aria-controls="plan-standard-en" aria-pressed="false">Standard <small>37 lessons</small></button>
+          <button type="button" data-tier="full" id="full-en" aria-controls="plan-full-en" aria-pressed="false">Full <small>44 lessons</small></button>
+        </div>
+        <a class="payment-path" href="#core-en"><span aria-hidden="true">←</span> Back to memberships</a>
+      </div>
     </div>
 
     <div class="plan plan--free" id="plan-free-en" role="region" aria-labelledby="pass-free-en" hidden>
@@ -1438,12 +1448,22 @@ window.SMTM = {
   <div class="shell plans">
     <h2 class="h2" id="plans-el">Πώς θέλεις να μάθεις;</h2>
     <p class="plan-offer" data-plan-offer></p>
-    <div class="tier-picker" role="group" aria-label="Επιλογή πακέτου">
-      <button type="button" data-tier="free" id="free-el" aria-controls="plan-free-el" aria-pressed="false">Free</button>
-      <button type="button" data-tier="core" id="core-el" aria-controls="plan-core-el" aria-pressed="true">Core</button>
-      <button type="button" data-tier="elite" id="elite-el" aria-controls="plan-elite-el" aria-pressed="false">Elite</button>
-      <button type="button" data-tier="standard" aria-label="Standard Access, εφάπαξ" id="standard-el" aria-controls="plan-standard-el" aria-pressed="false">Standard</button>
-      <button type="button" data-tier="full" aria-label="Full Access, εφάπαξ" id="full-el" aria-controls="plan-full-el" aria-pressed="false">Full</button>
+    <div class="tier-picker">
+      <div class="member-options">
+        <div role="group" aria-label="Επιλογή πακέτου">
+          <button type="button" data-tier="free" id="free-el" aria-controls="plan-free-el" aria-pressed="false">Free</button>
+          <button type="button" data-tier="core" id="core-el" aria-controls="plan-core-el" aria-pressed="true">Core</button>
+          <button type="button" data-tier="elite" id="elite-el" aria-controls="plan-elite-el" aria-pressed="false">Elite</button>
+        </div>
+        <a class="payment-path" href="#standard-el">Εφάπαξ αγορά χωρίς συνδρομή <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="purchase-options" hidden>
+        <div role="group" aria-label="Εφάπαξ αγορά">
+          <button type="button" data-tier="standard" id="standard-el" aria-controls="plan-standard-el" aria-pressed="false">Standard <small>37 μαθήματα</small></button>
+          <button type="button" data-tier="full" id="full-el" aria-controls="plan-full-el" aria-pressed="false">Full <small>44 μαθήματα</small></button>
+        </div>
+        <a class="payment-path" href="#core-el"><span aria-hidden="true">←</span> Πίσω στα πακέτα μελών</a>
+      </div>
     </div>
 
     <div class="plan plan--free" id="plan-free-el" role="region" aria-labelledby="pass-free-el" hidden>
@@ -1828,11 +1848,11 @@ window.SMTM = {
 </div>
 
 </div><!-- /lang-el -->
-<script src="./assets/home.js?v=8f728a5c7761"></script>
+<script src="./assets/home.js?v=5804b44509ba"></script>
 <script src="./assets/nav.js?v=02b4dbd057f6"></script>
 <script src="./assets/guidance.js?v=8659df9ada84"></script>
 <script src="./assets/captions.js?v=ff2fc0fea13c"></script>
-<script src="./assets/folio.js?v=dfcf6bd4c03c"></script>
+<script src="./assets/folio.js?v=3772fb6bf27b"></script>
 <script src="./assets/landscape.js?v=11930f69d5c2"></script>
 <script type="module" src="./assets/vibe.js?v=6035a1186712"></script>
 <script type="module" src="/insights/bootstrap.js?v=26d4bd39bb62"></script>

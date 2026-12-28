@@ -159,6 +159,24 @@ test('Both menus go straight to the eight questions, outside the optional quiz s
   }
 });
 
+test('Memberships come first, with a separate choice of one-time courses in each language', () => {
+  for (const lang of ['el','en']) {
+    const picker = home.split('id="plans-'+lang+'"')[1].split('id="plan-free-'+lang+'"')[0];
+    const [members, once] = picker.split('<div class="purchase-options" hidden>');
+    const tiers = group => [...group.matchAll(/data-tier="(\w+)"/g)].map(m=>m[1]);
+    assert.deepEqual(tiers(members), ['free','core','elite']);
+    assert.deepEqual(tiers(once), ['standard','full']);
+    assert.ok(members.includes('href="#standard-'+lang+'"'));
+    assert.ok(once.includes('href="#core-'+lang+'"'));
+    for (const tier of ['standard','full']) {
+      const summary = once.split('id="'+tier+'-'+lang+'"')[1].split('</button>')[0];
+      const count = summary.match(/<small>(\d+) /)[1];
+      const benefits = home.split('id="plan-'+tier+'-'+lang+'"')[1].split('</ul>')[0];
+      assert.ok(benefits.includes(count+(lang==='el' ? ' μαθήματα' : ' lessons')));
+    }
+  }
+});
+
 test('One-time plan cards offer the Vault preview with a localized Full option', () => {
   for (const lang of ['el','en']) {
     const pricing = home.split('id="pricing-'+lang+'"')[1].split('</section>')[0];

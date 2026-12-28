@@ -107,6 +107,39 @@
   }
   document.querySelectorAll('[data-mailto]').forEach(function(a){if(mail)a.href='mailto:'+mail});
 
+  function showDiscount(previous, regular, amount, offer, lang) {
+    const row = previous.parentElement;
+    row.querySelectorAll('.discount-tag,.discount-note').forEach(node => node.remove());
+    const saving = regular - amount;
+    if (waiting || !offer.sale || saving <= 0) return;
+    const tier = previous.dataset.was;
+    const monthly = tier === 'core' || tier === 'elite';
+    const greek = lang === 'el';
+    const tag = document.createElement('span');
+    tag.className = 'discount-tag';
+    tag.textContent = '−' + Math.round(100 * saving / regular) + '%';
+    row.append(tag);
+
+    // The calendar returns noon UTC on the first regular-price day. Use the
+    // preceding Athens calendar day, even if the seasonal artwork changes sooner.
+    if (!offer.regularDate || (tier === 'elite' && SMTM.seatsTaken >= 10)) return;
+    const lastDay = new Date(offer.regularDate);
+    lastDay.setUTCDate(lastDay.getUTCDate() - 1);
+    const until = lastDay.toLocaleDateString(greek ? 'el-GR' : 'en-GB', {
+      day:'numeric', month:'long', timeZone:'Europe/Athens'
+    });
+    const note = document.createElement('span');
+    note.className = 'discount-note';
+    const value = document.createElement('strong');
+    value.textContent = '€' + saving + (monthly ? (greek ? '/μήνα' : '/month') : '');
+    if (greek) {
+      note.append('Γλιτώνεις ', value, monthly ? ' με\u00a0εγγραφή έως ' : ' με\u00a0αγορά έως ', until, '.');
+    } else {
+      note.append(monthly ? 'Join by ' : 'Buy by ', until, ' to save ', value, '.');
+    }
+    row.append(note);
+  }
+
   function applyOffer(offer) {
     document.documentElement.classList.toggle('sales-open', !waiting);
     const regular={core:89,elite:299,otoStd:497,otoFull:597};
@@ -118,7 +151,7 @@
       var campaign=lang==='el' ? offer.heroEl : offer.heroEn;
       scope.querySelector('[data-plan-offer]').textContent=waiting
         ? (lang==='el' ? 'Οι εγγραφές ανοίγουν στις ' : 'Paid plans open on ')+openingDate(lang)+'.'
-        : campaign;
+        : '';
       const closing=scope.querySelector('[data-closing]');
       if (offer.regularDate) {
         const when=offer.regularDate.toLocaleDateString(lang==='el'?'el-GR':'en-GB', {
@@ -134,6 +167,7 @@
         const previous=scope.querySelector('[data-was="'+key+'"]');
         previous.hidden=!offer.sale;
         previous.textContent='€'+regular[key];
+        showDiscount(previous,regular[key],amount,offer,lang);
       }
     });
     var json=document.querySelector('script[type="application/ld+json"]');
