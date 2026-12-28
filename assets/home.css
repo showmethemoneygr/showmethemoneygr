@@ -83,8 +83,6 @@ html:not(.sales-open) [data-when-open],.sales-open [data-before-open]{display:no
 .buy:hover svg{transform:translateX(6px)}
 .headline [data-before-open]{white-space:normal}
 .headline [data-before-open]:hover svg{transform:translate(2px,-2px)}
-.discord-path{margin-top:12px;color:var(--dim);font-size:.96rem;line-height:1.5;text-wrap:balance}
-.discord-path strong{white-space:nowrap;color:var(--bone);font-weight:550}
 .system-link,.motion{position:absolute;bottom:15px;min-height:44px;display:flex;align-items:center;color:#fff}
 .system-link{justify-content:center;width:44px}
 .system-link svg{width:23px;transition:transform .25s}
@@ -98,7 +96,7 @@ html:not(.sales-open) [data-when-open],.sales-open [data-before-open]{display:no
   .buy{min-height:54px;font-size:1rem}
 }
 @media(max-width:900px){
-  :root{--nav-h:70px;--shell:89%}
+  :root{--shell:89%}
   .opening{padding:52px 0 35vw}
 
   .headline{width:89%;margin:auto}
@@ -108,7 +106,7 @@ html:not(.sales-open) [data-when-open],.sales-open [data-before-open]{display:no
   .motion{bottom:6px}
 }
 @media(max-width:680px){
-  :root{--nav-h:65px;--shell:90%}
+  :root{--shell:90%}
   .opening{padding:45px 0 calc(48vw + 44px)}
   .panorama{bottom:38px}
   .headline{width:93%}
@@ -121,7 +119,6 @@ html:not(.sales-open) [data-when-open],.sales-open [data-before-open]{display:no
   .buy svg{width:25px}
   .headline .buy{gap:12px;padding-inline:16px;font-size:1rem;min-height:54px}
   .headline [data-before-open] svg{width:18px}
-  .discord-path{font-size:.9rem}
   .landscape{background:linear-gradient(var(--sky) 60%,var(--ink))}
   .sec{padding-block:58px;scroll-margin-top:-3px}
   .h2{font-size:clamp(1.88rem,7.5vw,2.5rem)}
@@ -715,39 +712,4 @@ body:has(dialog[open]){overflow:hidden}
   .sticky .btn{grid-column:2;grid-row:1/3;min-height:44px;padding:10px 18px;font-size:.9rem}
   .sticky .btn[data-before-open]{grid-column:1/-1}
   .foot{padding-bottom:120px}
-}
-
-/* Give the main button the first screen, then keep it in reach on scroll. */
-.nav:not(.past-headline) .btn--sm{display:none}
-.nav .brand-txt span{display:none}
-.nav-in .music-return{display:none;align-items:center;justify-content:center;gap:3px;width:42px;height:44px;color:var(--dim)}
-.music-return i{background:currentColor;width:2px;height:18px}
-.music-return i:first-child{height:11px}
-.music-return i:last-child{height:14px}
-.room-playing .music-return,.nav-in .music-return:hover,.room-playing .open-room{color:var(--gold)}
-.room-playing .music-return i{animation:music-bars .75s ease-in-out infinite alternate}
-.room-playing .music-return i:first-child{animation-delay:-.6s}
-.room-playing .music-return i:last-child{animation-delay:-.35s}
-@media(min-width:1201px){
-  .nav-in{width:min(92%,1480px);gap:16px}
-  .nav-in .brand{margin-right:auto}
-  .nav-in .music-return{display:flex}
-  .navlinks{position:absolute;left:50%;transform:translateX(-50%);gap:clamp(28px,3vw,52px)}
-  .navlinks a{font-size:.95rem;letter-spacing:0;line-height:44px}
-  .navlinks .open-room,.navlinks a[href^="#truth-"]{display:none}
-  .nav .btn--sm{white-space:nowrap;padding-inline:14px}
-}
-@media(min-width:1201px) and (max-width:1300px){
-  .navlinks{gap:26px}
-}
-@media(max-width:1200px){
-  .room-playing .music-return{margin-left:auto;display:flex;width:38px}
-  .room-playing .lang-btn{margin-left:0}
-}
-@keyframes music-bars{to{transform:scaleY(.4)}}
-@media(max-width:395px){
-  .room-playing .nav-in{gap:8px}
-  .room-playing .nav .brand-txt{font-size:.88rem}
-  .room-playing .nav .brand-disc img{width:31px}
-  .room-playing .nav .lang-btn svg{display:none}
 }

@@ -47,7 +47,7 @@ test('Both homepages offer one action at a time and share the free lesson invite
       const join = source.match(/<a [^>]*data-discord="join"[^>]*>/)?.[0];
       assert.ok(join?.includes('href="'+invite+'"'));
       assert.match(join, /rel="noopener noreferrer"/);
-      assert.ok(source.includes('#🎁δωρεάν-μαθήματα'));
+      assert.doesNotMatch(source, /class="(?:discord|watch)-path"|#🎁δωρεάν-μαθήματα/);
     }
   }
 });
@@ -94,8 +94,13 @@ test('Elite includes Core once and lists only its three additional benefits', ()
     assert.doesNotMatch(elite, /grading-link|advanced tools|προηγμένα εργαλεία|discord-benefit/);
     assert.equal(elite.match(/<li>/g).length, 3);
     assert.match(elite, /10 (?:μέλη|members)/);
-    assert.match(elite, /follow-up questions|νέες ερωτήσεις/);
-    assert.match(elite, /Monthly portfolio risk|Μηνιαία συνάντηση για το ρίσκο/);
+    assert.match(elite, /Chat directly with Anestis|Μιλάς απευθείας με τον Ανέστη/);
+    assert.match(elite, /no extra cost|χωρίς έξτρα χρέωση/);
+    assert.match(elite, /Full monthly portfolio review|Πλήρης αξιολόγηση χαρτοφυλακίου/);
+    assert.match(elite, /I personally review every holding|Κάθε μήνα εξετάζω ο ίδιος.*θέση προς θέση/);
+    const faq = home.split('id="faq-'+lang+'"')[1].split('data-topic="personal"')[1].split('</details>')[0];
+    assert.match(faq, /personally review your entire portfolio|αξιολογώ ο ίδιος ολόκληρο το χαρτοφυλάκιό σου/);
+    assert.match(faq, /won’t tell you what to buy|Δεν θα σου πω τι να αγοράσεις/);
   }
 });
 

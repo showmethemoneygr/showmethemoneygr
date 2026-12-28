@@ -39,7 +39,7 @@
     timer.querySelector('time').append(greek ? `Το ${tier} ανοίγει στις ${date}` : `${tier} opens on ${date}`);
     const invite = scope.querySelector('.headline [data-discord]').cloneNode(true);
     invite.classList.remove('buy');
-    timer.append(invite, scope.querySelector('.plan--free .discord-path').cloneNode(true));
+    timer.append(invite);
     button.before(timer);
     timers.push({timer,button,digits:timer.querySelectorAll('[role=timer] b')});
   }

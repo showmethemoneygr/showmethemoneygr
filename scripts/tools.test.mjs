@@ -4,6 +4,20 @@ import {readFileSync} from 'node:fs';
 import {seal,parsePackage,memberKey} from '../assets/tool-lock.js';
 
 const files=name=>readFileSync(new URL('../'+name,import.meta.url));
+test('Tools uses the same bilingual navigation and menu order as the homepage',()=>{
+  const [home,tools]=['index.html','tools.html'].map(name=>files(name).toString());
+  for(const page of [home,tools]){
+    assert.match(page,/href="\.\/assets\/nav\.css\?v=/);
+    assert.match(page,/src="\.\/assets\/vibe\.js\?v=/);
+  }
+  for(const lang of ['el','en']){
+    const menu=page=>page.split('id="nav-'+lang+'"')[1].split('</nav>')[0];
+    const expected=menu(home).replaceAll('href="#','href="./#');
+    assert.equal(menu(tools).replace(' aria-current="page"',''),expected);
+    assert.match(menu(tools),/aria-current="page" href="\.\/tools\.html"/);
+  }
+});
+
 test('The catalogue offers all tools without embedding any private controls',()=>{
   const page=files('tools.html').toString();
   for(const slug of ['calculator','checklist','dividends','screener']){

@@ -1,0 +1,39 @@
+/* Shared by the landing page and the tools catalogue. */
+.nav:not(.past-headline) .btn--sm{display:none}
+.nav .brand-txt span{display:none}
+.navlinks a[aria-current="page"]{color:var(--gold)}
+body:has(.room-dialog[open]){overflow:hidden}
+@media(max-width:1200px){.nav-in{width:88%}}
+@media(max-width:900px){:root{--nav-h:70px}.nav-in{width:89%}}
+@media(max-width:680px){:root{--nav-h:65px}.nav-in{width:90%}}
+.nav-in .music-return{display:none;align-items:center;justify-content:center;gap:3px;width:42px;height:44px;color:var(--dim)}
+.music-return i{background:currentColor;width:2px;height:18px}
+.music-return i:first-child{height:11px}
+.music-return i:last-child{height:14px}
+.room-playing .music-return,.nav-in .music-return:hover,.room-playing .open-room{color:var(--gold)}
+.room-playing .music-return i{animation:music-bars .75s ease-in-out infinite alternate}
+.room-playing .music-return i:first-child{animation-delay:-.6s}
+.room-playing .music-return i:last-child{animation-delay:-.35s}
+@media(min-width:1201px){
+  .nav-in{width:min(92%,1480px);gap:16px}
+  .nav-in .brand{margin-right:auto}
+  .nav-in .music-return{display:flex}
+  .navlinks{position:absolute;left:50%;transform:translateX(-50%);gap:clamp(28px,3vw,52px)}
+  .navlinks a{font-size:.95rem;letter-spacing:0;line-height:44px}
+  .navlinks .open-room,.navlinks a[href*="#truth-"]{display:none}
+  .nav .btn--sm{white-space:nowrap;padding-inline:14px}
+}
+@media(min-width:1201px) and (max-width:1300px){
+  .navlinks{gap:26px}
+}
+@media(max-width:1200px){
+  .room-playing .music-return{margin-left:auto;display:flex;width:38px}
+  .room-playing .lang-btn{margin-left:0}
+}
+@keyframes music-bars{to{transform:scaleY(.4)}}
+@media(max-width:395px){
+  .room-playing .nav-in{gap:8px}
+  .room-playing .nav .brand-txt{font-size:.88rem}
+  .room-playing .nav .brand-disc img{width:31px}
+  .room-playing .nav .lang-btn svg{display:none}
+}

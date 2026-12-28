@@ -71,6 +71,7 @@
 <link rel="stylesheet" href="./assets/checklist.css?v=ef6eab70a0e4">
 <link rel="stylesheet" href="./assets/dividends.css?v=7d948808b137">
 <link rel="stylesheet" href="./assets/screener.css?v=082e77c30866">
+<link rel="stylesheet" href="./assets/nav.css?v=21035737ec88">
 <link rel="stylesheet" href="./assets/tools.css?v=5570cbf14c31">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -89,16 +90,15 @@
     </a>
     <button class="menu-toggle" aria-controls="nav-el" aria-expanded="false" aria-label="Μενού" type="button"><span></span><span></span></button>
     <nav class="navlinks" id="nav-el">
-      <a href="./#truth-el">ΤΟ ΠΡΟΒΛΗΜΑ</a>
-      <a href="./#curriculum-el">ΤΟ ΣΥΣΤΗΜΑ</a>
-      <a href="./#anestis-el">Ο ΜΕΝΤΟΡΑΣ</a>
-      <a aria-current="page" href="./tools.html">ΕΡΓΑΛΕΙΑ</a>
-      <a href="./#pricing-el">ΕΓΓΡΑΦΗ</a>
-      <a href="./#faq-el">ΕΡΩΤΗΣΕΙΣ</a>
-      <a class="menu-free" href="./#free-el">ΞΕΚΙΝΑ ΔΩΡΕΑΝ</a>
+      <a href="./#truth-el">Το πρόβλημα</a>
+      <a href="./#curriculum-el">Μαθήματα</a>
+      <a href="./#anestis-el">Ο Ανέστης</a>
+      <a aria-current="page" href="./tools.html">Εργαλεία</a>
+      <a href="./#pricing-el">Πακέτα</a>
+      <a href="./#faq-el">Ερωτήσεις</a>
+      <a class="menu-free" href="./#free-el">Ξεκίνα δωρεάν</a>
     </nav>
     <button class="lang-btn" data-setlang="en"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20Z"/></svg>EN</button>
-    <a class="btn btn--gold btn--sm" href="./#core-el">Πάρε το Core <span class="arr">→</span></a>
   </div>
 </header>
 </div>
@@ -111,16 +111,15 @@
     </a>
     <button class="menu-toggle" aria-controls="nav-en" aria-expanded="false" aria-label="Menu" type="button"><span></span><span></span></button>
     <nav class="navlinks" id="nav-en">
-      <a href="./#truth-en">THE PROBLEM</a>
-      <a href="./#curriculum-en">THE SYSTEM</a>
-      <a href="./#anestis-en">YOUR MENTOR</a>
-      <a aria-current="page" href="./tools.html">TOOLS</a>
-      <a href="./#pricing-en">JOIN</a>
+      <a href="./#truth-en">The problem</a>
+      <a href="./#curriculum-en">Lessons</a>
+      <a href="./#anestis-en">About Anestis</a>
+      <a aria-current="page" href="./tools.html">Tools</a>
+      <a href="./#pricing-en">Plans</a>
       <a href="./#faq-en">FAQ</a>
-      <a class="menu-free" href="./#free-en">START FREE</a>
+      <a class="menu-free" href="./#free-en">Start free</a>
     </nav>
     <button class="lang-btn" data-setlang="el"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20Z"/></svg>ΕΛ</button>
-    <a class="btn btn--gold btn--sm" href="./#core-en">Join Core <span class="arr">→</span></a>
   </div>
 </header>
 </div>
@@ -278,7 +277,8 @@
   var titles={el:'Εργαλεία ΧΑ για προμήθειες, μερίσματα και μετοχές | ShowMeTheMoney.gr',en:'ATHEX tools for fees, dividends and stock research | ShowMeTheMoney.gr'};
   function apply(l){
     var lang=l==='en'?'en':'el';
-    document.body.className=lang;
+    document.body.classList.remove('el','en');
+    document.body.classList.add(lang);
     document.documentElement.lang=lang;
     document.title=titles[lang];
     document.dispatchEvent(new Event('languagechange'));
@@ -297,6 +297,7 @@
 </script>
 <script src="./assets/nav.js?v=02b4dbd057f6"></script>
 <script type="importmap">{"imports":{"@tools/":"./assets/"}}</script>
+<script type="module" src="./assets/vibe.js?v=6035a1186712"></script>
 <script type="module" src="./assets/tools.js?v=469486cf6480"></script>
 <script type="module" src="/insights/bootstrap.js?v=26d4bd39bb62"></script>
 </body>

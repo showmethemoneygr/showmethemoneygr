@@ -391,7 +391,6 @@
 
 /* Keep the paid countdown separate from the invitation to free lessons. */
 .launch-clock{margin-top:22px;padding-top:15px;border-top:1px solid var(--hair-gold);text-align:center}
-.plan--free .discord-path{text-align:center}
 .launch-clock .btn{margin-top:20px;padding-inline:12px;gap:10px}
 .launch-clock ~ .order-info small{display:none}
 .launch-clock time{display:flex;justify-content:center;align-items:center;gap:8px;color:var(--gold-lt);font:550 1rem/1.3 var(--disp)}

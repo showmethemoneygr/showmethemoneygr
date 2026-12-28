@@ -26,8 +26,6 @@
 .screen h1{font-size:clamp(2rem,2.9vw,2.68rem);text-wrap:balance}
 .screen p{margin-top:16px;line-height:1.5;font-size:1rem;color:var(--dim)}
 .watch-free{margin-top:18px;padding-inline:18px}
-.screen .watch-path{margin-top:10px;font-size:.93rem;text-wrap:pretty}
-.watch-path strong{white-space:nowrap;font-weight:550;color:var(--bone)}
 .chapters{margin-top:22px}
 .chapters a{display:flex;gap:20px;align-items:center;padding:10px 0;border-top:1px solid var(--hair);font-size:1rem;line-height:1.4}
 .chapters a span{font-variant-numeric:tabular-nums;color:var(--gold)}
