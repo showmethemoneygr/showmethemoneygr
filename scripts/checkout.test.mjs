@@ -52,6 +52,29 @@ test('Both homepages offer one action at a time and share the free lesson invite
   }
 });
 
+test('Free previews Sunday news and only Core and Elite include the two Discord guides', () => {
+  const week = ['Mikrometoxos Monday','Tale Tuesday','Winning Wednesday','Theory Thursday',
+    'Finish-It Friday','Smart-Read Saturday','Self-Analysing Sunday'];
+  for (const lang of ['el','en']) {
+    const pricing = home.split('id="pricing-'+lang+'"')[1].split('</section>')[0];
+    const free = pricing.split('id="plan-free-'+lang+'"')[1].split('id="plan-core-'+lang+'"')[0];
+    assert.match(free, lang === 'el' ? /Κυριακή/ : /Sunday/);
+    assert.ok(free.includes('#📰εβδομαδιαία-νέα'));
+    assert.ok(free.includes('href="#core-'+lang+'"'));
+    for (const tier of ['free','core','elite','standard','full']) {
+      const list = pricing.split('id="plan-'+tier+'-'+lang+'"')[1].split('</ul>')[0];
+      const guides = [...list.matchAll(/aria-controls="((?:news|gems)-\w+)"/g)].map(m=>m[1]);
+      assert.deepEqual(guides, ['core','elite'].includes(tier) ? ['news-'+lang,'gems-'+lang] : []);
+    }
+    const guide = name => pricing.split('id="'+name+'-'+lang+'"')[1].split('</dialog>')[0];
+    assert.ok(guide('news').includes('#📰καθημερινά-νέα'));
+    const gems = guide('gems');
+    assert.ok(gems.includes('#💎καθημερινά-διαμάντια'));
+    assert.deepEqual([...gems.matchAll(/<dt\b[^>]*>([^<]+)<\/dt>/g)].map(m=>m[1]), week);
+    assert.match(gems, /TradingView[^<]+<strong>#📊finish-it-friday<\/strong>/);
+  }
+});
+
 test('Subscription links go directly to the same live Stripe login in both languages', () => {
   const destinations = new Set();
   for (const [file, count] of [['index.html', 4], ['thankyou.html', 2], ['terms.html', 2]]) {

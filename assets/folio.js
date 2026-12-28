@@ -215,6 +215,19 @@
   }
   scopes.forEach(scope => {
     course(scope);
+    // Core and Elite open the same two guides in the current language.
+    scope.querySelectorAll('.discord-benefit').forEach(button => {
+      const guide = document.getElementById(button.getAttribute('aria-controls'));
+      button.addEventListener('click', () => {
+        guide.showModal();
+        guide.scrollTop = 0;
+      });
+    });
+    scope.querySelectorAll('.discord-guide').forEach(guide => {
+      guide.addEventListener('click', event => {
+        if (event.target === guide) guide.close();
+      });
+    });
     scope.querySelectorAll('[data-tier]').forEach(button => {
       button.addEventListener('click', () => {
         choose(button.dataset.tier);
