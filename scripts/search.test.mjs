@@ -96,8 +96,8 @@ test('Greek and English course pages have reciprocal language links and match th
     assert.ok(page.includes('href="./'+lesson+'"'));
     const course = entities(page)[0].mainEntity;
     assert.equal(course['@id'],curriculum['@id']);
-    const deck = home.split('id="lessons-'+lang+'"')[1].split('</section>')[0];
-    const names = [...deck.matchAll(/class="face front">[\s\S]*?<h4>(.*?)<\/h4>/g)].map(m=>m[1].replaceAll('&amp;','&'));
+    const panel = home.split('id="lessons-'+lang+'"')[1].split('</details>')[0];
+    const names = [...panel.matchAll(/<li><h4>(.*?)<\/h4>/g)].map(m=>m[1].replaceAll('&amp;','&'));
     assert.equal(names.length,8);
     assert.deepEqual(course.hasPart.map(part=>part.name),names);
     for (const [index,part] of course.hasPart.entries()) {

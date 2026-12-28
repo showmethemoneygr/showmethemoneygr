@@ -34,8 +34,8 @@
 <script src="./assets/calendar.js?v=a4a3ee9807e3"></script>
 <link rel="stylesheet" href="./assets/site.css?v=337de1bf64d9">
 <link rel="stylesheet" href="./assets/components.css?v=a75dc8edcc44">
-<link rel="stylesheet" href="./assets/home.css?v=3e0436b7135c">
-<link rel="stylesheet" href="./assets/guidance.css?v=c4c35de01d87">
+<link rel="stylesheet" href="./assets/home.css?v=5493a189cf3a">
+<link rel="stylesheet" href="./assets/guidance.css?v=75046188a9fe">
 <link rel="stylesheet" href="./assets/plans.css?v=98245628f8bf">
 
 <script type="application/ld+json">
@@ -169,12 +169,10 @@ window.SMTM = {
       <path d="M48 29v44M25 27q9 1 17 6m-17 2q9 1 17 6m-17 2q9 1 13 4m-13 7q9 1 17 6m13-2V44m7 10V37m7 15V31"/>
       <path d="M54 37l7-7 4 1 6-7m-5 0h5v5" stroke="#fff0c4"/>
     </g>
-    <g id="study-pencil">
-      <path d="M16 21h44v60H16zM21 16h44v60H21z" fill="#0c2444"/>
-      <path d="M27 25h23m-23 7h30m-30 7h13M28 63V49m7 14V53m7 10V46m-16 22h29" />
-      <path d="M40 61l4-14 34-34q2-2 4 0l5 5q2 2 0 4L53 56z" fill="#092144"/>
-      <path d="M44 47l9 9m-9-3 3 5m22-36 9 9m-5-13 9 9M49 51l24-24"/>
-      <path d="M78 13q2-2 4 0l5 5q2 2 0 4l-3 3-9-9z" fill="url(#brass)"/>
+    <g id="study-tools" stroke-width="5">
+      <path d="M12 77h36M16 66V45m14 21V25m14 41V49"/>
+      <circle cx="62" cy="31" r="20" fill="#0d2545"/>
+      <path d="M52 36l6-8 6 5 8-10M74 48l13 22" stroke-width="6"/>
     </g>
     <g id="study-review">
       <rect x="20" y="16" width="49" height="64" rx="5" fill="#0d2545"/>
@@ -184,15 +182,9 @@ window.SMTM = {
       <circle cx="64" cy="62" r="15" stroke-width="1"/>
       <path d="M56 62l6 6 10-13" stroke-width="3" stroke="#ffeabc"/>
     </g>
-    <g id="study-shackle">
-      <path d="M33 51V31a15 15 0 0 1 30 0v13" stroke="#96632b" stroke-width="9"/>
-      <path d="M33 51V31a15 15 0 0 1 30 0v13" stroke="url(#brass)" stroke-width="6"/>
-    </g>
-    <g id="study-lock">
-      <rect x="21" y="41" width="54" height="40" rx="6" fill="url(#brass)"/>
-      <rect x="25" y="45" width="46" height="32" rx="3" stroke="#86551c" stroke-width="1"/>
-      <path fill="#081936" stroke="none" d="M45 62a6 6 0 1 1 6 0l2 9H43z"/>
-      <path stroke="#87551d" d="M30 50h1m34 0h1m-36 22h1m34 0h1"/>
+    <g id="study-community" stroke-width="4">
+      <path d="M17 18h50q8 0 8 8v27q0 8-8 8H43L25 75V61h-8q-8 0-8-8V26q0-8 8-8Z" fill="#0c2444"/>
+      <path d="M24 33h36M24 46h24M47 73h14l16 11V73q10 0 10-9V37" stroke="url(#brass)"/>
     </g>
   </defs>
 </svg>
@@ -358,258 +350,118 @@ window.SMTM = {
   </div>
 </section>
 
-<section class="sec course" id="curriculum-en" aria-label="The system">
-    <div class="shell">
-      <div class="sec-head">
-        <h2 class="h2">That’s why I built <br>Show Me The Money.</h2>
-        <p class="lede">No guessing what comes next. I’m Anestis, and I’ll take you through one decision at a time, from your first practice run to a plan you can follow on your own.</p>
+<section class="sec course" id="curriculum-en" aria-labelledby="system-en">
+  <div class="shell">
+    <div class="solution">
+      <div class="solution-copy">
+        <h2 class="h2" id="system-en">That’s why I built <em>Show Me The Money.</em></h2>
+        <p>In my video lessons in Greek, I show you how I research a stock on the Athens Exchange, from the company’s earnings to its price chart.</p>
+        <p>Your first trade is on paper. You write down why you’d buy, how much you’d risk and when you’d sell.</p>
       </div>
+      <a class="course-sample" href="./trading-volume.html" aria-haspopup="dialog" aria-controls="vault-en">
+        <img loading="lazy" src="./assets/lesson-volume.webp" alt="" width="1280" height="720">
+        <span class="sample-caption">
+          <span class="sample-play"><svg aria-hidden="true" viewBox="0 0 18 20" width="18" height="20" fill="currentColor"><path d="M1 2Q1 0 3 1L17 9Q19 10 17 11L3 19Q1 20 1 18Z"/></svg></span>
+          <span><small>Module 8 with English subtitles</small><strong>What does trading volume tell you?</strong></span>
+          <time datetime="PT2M11S">2:11</time>
+        </span>
+      </a>
     </div>
-    <div class="library" role="region" aria-label="What you’ll be able to do" tabindex="0" id="lessons-en">
-      <div class="mods-head">
-          <h3 class="h3">What you’ll be able to do</h3>
-          <a href="./course.html" class="outline-link" aria-label="Course outline, 8 modules, 44 lessons"><span class="mods-meta">8 modules, 44 lessons</span> <span aria-hidden="true">→</span></a>
+
+    <div class="library" aria-label="Course materials and support" role="group">
+      <details id="lessons-en">
+        <summary><svg class="study-art" viewBox="0 0 96 96" aria-hidden="true"><use href="#study-book"/></svg><span class="mods-meta">8 modules, 44 lessons</span><small>4 hours 40 minutes</small></summary>
+        <div class="inside">
+          <ol class="module-list">
+            <li><h4>Mindset &amp; Preparation</h4><span>5 lessons / 16:39</span><p>Decide what you can afford to lose and which savings to leave alone.</p></li>
+            <li><h4>The Greek Market Map</h4><span>5 lessons / 26:22</span><p>Read the ATHEX board and check how often a company’s shares change hands.</p></li>
+            <li><h4>Getting Set Up</h4><span>5 lessons / 33:05</span><p>Compare brokers and practise placing an order on paper.</p></li>
+            <li><h4>The Ten-Minute Scan</h4><span>5 lessons / 28:39</span><p>Check earnings and debt to narrow your list to 5–10 companies for research.</p></li>
+            <li><h4>Greek Sectors</h4><span>5 lessons / 25:08</span><p>Compare one stock with others in the same sector.</p></li>
+            <li><h4>Tactics &amp; Strategy</h4><span>5 lessons / 34:25</span><p>Write down when you would buy, how much you would risk and what would make you sell.</p></li>
+            <li><h4>Scaling &amp; The €10k Roadmap</h4><span>7 lessons / 56:39</span><p>Calculate the capital and return a hypothetical goal would require. Returns are never guaranteed.</p></li>
+            <li><h4>The Vault</h4><span>7 lessons / 59:04</span><p>Read trading volume and see what happens at the closing auction.</p></li>
+          </ol>
+          <p>Standard covers modules 1 to 7. Core, Elite and Full also include module 8. Both one-time options include the course PDFs.</p>
+          <a href="./course.html">Explore the full syllabus <span aria-hidden="true">→</span></a>
         </div>
-      <div class="deck">
-        <article class="leaf" data-index="0" aria-label="M01 Mindset &amp; Preparation" style="--x:0.000%;--y:0%">
-          <div class="paper">
-            <div class="face front">
-              <span class="engraving" aria-hidden="true"></span>
-              <div class="lesson">
-                <h4>Mindset &amp; Preparation</h4>
-                <p>Write your trading rules down before putting real money on the line.</p>
-                <button type="button" data-turn>Module goal <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg></button>
-              </div>
-              <span class="serial">M01</span>
-            </div>
-            <div class="face reverse" inert>
-              <div class="lesson">
-                <h4>Module goal</h4>
-                <p>Leave with a written risk plan before you ever place your first order.</p>
-                <button type="button" data-turn><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg> Mindset &amp; Preparation</button>
-              </div>
-              <span class="serial">M01</span>
-            </div>
+      </details>
+      <details id="progress-en" class="assessment">
+        <summary><svg class="study-art" viewBox="0 0 96 96" aria-hidden="true"><use href="#study-review"/></svg><span>Graded exercises and feedback</span><small>Core and Elite</small></summary>
+        <div class="inside">
+          <p>Each module ends with questions, a practical assignment or both. My team and I read your work and grade it ourselves.</p>
+          <p>If you need another try, we show you what to work on. Pass the test to unlock the next module. With Standard and Full you study at your own pace without graded tests.</p>
+          <a href="#practice-en">Try a sample question ↓</a>
+        </div>
+      </details>
+      <details>
+        <summary><svg class="study-art" viewBox="0 0 96 96" aria-hidden="true"><use href="#study-tools"/></svg><span>4 tools for Greek stocks</span><small>All paid plans</small></summary>
+        <div class="inside">
+          <p>Compare brokers and use the fee calculator to see the cost of a trade. Check earnings and debt in the stock screener, then look up a company’s dividend announcements.</p>
+          <a href="./tools.html">Browse the tools <span aria-hidden="true">→</span></a>
+        </div>
+      </details>
+      <details>
+        <summary><svg class="study-art" viewBox="0 0 96 96" aria-hidden="true"><use href="#study-community"/></svg><span>A week on Discord</span><small>News, Daily Gems and live sessions</small></summary>
+        <div class="inside">
+          <p>Every Sunday, you can read a free recap of the week’s biggest market stories.</p>
+          <p>With Core and Elite I explain the news every ATHEX trading day. Daily Gems covers a different topic each day. On Fridays, for example, I start an analysis on TradingView and you finish it.</p>
+          <p>I host a weekly group session and my team answers questions on Discord. With Elite, you can follow up with me privately.</p>
+          <div class="guide-links">
+            <button type="button" class="discord-benefit" aria-haspopup="dialog" aria-controls="news-en">Daily Market News</button>
+            <button type="button" class="discord-benefit" aria-haspopup="dialog" aria-controls="gems-en">Daily Gems schedule</button>
           </div>
-        </article>
-        <article class="leaf" data-index="1" aria-label="M02 The Greek Market Map" style="--x:33.333%;--y:0%">
-          <div class="paper">
-            <div class="face front">
-              <span class="engraving" aria-hidden="true"></span>
-              <div class="lesson">
-                <h4>The Greek Market Map</h4>
-                <p>See where money moves on the ATHEX and which stocks matter.</p>
-                <button type="button" data-turn>Module goal <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg></button>
-              </div>
-              <span class="serial">M02</span>
-            </div>
-            <div class="face reverse" inert>
-              <div class="lesson">
-                <h4>Module goal</h4>
-                <p>Open the Athens board and separate solid businesses from dead traps in minutes.</p>
-                <button type="button" data-turn><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg> The Greek Market Map</button>
-              </div>
-              <span class="serial">M02</span>
-            </div>
-          </div>
-        </article>
-        <article class="leaf" data-index="2" aria-label="M03 Getting Set Up" style="--x:66.667%;--y:0%">
-          <div class="paper">
-            <div class="face front">
-              <span class="engraving" aria-hidden="true"></span>
-              <div class="lesson">
-                <h4>Getting Set Up</h4>
-                <p>Broker selection, lower commissions, and your first order step by step.</p>
-                <button type="button" data-turn>Module goal <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg></button>
-              </div>
-              <span class="serial">M03</span>
-            </div>
-            <div class="face reverse" inert>
-              <div class="lesson">
-                <h4>Module goal</h4>
-                <p>Open your account, cut unnecessary fees, and place your first trade cleanly.</p>
-                <button type="button" data-turn><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg> Getting Set Up</button>
-              </div>
-              <span class="serial">M03</span>
-            </div>
-          </div>
-        </article>
-        <article class="leaf" data-index="3" aria-label="M04 The Ten-Minute Scan" style="--x:100.000%;--y:0%">
-          <div class="paper">
-            <div class="face front">
-              <span class="engraving" aria-hidden="true"></span>
-              <div class="lesson">
-                <h4>The Ten-Minute Scan</h4>
-                <p>Filter the entire exchange down to a shortlist of 5 to 10 stocks.</p>
-                <button type="button" data-turn>Module goal <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg></button>
-              </div>
-              <span class="serial">M04</span>
-            </div>
-            <div class="face reverse" inert>
-              <div class="lesson">
-                <h4>Module goal</h4>
-                <p>Build a focused watchlist in ten minutes without staring at screens all day.</p>
-                <button type="button" data-turn><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg> The Ten-Minute Scan</button>
-              </div>
-              <span class="serial">M04</span>
-            </div>
-          </div>
-        </article>
-        <article class="leaf" data-index="4" aria-label="M05 Greek Sectors" style="--x:0.000%;--y:100%">
-          <div class="paper">
-            <div class="face front">
-              <span class="engraving" aria-hidden="true"></span>
-              <div class="lesson">
-                <h4>Greek Sectors</h4>
-                <p>Energy, banks, shipping, tourism, and real estate by the numbers.</p>
-                <button type="button" data-turn>Module goal <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg></button>
-              </div>
-              <span class="serial">M05</span>
-            </div>
-            <div class="face reverse" inert>
-              <div class="lesson">
-                <h4>Module goal</h4>
-                <p>Spot which Greek sectors attract capital and when money rotates between them.</p>
-                <button type="button" data-turn><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg> Greek Sectors</button>
-              </div>
-              <span class="serial">M05</span>
-            </div>
-          </div>
-        </article>
-        <article class="leaf" data-index="5" aria-label="M06 Tactics &amp; Strategy" style="--x:33.333%;--y:100%">
-          <div class="paper">
-            <div class="face front">
-              <span class="engraving" aria-hidden="true"></span>
-              <div class="lesson">
-                <h4>Tactics &amp; Strategy</h4>
-                <p>When to buy, when to sell, and how much to commit to each position.</p>
-                <button type="button" data-turn>Module goal <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg></button>
-              </div>
-              <span class="serial">M06</span>
-            </div>
-            <div class="face reverse" inert>
-              <div class="lesson">
-                <h4>Module goal</h4>
-                <p>Finish with your own written strategy for entries, exits, and position sizing.</p>
-                <button type="button" data-turn><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg> Tactics &amp; Strategy</button>
-              </div>
-              <span class="serial">M06</span>
-            </div>
-          </div>
-        </article>
-        <article class="leaf" data-index="6" aria-label="M07 Scaling &amp; The €10k Roadmap" style="--x:66.667%;--y:100%">
-          <div class="paper">
-            <div class="face front">
-              <span class="engraving" aria-hidden="true"></span>
-              <div class="lesson">
-                <h4>Scaling &amp; The €10k Roadmap</h4>
-                <p>Compounding, sizing up, and growing an account over years.</p>
-                <button type="button" data-turn>Module goal <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg></button>
-              </div>
-              <span class="serial">M07</span>
-            </div>
-            <div class="face reverse" inert>
-              <div class="lesson">
-                <h4>Module goal</h4>
-                <p>Map out realistic growth steps from your current balance without reckless bets.</p>
-                <button type="button" data-turn><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg> Scaling &amp; The €10k Roadmap</button>
-              </div>
-              <span class="serial">M07</span>
-            </div>
-          </div>
-        </article>
-        <article class="leaf" data-index="7" aria-label="M08 The Vault" style="--x:100.000%;--y:100%">
-          <div class="paper">
-            <div class="face front">
-              <span class="engraving" aria-hidden="true"></span>
-              <div class="lesson">
-                <h4>The Vault</h4>
-                <p>How large funds move in Athens and how to spot their footprints on the tape.</p>
-                <button type="button" data-turn>Module goal <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg></button>
-              </div>
-              <span class="serial">M08</span>
-            </div>
-            <div class="face reverse" inert>
-              <div class="lesson">
-                <h4>Module goal</h4>
-                <p>Read institutional accumulation so you stop buying right when big players sell.</p>
-                <button type="button" data-turn><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg> The Vault</button>
-              </div>
-              <span class="serial">M08</span>
-            </div>
-          </div>
-        </article>
-      </div>
-      <div class="paging">
-        <button data-move="-1" type="button" aria-label="Previous module"><svg viewBox="0 0 36 16" width="36" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8H34L27 1M34 8L27 15"/></svg></button>
-        <button type="button" data-page="0" aria-label="M01 Mindset &amp; Preparation">01</button><button type="button" data-page="1" aria-label="M02 The Greek Market Map">02</button><button type="button" data-page="2" aria-label="M03 Getting Set Up">03</button><button type="button" data-page="3" aria-label="M04 The Ten-Minute Scan">04</button><button type="button" data-page="4" aria-label="M05 Greek Sectors">05</button><button type="button" data-page="5" aria-label="M06 Tactics &amp; Strategy">06</button><button type="button" data-page="6" aria-label="M07 Scaling &amp; The €10k Roadmap">07</button><button type="button" data-page="7" aria-label="M08 The Vault">08</button>
-        <button data-move="1" type="button" aria-label="Next module"><svg viewBox="0 0 36 16" width="36" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8H34L27 1M34 8L27 15"/></svg></button>
-      </div>
-      <span class="sr-only" role="status"></span>
+        </div>
+      </details>
     </div>
-    <div class="assessment" tabindex="-1" id="progress-en">
-      <div class="shell">
-        <span class="study-label">Core and Elite only</span>
-        <h3 class="h2">Finished the video? <span>Now it’s your turn.</span></h3>
-        <ol class="study-steps" role="list">
-          <li><svg viewBox="0 0 96 96" aria-hidden="true" class="study-art"><use href="#study-book"/></svg><div><h4>Learn</h4><p>Watch me work through an example from the Athens Stock Exchange.</p></div></li>
-          <li><svg viewBox="0 0 96 96" aria-hidden="true" class="study-art"><use href="#study-pencil"/></svg><div><h4>Do the work</h4><p>Each module ends with a required test. You answer questions, complete a practical task or both.</p></div></li>
-          <li><svg viewBox="0 0 96 96" aria-hidden="true" class="study-art"><use href="#study-review"/></svg><div><h4>Get feedback</h4><p>My team and I read your answers and grade your work personally.</p></div></li>
-          <li><svg viewBox="0 0 96 96" aria-hidden="true" class="study-art"><use class="shackle" href="#study-shackle"/><use href="#study-lock"/><path class="spark" d="M61 24l3-9m5 16 8-7m-2 13h9"/></svg><div><h4>Move on</h4><p>The next module unlocks only when you pass the test.</p></div></li>
-        </ol>
-        <p class="retry-note"><strong>Didn’t pass the first time?</strong> I’ll show you where you went wrong so you can fix it and try again.</p>
-        <a class="try-exam" href="#practice-en">Try a free sample question <span aria-hidden="true">↓</span></a>
+  </div>
+
+  <div class="syllabus" id="practice-en" tabindex="-1">
+    <div class="shell practice-inner">
+      <div class="volume-example">
+        <h3 class="h2">Now you try.</h3>
+        <p>Look at the trading volume of this hypothetical stock.</p>
+        <dl class="volume-bars">
+          <div><dt>20-session average</dt><dd>5,000</dd></div>
+          <div><dt>Today</dt><dd>50,000</dd></div>
+        </dl>
+        <small>Volume per trading session</small>
       </div>
-    </div>
-    <div class="shell syllabus" tabindex="-1" id="practice-en">
-      <svg class="rebound" viewBox="0 0 480 248" fill="none" aria-hidden="true">
-        <path d="M22 54H456" stroke="#8ca1bb" stroke-dasharray="4 6"/>
-        <path d="M24 54L57 82 78 72 116 126 141 110 180 169 202 158 230 202" stroke="#edf4ff" stroke-width="4" stroke-linejoin="round"/>
-        <path class="recovery" d="M230 202L272 148 294 164 356 98 377 114 448 54" pathLength="1" stroke-width="4" stroke-linejoin="round"/>
-        <g fill="#edf4ff"><circle cx="24" cy="54" r="6"/><circle cx="230" cy="202" r="6"/></g>
-        <g fill="#ffda84"><circle cx="448" cy="54" r="6"/><text x="448" y="34" text-anchor="end" data-rise>+?%</text></g>
-        <g fill="#edf4ff"><text x="22" y="34">€100</text><text x="230" y="237" text-anchor="middle">€80</text></g>
-      </svg>
       <div class="challenge">
-        <div class="sample-label study-label"><svg viewBox="0 0 96 96" aria-hidden="true" class="study-art"><use class="shackle" href="#study-shackle"/><use href="#study-lock"/><path class="spark" d="M61 24l3-9m5 16 8-7m-2 13h9"/></svg><span>Sample question</span></div>
-        <h3 class="h2" id="loss-en">From €100 to €80.</h3>
-        <p id="gain-en">How much must the stock rise to get you back to €100?</p>
-        <div class="answers" role="group" aria-labelledby="loss-en gain-en">
-          <button type="button">+15%</button><button type="button">+20%</button><button type="button">+25%</button>
+        <h4 id="question-volume-en">What do these two numbers tell you for certain?</h4>
+        <div class="answers" role="group" aria-labelledby="question-volume-en">
+          <button type="button" data-feedback="These numbers count shares. You’d need price data to tell whether the price rose. Try again.">The price rose tenfold.</button>
+          <button type="button" data-feedback="Exactly. 50,000 ÷ 5,000 = 10. Volume tells you how many shares changed hands. It can’t tell you where the price will go." data-correct>Ten times as many shares changed hands.</button>
+          <button type="button" data-feedback="One buyer can buy many shares. Volume counts shares. The number of buyers is a separate question. Try again.">There were ten times as many buyers.</button>
         </div>
         <p class="explain" role="status"></p>
-        <p class="passed-note" hidden>Imagine getting feedback like this at every step, from me and my team.</p>
       </div>
-      <div class="lesson-actions">
-          <a class="btn btn--gold" data-before-open data-discord="join" href="#top-en">Free lessons on Discord <span class="arr" aria-hidden="true">→</span></a>
-          <a data-when-open class="btn btn--gold" href="#core-en">Join Core <span class="arr">→</span></a>
-          <a data-when-open class="free-link" href="#free-en">Start free →</a>
-        </div>
     </div>
-  </section>
+  </div>
+</section>
 
-<section class="sec mentor" id="anestis-en" aria-label="Your Mentor">
-    <div class="shell presentation">
-      <div class="film">
+<section class="sec mentor" id="anestis-en" aria-labelledby="about-en">
+  <div class="shell presentation">
+    <div class="film">
         <button class="watch" type="button" aria-haspopup="dialog" aria-label="Play video in Greek, Anestis, 03:06">
           <img src="./assets/anestis-film.webp" width="1280" height="720" alt="">
           <span class="play"><svg width="15" height="16" viewBox="0 0 15 16" fill="currentColor" aria-hidden="true"><path d="M2 2Q2 0 4 1L14 7Q15.5 8 14 9L4 15Q2 16 2 14Z"/></svg></span>
           <span class="duration"><span class="audio-language"><svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"><path d="M2 7h3l4-4v14l-4-4H2ZM12 7q3 3 0 6m3-9q6 6 0 12"/></svg>EL</span>03:06</span>
         </button>
-        <div class="chapters"><button data-chapter="0">00:00 The turning point</button><button data-chapter="24">00:24 Anestis speaks</button><button data-chapter="170">02:50 Your decision</button></div><div class="founder">
-          <img src="./assets/portrait.webp" loading="lazy" alt="Anestis, founder of ShowMeTheMoney.gr" width="900" height="900">
-          <div class="sig">Anestis<span>Founder, ShowMeTheMoney.gr</span></div>
-        </div>
-      </div>
-      <div class="biography">
-        <h2 class="h2">Why learn from me?</h2>
-      <p class="lede" style="margin-top:1.5rem">I'm Anestis. I have traded my own money on the Athens Stock Exchange for over 20 years.</p>
-      <p class="lede">I had money in the market when it turned in 2007. I lost money, made expensive mistakes, and paid for every lesson out of my own pocket. Now I spot those traps from miles away.</p>
-      <p class="pull">I still invest my own money every week. What I teach inside this course is the same process I follow on my screen.</p>
+        <div class="chapters"><button data-chapter="0">00:00 The turning point</button><button data-chapter="24">00:24 Anestis speaks</button><button data-chapter="170">02:50 Your decision</button></div>
+    </div>
+    <div class="biography">
+      <h2 class="h2" id="about-en">I’m Anestis.</h2>
+      <p>I’ve invested my own money on the Athens Stock Exchange for over 20 years. I had open positions when the market turned in 2007. Those mistakes cost me real money.</p>
+      <p>Today, before I buy a stock, I write down how much I could lose if I’m wrong. I walk you through that process in the lessons, using examples from the Greek market.</p>
+      <div class="lesson-actions">
+        <a class="btn btn--gold" data-before-open data-discord="join" href="https://discord.gg/fuRXzjDGcT" target="_blank" rel="noopener noreferrer">Free lessons on Discord <span aria-hidden="true">→</span></a>
+        <a class="btn btn--gold" data-when-open href="#pricing-en">Compare plans ↓</a>
       </div>
     </div>
-  </section>
-  <dialog class="cinema" aria-label="Your Mentor">
+  </div>
+</section>
+<dialog class="cinema" aria-label="Your Mentor">
   <form method="dialog"><button aria-label="Close" type="submit">✕</button></form>
   <video controls playsinline preload="none" poster="./assets/anestis-film.webp" lang="el" src="./assets/anestis.mp4?v=1885e747d217"></video>
   <div class="movie-foot">
@@ -1183,258 +1035,118 @@ window.SMTM = {
   </div>
 </section>
 
-<section class="sec course" id="curriculum-el" aria-label="Το σύστημα">
-    <div class="shell">
-      <div class="sec-head">
-        <h2 class="h2">Γι’ αυτό έφτιαξα το <br>Show Me The Money.</h2>
-        <p class="lede">Είμαι ο Ανέστης. Σε κάθε βήμα θα σου δείχνω ακριβώς τι να κάνεις μετά. Πρώτα σου δείχνω πώς να κάνεις δοκιμές στο χαρτί. Στο τέλος θα έχεις ένα πλάνο που μπορείς να εφαρμόζεις μόνος σου.</p>
+<section class="sec course" id="curriculum-el" aria-labelledby="system-el">
+  <div class="shell">
+    <div class="solution">
+      <div class="solution-copy">
+        <h2 class="h2" id="system-el">Γι’ αυτό έφτιαξα το <em>Show Me The Money.</em></h2>
+        <p>Στα βιντεομαθήματα για το Χρηματιστήριο Αθηνών βλέπεις πώς μελετάω μια μετοχή, από τα κέρδη της εταιρείας μέχρι το γράφημα.</p>
+        <p>Την πρώτη σου αγορά την κάνεις στο χαρτί. Γράφεις γιατί θα αγόραζες, πόσα θα ρίσκαρες και πότε θα πουλούσες.</p>
       </div>
+      <a class="course-sample" href="./ogkos-synallagon.html" aria-haspopup="dialog" aria-controls="vault-el">
+        <img loading="lazy" src="./assets/lesson-volume.webp" alt="" width="1280" height="720">
+        <span class="sample-caption">
+          <span class="sample-play"><svg aria-hidden="true" viewBox="0 0 18 20" width="18" height="20" fill="currentColor"><path d="M1 2Q1 0 3 1L17 9Q19 10 17 11L3 19Q1 20 1 18Z"/></svg></span>
+          <span><small>Δωρεάν απόσπασμα από την ενότητα 8</small><strong>Τι δείχνει ο όγκος συναλλαγών;</strong></span>
+          <time datetime="PT2M11S">2:11</time>
+        </span>
+      </a>
     </div>
-    <div class="library" role="region" aria-label="Τι θα μπορείς να κάνεις" tabindex="0" id="lessons-el">
-      <div class="mods-head">
-          <h3 class="h3">Τι θα μπορείς να κάνεις</h3>
-          <a href="./mathimata.html" class="outline-link" aria-label="Πρόγραμμα μαθημάτων, 8 ενότητες, 44 μαθήματα"><span class="mods-meta">8 ενότητες, 44 μαθήματα</span> <span aria-hidden="true">→</span></a>
+
+    <div class="library" aria-label="Το πρόγραμμα και η υποστήριξη" role="group">
+      <details id="lessons-el">
+        <summary><svg class="study-art" viewBox="0 0 96 96" aria-hidden="true"><use href="#study-book"/></svg><span class="mods-meta">8 ενότητες, 44 μαθήματα</span><small>4 ώρες και 40 λεπτά</small></summary>
+        <div class="inside">
+          <ol class="module-list">
+            <li><h4>Νοοτροπία &amp; Προετοιμασία</h4><span>5 μαθήματα / 16:39</span><p>Γράφεις πόσα αντέχεις να χάσεις και ποια χρήματα θα αφήσεις στην άκρη.</p></li>
+            <li><h4>Ο Χάρτης της Ελληνικής Αγοράς</h4><span>5 μαθήματα / 26:22</span><p>Διαβάζεις το ταμπλό του ΧΑ και ελέγχεις πόσο συχνά αλλάζουν χέρια οι μετοχές μιας εταιρείας.</p></li>
+            <li><h4>Το Στήσιμο</h4><span>5 μαθήματα / 33:05</span><p>Συγκρίνεις χρηματιστηριακές και δοκιμάζεις την πρώτη σου εντολή στο χαρτί.</p></li>
+            <li><h4>Το Δεκάλεπτο Σκανάρισμα</h4><span>5 μαθήματα / 28:39</span><p>Ελέγχεις κέρδη και δανεισμό για να ξεχωρίσεις 5 έως 10 εταιρείες για μελέτη.</p></li>
+            <li><h4>Οι Κλάδοι του ΧΑ</h4><span>5 μαθήματα / 25:08</span><p>Συγκρίνεις μια μετοχή με τις υπόλοιπες του κλάδου της.</p></li>
+            <li><h4>Τακτικές &amp; Στρατηγική</h4><span>5 μαθήματα / 34:25</span><p>Γράφεις πότε θα αγόραζες, πόσα θα ρίσκαρες και τι θα σε έκανε να πουλήσεις.</p></li>
+            <li><h4>Κλιμάκωση &amp; Ο Δρόμος για τα €10k</h4><span>7 μαθήματα / 56:39</span><p>Υπολογίζεις τι κεφάλαιο και τι απόδοση θα απαιτούσε ένας υποθετικός στόχος. Καμία απόδοση δεν είναι εγγυημένη.</p></li>
+            <li><h4>Το Θησαυροφυλάκιο</h4><span>7 μαθήματα / 59:04</span><p>Εξετάζεις τον όγκο συναλλαγών και βλέπεις τι συμβαίνει στη δημοπρασία κλεισίματος.</p></li>
+          </ol>
+          <p>Το Standard καλύπτει τις ενότητες 1 έως 7. Με Core, Elite ή Full βλέπεις και την ενότητα 8. Και τα δύο εφάπαξ πακέτα περιλαμβάνουν τα PDF των μαθημάτων.</p>
+          <a href="./mathimata.html">Δες το αναλυτικό πρόγραμμα <span aria-hidden="true">→</span></a>
         </div>
-      <div class="deck">
-        <article class="leaf" data-index="0" aria-label="Ε01 Νοοτροπία &amp; Προετοιμασία" style="--x:0.000%;--y:0%">
-          <div class="paper">
-            <div class="face front">
-              <span class="engraving" aria-hidden="true"></span>
-              <div class="lesson">
-                <h4>Νοοτροπία &amp; Προετοιμασία</h4>
-                <p>Αφήνεις στην άκρη το συναίσθημα και γράφεις κανόνες πριν βάλεις λεφτά.</p>
-                <button type="button" data-turn>Στόχος ενότητας <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg></button>
-              </div>
-              <span class="serial">Ε01</span>
-            </div>
-            <div class="face reverse" inert>
-              <div class="lesson">
-                <h4>Στόχος ενότητας</h4>
-                <p>Να έχεις γραπτό πλάνο διαχείρισης ρίσκου πριν πατήσεις την πρώτη σου εντολή.</p>
-                <button type="button" data-turn><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg> Νοοτροπία &amp; Προετοιμασία</button>
-              </div>
-              <span class="serial">Ε01</span>
-            </div>
+      </details>
+      <details id="progress-el" class="assessment">
+        <summary><svg class="study-art" viewBox="0 0 96 96" aria-hidden="true"><use href="#study-review"/></svg><span>Ασκήσεις με διόρθωση</span><small>Core και Elite</small></summary>
+        <div class="inside">
+          <p>Κάθε ενότητα κλείνει με ένα τεστ. Απαντάς σε ερωτήσεις, κάνεις μια πρακτική εργασία ή και τα δύο. Η ομάδα μου κι εγώ διαβάζουμε και βαθμολογούμε τη δουλειά σου.</p>
+          <p>Αν χρειαστεί, σου δείχνουμε τι να διορθώσεις και ξαναδοκιμάζεις. Μόλις περάσεις, ξεκλειδώνεις την επόμενη ενότητα. Στο Standard και το Full μελετάς με τον ρυθμό σου, χωρίς εξετάσεις.</p>
+          <a href="#practice-el">Δοκίμασε μια ερώτηση ↓</a>
+        </div>
+      </details>
+      <details>
+        <summary><svg class="study-art" viewBox="0 0 96 96" aria-hidden="true"><use href="#study-tools"/></svg><span>4 εργαλεία για το ΧΑ</span><small>Όλα τα πακέτα επί πληρωμή</small></summary>
+        <div class="inside">
+          <p>Με τη σύγκριση broker και τον υπολογιστή προμηθειών βλέπεις πόσο σου κοστίζει μια συναλλαγή. Με το φίλτρο μετοχών ελέγχεις κέρδη και δανεισμό. Στον πίνακα μερισμάτων βρίσκεις τι έχει ανακοινώσει κάθε εταιρεία.</p>
+          <a href="./tools.html">Δες τον κατάλογο των εργαλείων <span aria-hidden="true">→</span></a>
+        </div>
+      </details>
+      <details>
+        <summary><svg class="study-art" viewBox="0 0 96 96" aria-hidden="true"><use href="#study-community"/></svg><span>Μια εβδομάδα στο Discord</span><small>Νέα, Daily Gems και live</small></summary>
+        <div class="inside">
+          <p>Κάθε Κυριακή διαβάζεις δωρεάν τα σημαντικότερα νέα της εβδομάδας.</p>
+          <p>Στο Core και το Elite εξηγώ τις ειδήσεις κάθε μέρα που συνεδριάζει το ΧΑ. Τα Daily Gems έχουν διαφορετικό θέμα κάθε μέρα. Την Παρασκευή, για παράδειγμα, ξεκινάω μια ανάλυση στο TradingView και την ολοκληρώνεις εσύ.</p>
+          <p>Μία φορά την εβδομάδα συναντιόμαστε σε ομαδικό live. Μπορείς επίσης να ρωτήσεις την ομάδα μου στο Discord. Στο Elite συνεχίζεις τη συζήτηση ιδιωτικά μαζί μου.</p>
+          <div class="guide-links">
+            <button type="button" class="discord-benefit" aria-haspopup="dialog" aria-controls="news-el">Καθημερινά νέα</button>
+            <button type="button" class="discord-benefit" aria-haspopup="dialog" aria-controls="gems-el">Πρόγραμμα Daily Gems</button>
           </div>
-        </article>
-        <article class="leaf" data-index="1" aria-label="Ε02 Ο Χάρτης της Ελληνικής Αγοράς" style="--x:33.333%;--y:0%">
-          <div class="paper">
-            <div class="face front">
-              <span class="engraving" aria-hidden="true"></span>
-              <div class="lesson">
-                <h4>Ο Χάρτης της Ελληνικής Αγοράς</h4>
-                <p>Βλέπεις πού κινείται το χρήμα στο ΧΑ και ποιες μετοχές αξίζουν προσοχή.</p>
-                <button type="button" data-turn>Στόχος ενότητας <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg></button>
-              </div>
-              <span class="serial">Ε02</span>
-            </div>
-            <div class="face reverse" inert>
-              <div class="lesson">
-                <h4>Στόχος ενότητας</h4>
-                <p>Να ανοίγεις το ταμπλό του ΧΑ και να ξεχωρίζεις αμέσως τις σοβαρές εταιρείες από τις παγίδες.</p>
-                <button type="button" data-turn><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg> Ο Χάρτης της Ελληνικής Αγοράς</button>
-              </div>
-              <span class="serial">Ε02</span>
-            </div>
-          </div>
-        </article>
-        <article class="leaf" data-index="2" aria-label="Ε03 Το Στήσιμο" style="--x:66.667%;--y:0%">
-          <div class="paper">
-            <div class="face front">
-              <span class="engraving" aria-hidden="true"></span>
-              <div class="lesson">
-                <h4>Το Στήσιμο</h4>
-                <p>Επιλογή broker, χαμηλές προμήθειες και η πρώτη σου εντολή βήμα βήμα.</p>
-                <button type="button" data-turn>Στόχος ενότητας <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg></button>
-              </div>
-              <span class="serial">Ε03</span>
-            </div>
-            <div class="face reverse" inert>
-              <div class="lesson">
-                <h4>Στόχος ενότητας</h4>
-                <p>Να ανοίξεις λογαριασμό, να κόψεις τις άσκοπες προμήθειες και να κάνεις την πρώτη πράξη χωρίς άγχος.</p>
-                <button type="button" data-turn><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg> Το Στήσιμο</button>
-              </div>
-              <span class="serial">Ε03</span>
-            </div>
-          </div>
-        </article>
-        <article class="leaf" data-index="3" aria-label="Ε04 Το Δεκάλεπτο Σκανάρισμα" style="--x:100.000%;--y:0%">
-          <div class="paper">
-            <div class="face front">
-              <span class="engraving" aria-hidden="true"></span>
-              <div class="lesson">
-                <h4>Το Δεκάλεπτο Σκανάρισμα</h4>
-                <p>Όλη η αγορά φιλτράρεται σε μια λίστα με 5 ως 10 μετοχές.</p>
-                <button type="button" data-turn>Στόχος ενότητας <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg></button>
-              </div>
-              <span class="serial">Ε04</span>
-            </div>
-            <div class="face reverse" inert>
-              <div class="lesson">
-                <h4>Στόχος ενότητας</h4>
-                <p>Να μπορείς σε δέκα λεπτά να διαλέγεις ποιες μετοχές μπαίνουν στη λίστα παρακολούθησης.</p>
-                <button type="button" data-turn><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg> Το Δεκάλεπτο Σκανάρισμα</button>
-              </div>
-              <span class="serial">Ε04</span>
-            </div>
-          </div>
-        </article>
-        <article class="leaf" data-index="4" aria-label="Ε05 Οι Κλάδοι του ΧΑ" style="--x:0.000%;--y:100%">
-          <div class="paper">
-            <div class="face front">
-              <span class="engraving" aria-hidden="true"></span>
-              <div class="lesson">
-                <h4>Οι Κλάδοι του ΧΑ</h4>
-                <p>Ενέργεια, τράπεζες, ναυτιλία, τουρισμός και ακίνητα με πραγματικά νούμερα.</p>
-                <button type="button" data-turn>Στόχος ενότητας <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg></button>
-              </div>
-              <span class="serial">Ε05</span>
-            </div>
-            <div class="face reverse" inert>
-              <div class="lesson">
-                <h4>Στόχος ενότητας</h4>
-                <p>Να καταλαβαίνεις πότε κινείται κάθε ελληνικός κλάδος και πού στρέφεται το κεφάλαιο.</p>
-                <button type="button" data-turn><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg> Οι Κλάδοι του ΧΑ</button>
-              </div>
-              <span class="serial">Ε05</span>
-            </div>
-          </div>
-        </article>
-        <article class="leaf" data-index="5" aria-label="Ε06 Τακτικές &amp; Στρατηγική" style="--x:33.333%;--y:100%">
-          <div class="paper">
-            <div class="face front">
-              <span class="engraving" aria-hidden="true"></span>
-              <div class="lesson">
-                <h4>Τακτικές &amp; Στρατηγική</h4>
-                <p>Πότε αγοράζεις, πότε πουλάς και πόσα χρήματα βάζεις σε κάθε θέση.</p>
-                <button type="button" data-turn>Στόχος ενότητας <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg></button>
-              </div>
-              <span class="serial">Ε06</span>
-            </div>
-            <div class="face reverse" inert>
-              <div class="lesson">
-                <h4>Στόχος ενότητας</h4>
-                <p>Να φύγεις με δική σου γραπτή στρατηγική εισόδου, εξόδου και μεγέθους θέσης.</p>
-                <button type="button" data-turn><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg> Τακτικές &amp; Στρατηγική</button>
-              </div>
-              <span class="serial">Ε06</span>
-            </div>
-          </div>
-        </article>
-        <article class="leaf" data-index="6" aria-label="Ε07 Κλιμάκωση &amp; Ο Δρόμος για τα €10k" style="--x:66.667%;--y:100%">
-          <div class="paper">
-            <div class="face front">
-              <span class="engraving" aria-hidden="true"></span>
-              <div class="lesson">
-                <h4>Κλιμάκωση &amp; Ο Δρόμος για τα €10k</h4>
-                <p>Ανατοκισμός, αύξηση θέσεων και πώς μεγαλώνει ένας λογαριασμός με τα χρόνια.</p>
-                <button type="button" data-turn>Στόχος ενότητας <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg></button>
-              </div>
-              <span class="serial">Ε07</span>
-            </div>
-            <div class="face reverse" inert>
-              <div class="lesson">
-                <h4>Στόχος ενότητας</h4>
-                <p>Να χτίσεις ρεαλιστικό οδικό χάρτη ανάπτυξης του χαρτοφυλακίου σου από το σημείο που είσαι σήμερα.</p>
-                <button type="button" data-turn><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg> Κλιμάκωση &amp; Ο Δρόμος για τα €10k</button>
-              </div>
-              <span class="serial">Ε07</span>
-            </div>
-          </div>
-        </article>
-        <article class="leaf" data-index="7" aria-label="Ε08 Το Θησαυροφυλάκιο" style="--x:100.000%;--y:100%">
-          <div class="paper">
-            <div class="face front">
-              <span class="engraving" aria-hidden="true"></span>
-              <div class="lesson">
-                <h4>Το Θησαυροφυλάκιο</h4>
-                <p>Πώς κινούνται τα μεγάλα κεφάλαια στην Αθήνα και πώς διαβάζεις τα ίχνη τους.</p>
-                <button type="button" data-turn>Στόχος ενότητας <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg></button>
-              </div>
-              <span class="serial">Ε08</span>
-            </div>
-            <div class="face reverse" inert>
-              <div class="lesson">
-                <h4>Στόχος ενότητας</h4>
-                <p>Να εντοπίζεις πού συσσωρεύουν οι θεσμικοί, ώστε να μπαίνεις μαζί τους αντί να αγοράζεις στην κορυφή.</p>
-                <button type="button" data-turn><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 16.7C2.8 15.6 1.5 14 1.5 12c0-3.7 4.6-6.4 10.5-6.4S22.5 8.3 22.5 12 18 18.4 12 18.4H9m3-3.6-3.7 3.6 3.7 3.4"/></svg> Το Θησαυροφυλάκιο</button>
-              </div>
-              <span class="serial">Ε08</span>
-            </div>
-          </div>
-        </article>
-      </div>
-      <div class="paging">
-        <button data-move="-1" type="button" aria-label="Προηγούμενη ενότητα"><svg viewBox="0 0 36 16" width="36" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8H34L27 1M34 8L27 15"/></svg></button>
-        <button type="button" data-page="0" aria-label="Ε01 Νοοτροπία &amp; Προετοιμασία">01</button><button type="button" data-page="1" aria-label="Ε02 Ο Χάρτης της Ελληνικής Αγοράς">02</button><button type="button" data-page="2" aria-label="Ε03 Το Στήσιμο">03</button><button type="button" data-page="3" aria-label="Ε04 Το Δεκάλεπτο Σκανάρισμα">04</button><button type="button" data-page="4" aria-label="Ε05 Οι Κλάδοι του ΧΑ">05</button><button type="button" data-page="5" aria-label="Ε06 Τακτικές &amp; Στρατηγική">06</button><button type="button" data-page="6" aria-label="Ε07 Κλιμάκωση &amp; Ο Δρόμος για τα €10k">07</button><button type="button" data-page="7" aria-label="Ε08 Το Θησαυροφυλάκιο">08</button>
-        <button data-move="1" type="button" aria-label="Επόμενη ενότητα"><svg viewBox="0 0 36 16" width="36" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8H34L27 1M34 8L27 15"/></svg></button>
-      </div>
-      <span class="sr-only" role="status"></span>
+        </div>
+      </details>
     </div>
-    <div class="assessment" tabindex="-1" id="progress-el">
-      <div class="shell">
-        <span class="study-label">Μόνο σε Core και Elite</span>
-        <h3 class="h2">Τελείωσες το βίντεο; <span>Τώρα είναι η σειρά σου.</span></h3>
-        <ol class="study-steps" role="list">
-          <li><svg viewBox="0 0 96 96" aria-hidden="true" class="study-art"><use href="#study-book"/></svg><div><h4>Μαθαίνεις</h4><p>Σου δείχνω κάθε βήμα με παραδείγματα από το Χρηματιστήριο Αθηνών.</p></div></li>
-          <li><svg viewBox="0 0 96 96" aria-hidden="true" class="study-art"><use href="#study-pencil"/></svg><div><h4>Εφαρμόζεις</h4><p>Κάθε ενότητα κλείνει με υποχρεωτικό τεστ. Απαντάς σε ερωτήσεις, κάνεις μια πρακτική εργασία ή και τα δύο.</p></div></li>
-          <li><svg viewBox="0 0 96 96" aria-hidden="true" class="study-art"><use href="#study-review"/></svg><div><h4>Αξιολογείσαι</h4><p>Η ομάδα μου κι εγώ διαβάζουμε τις απαντήσεις σου και βαθμολογούμε τη δουλειά σου.</p></div></li>
-          <li><svg viewBox="0 0 96 96" aria-hidden="true" class="study-art"><use class="shackle" href="#study-shackle"/><use href="#study-lock"/><path class="spark" d="M61 24l3-9m5 16 8-7m-2 13h9"/></svg><div><h4>Προχωράς</h4><p>Η επόμενη ενότητα ξεκλειδώνει μόνο όταν περάσεις το τεστ.</p></div></li>
-        </ol>
-        <p class="retry-note"><strong>Δεν πέρασες με την πρώτη;</strong> Σου δείχνω πού έκανες λάθος, το διορθώνεις και ξαναδοκιμάζεις.</p>
-        <a class="try-exam" href="#practice-el">Δοκίμασε δωρεάν μια ερώτηση <span aria-hidden="true">↓</span></a>
+  </div>
+
+  <div class="syllabus" id="practice-el" tabindex="-1">
+    <div class="shell practice-inner">
+      <div class="volume-example">
+        <h3 class="h2">Τώρα δοκίμασέ το.</h3>
+        <p>Δες τον όγκο συναλλαγών μιας υποθετικής μετοχής.</p>
+        <dl class="volume-bars">
+          <div><dt>Μέσος όρος 20 συνεδριάσεων</dt><dd>5.000</dd></div>
+          <div><dt>Σήμερα</dt><dd>50.000</dd></div>
+        </dl>
+        <small>Όγκος ανά συνεδρίαση</small>
       </div>
-    </div>
-    <div class="shell syllabus" tabindex="-1" id="practice-el">
-      <svg class="rebound" viewBox="0 0 480 248" fill="none" aria-hidden="true">
-        <path d="M22 54H456" stroke="#8ca1bb" stroke-dasharray="4 6"/>
-        <path d="M24 54L57 82 78 72 116 126 141 110 180 169 202 158 230 202" stroke="#edf4ff" stroke-width="4" stroke-linejoin="round"/>
-        <path class="recovery" d="M230 202L272 148 294 164 356 98 377 114 448 54" pathLength="1" stroke-width="4" stroke-linejoin="round"/>
-        <g fill="#edf4ff"><circle cx="24" cy="54" r="6"/><circle cx="230" cy="202" r="6"/></g>
-        <g fill="#ffda84"><circle cx="448" cy="54" r="6"/><text x="448" y="34" text-anchor="end" data-rise>+?%</text></g>
-        <g fill="#edf4ff"><text x="22" y="34">€100</text><text x="230" y="237" text-anchor="middle">€80</text></g>
-      </svg>
       <div class="challenge">
-        <div class="sample-label study-label"><svg viewBox="0 0 96 96" aria-hidden="true" class="study-art"><use class="shackle" href="#study-shackle"/><use href="#study-lock"/><path class="spark" d="M61 24l3-9m5 16 8-7m-2 13h9"/></svg><span>Δοκιμαστική ερώτηση</span></div>
-        <h3 class="h2" id="loss-el">Από τα €100 στα €80.</h3>
-        <p id="gain-el">Πόσο πρέπει να ανέβει η μετοχή για να πάρεις πίσω τα €100;</p>
-        <div class="answers" role="group" aria-labelledby="loss-el gain-el">
-          <button type="button">+15%</button><button type="button">+20%</button><button type="button">+25%</button>
+        <h4 id="question-volume-el">Τι ξέρεις με σιγουριά από αυτά τα δύο νούμερα;</h4>
+        <div class="answers" role="group" aria-labelledby="question-volume-el">
+          <button type="button" data-feedback="Εδώ βλέπεις μόνο τον όγκο. Για να δεις αν ανέβηκε η τιμή, θα έπρεπε να συγκρίνεις και τις τιμές κλεισίματος. Δοκίμασε ξανά.">Η τιμή δεκαπλασιάστηκε.</button>
+          <button type="button" data-feedback="Σωστά. 50.000 ÷ 5.000 = 10. Ο όγκος δείχνει πόσες μετοχές άλλαξαν χέρια. Από μόνος του δεν σου λέει πού θα πάει η τιμή." data-correct>Άλλαξαν χέρια δεκαπλάσιες μετοχές.</button>
+          <button type="button" data-feedback="Ένας αγοραστής μπορεί να πάρει πολλές μετοχές. Ο όγκος μετράει μετοχές, όχι ανθρώπους. Δοκίμασε ξανά.">Οι αγοραστές ήταν δέκα φορές περισσότεροι.</button>
         </div>
         <p class="explain" role="status"></p>
-        <p class="passed-note" hidden>Φαντάσου να έχεις εμένα και την ομάδα μου δίπλα σου σε κάθε βήμα.</p>
       </div>
-      <div class="lesson-actions">
-          <a class="btn btn--gold" data-before-open data-discord="join" href="#top-el">Δωρεάν μαθήματα στο Discord <span class="arr" aria-hidden="true">→</span></a>
-          <a data-when-open class="btn btn--gold" href="#core-el">Πάρε το Core <span class="arr">→</span></a>
-          <a data-when-open class="free-link" href="#free-el">Ξεκίνα δωρεάν →</a>
-        </div>
     </div>
-  </section>
+  </div>
+</section>
 
-<section class="sec mentor" id="anestis-el" aria-label="Ο μέντοράς σου">
-    <div class="shell presentation">
-      <div class="film">
+<section class="sec mentor" id="anestis-el" aria-labelledby="about-el">
+  <div class="shell presentation">
+    <div class="film">
         <button class="watch" type="button" aria-haspopup="dialog" aria-label="Αναπαραγωγή βίντεο, Ανέστης, 03:06">
           <img src="./assets/anestis-film.webp" width="1280" height="720" alt="">
           <span class="play"><svg width="15" height="16" viewBox="0 0 15 16" fill="currentColor" aria-hidden="true"><path d="M2 2Q2 0 4 1L14 7Q15.5 8 14 9L4 15Q2 16 2 14Z"/></svg></span>
           <span class="duration">03:06</span>
         </button>
-        <div class="chapters"><button data-chapter="0">00:00 Το 2007</button><button data-chapter="24">00:24 Μιλάει ο Ανέστης</button><button data-chapter="170">02:50 Η δική σου απόφαση</button></div><div class="founder">
-          <img src="./assets/portrait.webp" loading="lazy" alt="Ο Ανέστης, ιδρυτής του ShowMeTheMoney.gr" width="900" height="900">
-          <div class="sig">Ανέστης<span>Ιδρυτής, ShowMeTheMoney.gr</span></div>
-        </div>
-      </div>
-      <div class="biography">
-        <h2 class="h2">Γιατί να με ακούσεις;</h2>
-      <p class="lede" style="margin-top:1.5rem">Είμαι ο Ανέστης. Επενδύω δικά μου λεφτά στο Χρηματιστήριο Αθηνών πάνω από 20 χρόνια.</p>
-      <p class="lede">Όταν έσκασε το 2007, ήμουν ήδη μέσα στην αγορά με ανοιχτές θέσεις. Έχασα λεφτά, έκανα ακριβά λάθη και τα πλήρωσα από την τσέπη μου. Σήμερα τα βλέπω να έρχονται από μακριά.</p>
-      <p class="pull">Ακόμα επενδύω τα δικά μου χρήματα κάθε εβδομάδα. Ό,τι διδάσκω εδώ μέσα είναι η ίδια διαδικασία που ακολουθώ στην οθόνη μου.</p>
+        <div class="chapters"><button data-chapter="0">00:00 Το 2007</button><button data-chapter="24">00:24 Μιλάει ο Ανέστης</button><button data-chapter="170">02:50 Η δική σου απόφαση</button></div>
+    </div>
+    <div class="biography">
+      <h2 class="h2" id="about-el">Είμαι ο Ανέστης.</h2>
+      <p>Επενδύω δικά μου χρήματα στο Χρηματιστήριο Αθηνών εδώ και πάνω από 20 χρόνια. Το 2007, όταν γύρισε η αγορά, είχα ανοιχτές θέσεις. Τα λάθη μου τα πλήρωσα από την τσέπη μου.</p>
+      <p>Σήμερα, πριν αγοράσω μια μετοχή, γράφω πόσα μπορεί να χάσω αν κάνω λάθος. Αυτή τη διαδικασία σου δείχνω στα μαθήματα, με παραδείγματα από το ΧΑ.</p>
+      <div class="lesson-actions">
+        <a class="btn btn--gold" data-before-open data-discord="join" href="https://discord.gg/fuRXzjDGcT" target="_blank" rel="noopener noreferrer">Δωρεάν μαθήματα στο Discord <span aria-hidden="true">→</span></a>
+        <a class="btn btn--gold" data-when-open href="#pricing-el">Σύγκρινε τα πακέτα ↓</a>
       </div>
     </div>
-  </section>
-  <dialog class="cinema" aria-label="Ο μέντοράς σου">
+  </div>
+</section>
+<dialog class="cinema" aria-label="Ο μέντοράς σου">
   <form method="dialog"><button aria-label="Κλείσιμο" type="submit">✕</button></form>
   <video controls playsinline preload="none" poster="./assets/anestis-film.webp" lang="el" src="./assets/anestis.mp4?v=1885e747d217"></video>
   <div class="movie-foot">
@@ -1848,11 +1560,11 @@ window.SMTM = {
 </div>
 
 </div><!-- /lang-el -->
-<script src="./assets/home.js?v=5804b44509ba"></script>
+<script src="./assets/home.js?v=cc5a49a7feea"></script>
 <script src="./assets/nav.js?v=02b4dbd057f6"></script>
-<script src="./assets/guidance.js?v=8659df9ada84"></script>
+<script src="./assets/guidance.js?v=e4c0b918613c"></script>
 <script src="./assets/captions.js?v=ff2fc0fea13c"></script>
-<script src="./assets/folio.js?v=3772fb6bf27b"></script>
+<script src="./assets/folio.js?v=1c490d0b7f24"></script>
 <script src="./assets/landscape.js?v=11930f69d5c2"></script>
 <script type="module" src="./assets/vibe.js?v=6035a1186712"></script>
 <script type="module" src="/insights/bootstrap.js?v=26d4bd39bb62"></script>

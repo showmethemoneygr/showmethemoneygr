@@ -73,51 +73,37 @@
   savings();
 })();
 
-// Show the final step as it enters the viewport. The public question is a demo only.
+// The pricing cards and shared links can point straight inside the course.
 (() => {
-  const locks = document.querySelectorAll('.study-steps li:last-child .study-art');
-  if ('IntersectionObserver' in window) {
-    const reveal = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.closest('.assessment').classList.add('unlocked');
-        reveal.unobserve(entry.target);
-      }
-    }, {threshold:.8});
-    locks.forEach(lock => reveal.observe(lock));
-  } else {
-    locks.forEach(lock => lock.closest('.assessment').classList.add('unlocked'));
-  }
-
-  const examples = document.querySelectorAll('.syllabus');
-  function answer(percent) {
-    const amount = 80 * (100 + percent) / 100;
-    const correct = amount === 100;
-    for (const example of examples) {
-      const greek = example.closest('.lang').lang === 'el';
-      example.querySelectorAll('.answers button').forEach(button => {
-        button.setAttribute('aria-pressed', String(parseInt(button.textContent,10) === percent));
-        if (correct) button.setAttribute('aria-disabled','true');
-      });
-      const message = example.querySelector('.explain');
-      if (!correct) {
-        message.textContent = greek
-          ? 'Με άνοδο '+percent+'% φτάνεις στα €'+amount+'. Ξαναδοκίμασε. Τι ποσοστό των €80 είναι τα €20 που θέλεις να ανακτήσεις;'
-          : 'A '+percent+'% rise takes you to €'+amount+'. Try again. What percentage of €80 is the €20 you need to recover?';
-        continue;
-      }
-      example.classList.add('solved');
-      example.querySelector('[data-rise]').textContent = '+'+percent+'%';
-      example.querySelector('.sample-label span').textContent = greek ? 'Πέρασες τη δοκιμή!' : 'Sample passed!';
-      message.textContent = greek
-        ? 'Σωστά! Χρειάζεσαι €20 πάνω στα €80. Άρα €20 ÷ €80 = 25%.'
-        : 'Correct! You need €20 on top of €80. That’s €20 ÷ €80 = 25%.';
-      example.querySelector('.passed-note').hidden = false;
+  function openMaterial(hash) {
+    if (/^#(lessons|progress)-(el|en)$/.test(hash)) {
+      document.getElementById(hash.slice(1)).open = true;
     }
   }
-  document.querySelectorAll('.answers button').forEach(button => {
-    button.addEventListener('click', () => {
-      if (!button.hasAttribute('aria-disabled')) answer(parseInt(button.textContent,10));
+  openMaterial(location.hash);
+  addEventListener('hashchange', () => openMaterial(location.hash));
+  document.querySelectorAll('a[href^="#lessons-"],a[href^="#progress-"]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) openMaterial(link.hash);
+    });
+  });
+
+  // Keep the same attempt and the localized feedback when the language changes.
+  const examples = [...document.querySelectorAll('.syllabus')];
+  examples.forEach(example => {
+    example.querySelectorAll('.answers button').forEach((choice, index) => {
+      choice.addEventListener('click', () => {
+        if (choice.getAttribute('aria-disabled') === 'true') return;
+        for (const panel of examples) {
+          const options = panel.querySelectorAll('.answers button');
+          const selected = options[index];
+          for (const button of options) {
+            button.setAttribute('aria-pressed',String(button === selected));
+            if (selected.hasAttribute('data-correct')) button.setAttribute('aria-disabled','true');
+          }
+          panel.querySelector('.explain').textContent = selected.dataset.feedback;
+        }
+      });
     });
   });
 })();

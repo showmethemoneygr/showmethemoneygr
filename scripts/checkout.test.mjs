@@ -211,20 +211,28 @@ test('Core compares four paid hours in each language and has its own preview act
   }
 });
 
-test('Only Core and Elite require graded progression, with the same public sample in both languages', () => {
+test('Both languages show the course, grading, tools, community and a volume exercise before pricing', () => {
   for (const lang of ['el','en']) {
     const section = home.split('id="curriculum-'+lang+'"')[1].split('</section>')[0];
-    assert.doesNotMatch(section, /chart-map|voyage\.webp/);
-    const modules = section.split('id="lessons-'+lang+'"')[1];
-    const [deck, progress] = modules.split('id="progress-'+lang+'"');
-    assert.equal(deck.match(/class="leaf"/g).length, 8);
-    const steps = progress.split('id="practice-'+lang+'"')[0];
-    assert.match(steps, /Core (?:and|και) Elite/);
-    assert.equal(steps.match(/<li>/g).length, 4);
-    assert.ok(steps.includes('href="#practice-'+lang+'"'));
+    const video = lang === 'el' ? 'ogkos-synallagon' : 'trading-volume';
+    assert.ok(section.includes('href="./'+video+'.html"'));
+    assert.ok(section.includes('aria-controls="vault-'+lang+'"'));
+    assert.equal(section.match(/<details\b/g).length,4);
+    const modules = section.split('id="lessons-'+lang+'"')[1].split('</details>')[0];
+    const counts = [...modules.matchAll(/<span>(\d+) (?:μαθήματα|lessons) \/ (\d+):(\d+)<\/span>/g)];
+    assert.equal(counts.length,8);
+    assert.equal(counts.reduce((n,m)=>n+Number(m[1]),0),44);
+    assert.equal(Math.round(counts.reduce((n,m)=>n+Number(m[2])*60+Number(m[3]),0)/60),280);
+    const progress = section.split('id="progress-'+lang+'"')[1].split('</details>')[0];
+    assert.match(progress, /Core (?:and|και) Elite/);
+    assert.ok(progress.includes('href="#practice-'+lang+'"'));
+    assert.ok(section.includes('href="./tools.html"'));
+    for (const guide of ['news','gems']) assert.ok(section.includes('aria-controls="'+guide+'-'+lang+'"'));
     const sample = section.split('id="practice-'+lang+'"')[1];
-    assert.ok(sample.includes('class="passed-note" hidden'));
-    assert.deepEqual([...sample.matchAll(/<button type="button">\+(\d+)%/g)].map(m=>m[1]), ['15','20','25']);
+    assert.deepEqual([...sample.matchAll(/<dd>([\d.,]+)<\/dd>/g)].map(m=>m[1].replace(/[.,]/g,'')),['5000','50000']);
+    assert.equal(sample.match(/data-feedback=/g).length,3);
+    assert.equal(sample.match(/data-correct/g).length,1);
+    assert.match(sample,/data-correct>[^<]*(δεκαπλάσιες|Ten times as many shares)/);
     for (const tier of ['free','core','elite','standard','full']) {
       const benefits = home.split('id="plan-'+tier+'-'+lang+'"')[1].split('</ul>')[0];
       assert.equal(benefits.includes('href="#progress-'+lang+'"'), tier === 'core');

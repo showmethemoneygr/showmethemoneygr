@@ -206,16 +206,27 @@
     const video=dialog.querySelector('video');
     const vault=dialog.classList.contains('vault-player');
     if(vault) {
+      // The course excerpt leads into practice. Plan previews keep their own action.
+      const practice=scope.querySelector('.assessment a').cloneNode(true);
+      practice.className='btn btn--gold try-example';
+      practice.hidden=true;
+      dialog.querySelector('.movie-foot').append(practice);
       const status=dialog.querySelector('[role=status]');
       video.addEventListener('error',()=>{status.hidden=false});
       video.addEventListener('playing',()=>{status.hidden=true});
     }
-    scope.querySelectorAll(vault?'.vault-preview, .trial-play':'.watch').forEach(button=>{
-      button.addEventListener('click',()=>{
+    scope.querySelectorAll(vault?'.course-sample, .vault-preview, .trial-play':'.watch').forEach(button=>{
+      button.addEventListener('click',event=>{
+        if (button.matches('a')) {
+          if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+          event.preventDefault();
+        }
         if(vault){
-          const core=button.classList.contains('trial-play');
-          dialog.querySelector('[href^="#core-"]').hidden=!core;
-          dialog.querySelector('[href^="#full-"]').hidden=core;
+          const sample=button.classList.contains('course-sample');
+          dialog.querySelector('.try-example').hidden=!sample;
+          dialog.querySelector('[data-before-open]').hidden=sample;
+          dialog.querySelector('[href^="#core-"]').hidden=!button.classList.contains('trial-play');
+          dialog.querySelector('[href^="#full-"]').hidden=!button.classList.contains('vault-preview');
         }
         dialog.showModal();
         if(video.error)video.load();
@@ -232,7 +243,7 @@
   /* language */
   const greekTitle = document.title;
   function rememberPosition(from, to){
-    const landmarks = 'section, .library, .assessment, .syllabus, .prices, .model, .counsel, .reply, .tier-picker, .plan, .lock-demo, .core-value, .questions details, footer';
+    const landmarks = 'section, .library, .library details, .syllabus, .prices, .model, .counsel, .reply, .tier-picker, .plan, .lock-demo, .core-value, .questions details, footer';
     const before = [...from.querySelectorAll(landmarks)];
     const after = to.querySelectorAll(landmarks);
     const index = before.findLastIndex(element => element.offsetHeight && element.getBoundingClientRect().top <= innerHeight * .32);
@@ -252,6 +263,8 @@
       slider.value=from.querySelector('.race-slider').value;
       slider.dispatchEvent(new Event('input'));
       to.querySelector('.lock-demo').open=from.querySelector('.lock-demo').open;
+      const material=from.querySelectorAll('.library details');
+      to.querySelectorAll('.library details').forEach((item,i)=>item.open=material[i].open);
       const answers=from.querySelectorAll('.questions details');
       to.querySelectorAll('.questions details').forEach((detail,index)=>{
         detail.open=answers[index].open && !answers[index].classList.contains('is-closing');
@@ -272,7 +285,7 @@
     if(navs)onScroll();
   }
   // Land directly on shared sections, then restore smooth in-page navigation.
-  if (/^#(faq|compare|lessons|progress|practice|free|core|elite|standard|full|pricing)-(el|en)$/.test(location.hash)) {
+  if (/^#(faq|compare|curriculum|lessons|progress|practice|anestis|free|core|elite|standard|full|pricing)-(el|en)$/.test(location.hash)) {
     const style=document.documentElement.style;
     style.scrollBehavior='auto';
     addEventListener('pageshow',()=>requestAnimationFrame(()=>style.removeProperty('scroll-behavior')),{once:true});
@@ -322,10 +335,10 @@
         var pricing=sticky.parentElement.querySelector('[data-pricing-sec]').getBoundingClientRect();
         var closing=sticky.parentElement.querySelector('.final').getBoundingClientRect();
         var chart=sticky.parentElement.querySelector(".model").getBoundingClientRect();
-        const assessment=sticky.parentElement.querySelector('.assessment').getBoundingClientRect();
-        const practice=sticky.parentElement.querySelector('.syllabus').getBoundingClientRect();
+        const course=sticky.parentElement.querySelector('.course').getBoundingClientRect();
+        const mentor=sticky.parentElement.querySelector('.mentor').getBoundingClientRect();
         const faq=sticky.parentElement.querySelector('.faq').getBoundingClientRect();
-        show=[assessment,practice,chart,pricing,faq].every(rect=>rect.top>innerHeight || rect.bottom<0) && closing.top>innerHeight;
+        show=[course,mentor,chart,pricing,faq].every(rect=>rect.top>innerHeight || rect.bottom<0) && closing.top>innerHeight;
       }
       sticky.classList.toggle('show',show);
     });
