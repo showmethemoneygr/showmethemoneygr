@@ -241,17 +241,91 @@ body:has(dialog[open]){overflow:hidden}
 .guide-links{display:grid;max-width:68ch;margin-top:16px}
 .library .guide-links button{color:var(--gold-lt);margin:0;border-top:1px solid var(--hair);text-decoration:none}
 .guide-links button:hover{color:var(--gold)}
-.module-list{display:grid;grid-template-columns:1fr 1fr;gap:0 6%;list-style:none;counter-reset:module;margin-bottom:16px}
-.module-list li{
-  position:relative;counter-increment:module;margin-top:8px;padding:16px 0 12px 36px;
-  border-top:1px solid var(--hair);font-size:.97rem;line-height:1.48
+
+/* Illustrated module cards, contained inside the first disclosure. */
+.library details:first-of-type{scroll-margin-top:52px}
+.module-cards{text-align:center;overflow:clip;padding-bottom:15px}
+.module-cards:focus-visible{outline-offset:-3px}
+.module-cards:not(.ready) .leaf{grid-area:auto;opacity:1;margin-bottom:16px}
+.module-cards:not(.ready) :is(.paging,.reverse,[data-turn]){display:none}
+.module-cards+.inside{margin-inline:auto;text-align:center}
+.module-cards+.inside>p{margin-inline:auto;font-size:.97rem}
+.deck{
+  margin:34px auto 30px;display:grid;width:min(740px,60vw);isolation:isolate;
+  perspective:1450px;cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none
 }
-.module-list li::before{
-  content:counter(module,decimal-leading-zero);position:absolute;left:0;top:16px;
-  font-variant-numeric:tabular-nums;color:var(--gold)
+.leaf{
+  grid-area:1/1;min-width:0;transform-style:preserve-3d;display:grid;
+  transform:translateX(calc(106% * var(--offset) + var(--drag,0px))) rotateY(calc(-14deg * var(--offset))) scale(calc(1 - var(--distance)*.12));
+  transition:transform .59s cubic-bezier(.2,.75,.22,1),opacity .4s;
+  opacity:.46;cursor:pointer
 }
-.module-list h4{color:var(--bone);font:600 1.08rem/1.4 var(--disp)}
-.module-list span{display:block;margin:3px 0 6px;color:var(--gold-lt);font-size:.9rem}
+.leaf[data-position=active]{opacity:1;z-index:3;cursor:inherit}
+.deck:not(.dragging) .leaf[data-position=active]{transform:none}
+.leaf[data-position=off]{opacity:0;visibility:hidden}
+.deck.dragging{cursor:grabbing}
+.deck.dragging .leaf{transition:none}
+.paper{grid-area:1/1;display:grid;transform-style:preserve-3d;transition:transform .62s cubic-bezier(.38,.05,.26,.99)}
+.turned .paper{transform:rotateY(-180deg)}
+.face{
+  grid-area:1/1;display:flex;align-items:center;justify-content:center;gap:6%;padding:9.5% 8.5%;
+  min-height:355px;position:relative;text-align:left;backface-visibility:hidden;
+  background:var(--ice);color:#082753;box-shadow:0 16px 20px -14px #0006
+}
+.face::before,.face::after{
+  content:"";position:absolute;inset:11px;border:3px double #174c84;pointer-events:none
+}
+.face::after{inset:18px;border:1px solid #40628f;background:url("filigree.svg") top left/auto 14px repeat-x,url("filigree.svg") bottom left/auto 14px repeat-x}
+.reverse{background:#fbefd0;transform:rotateY(180deg);text-align:center}
+.reverse .lesson{max-width:92%}
+.engraving{width:35%;flex:none;aspect-ratio:1;background:url("engravings.webp") var(--x) var(--y) / 400% 200% no-repeat;mix-blend-mode:multiply}
+.serial,.lesson-count{position:absolute;bottom:9%;font-size:1.04rem;color:#325584;font-weight:650;letter-spacing:.08em}
+.serial{right:6.8%}
+.lesson-count{left:6.8%;font-weight:500;letter-spacing:0}
+.lesson h4{font:600 clamp(1.45rem,2.15vw,2.04rem)/1.18 var(--display);letter-spacing:-.02em;text-wrap:balance}
+.lesson p{margin:16px auto;font-size:clamp(1rem,1.26vw,1.12rem);line-height:1.46;text-wrap:pretty}
+.lesson button{font-weight:600;font-size:1rem;display:inline-flex;gap:10px;align-items:center;color:#134d94;min-height:42px;text-align:inherit}
+.lesson button svg{flex:none;transition:transform .36s}
+.lesson button:hover svg{transform:rotate(-55deg)}
+.paging{display:flex;justify-content:center;align-items:center}
+.paging button{font-size:1rem;font-variant-numeric:tabular-nums;color:var(--dim);width:48px;height:46px;font-weight:500}
+.paging button[aria-pressed=true],.paging button:hover{color:var(--gold);text-decoration:underline;text-underline-offset:7px}
+.paging [data-move]{width:82px;display:grid;place-items:center;color:var(--gold)}
+[data-move="-1"] svg{transform:scaleX(-1)}
+.leaf[data-position=active] .face{cursor:pointer}
+.lesson button::after{content:"";position:absolute;inset:0}
+.lesson button:focus-visible{outline-offset:1px}
+@media(max-width:1040px){
+  .deck{width:min(730px,78%)}
+}
+@media(max-width:720px){
+  .deck{width:min(82%,430px);margin:32px auto 22px}
+  .leaf{transform:translateX(calc(99% * var(--offset) + var(--drag,0px))) scale(calc(1 - var(--distance)*.08))}
+  .face{flex-direction:column;gap:16px;text-align:center;padding:50px 30px 49px}
+  .face::before{inset:6px}
+  .face::after{inset:12px;background-size:auto 10px}
+  .engraving{width:114px}
+  .serial,.lesson-count{top:30px;font-size:.84rem;bottom:auto}
+  .lesson-count{left:9%}
+  .serial{right:9%}
+  .lesson p{margin:12px auto;line-height:1.42;text-wrap:balance}
+  .paging button{width:9.3%;font-size:.85rem}
+  .paging [data-move]{width:12%}
+  .paging svg{width:24px}
+  .lesson button{font-size:.95rem}
+}
+@media(max-width:370px),(max-height:680px) and (max-width:720px){
+  .deck{width:min(86%,430px);margin-block:16px 10px}
+  .face{gap:10px;padding:44px 24px 34px}
+  .engraving{width:84px}
+  .lesson h4{font-size:1.24rem}
+  .lesson p{font-size:.94rem;margin-block:10px}
+  .serial,.lesson-count{top:24px}
+  .paging [data-move]{width:11%}
+}
+@media(prefers-reduced-motion:reduce){
+  .leaf,.paper,.lesson button svg{transition:none}
+}
 
 /* The same volume example as the captioned public lesson. */
 .syllabus{background:#eef5ff;color:#091e40;padding-block:clamp(46px,5.3vw,88px);scroll-margin-top:0}
@@ -300,7 +374,6 @@ body:has(dialog[open]){overflow:hidden}
   .course>.shell{max-width:680px}
   .solution-copy p,.biography p{max-width:none}
   .solution-copy h2{font-size:clamp(1.85rem,7.9vw,2.9rem)}
-  .module-list{grid-template-columns:1fr}
   .library summary{column-gap:14px}
   .library summary small{font-size:.9rem}
   .inside{margin-inline:62px 16px}

@@ -3,8 +3,127 @@
 (() => {
   const scopes = [...document.querySelectorAll('body > .lang')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const wrap = (n, size) => (n % size + size) % size;
+  let page = 0;
   let tier = 'core';
   const tiers = ['free','core','elite','standard','full'];
+  let showingGoal = false;
+
+  function course(scope) {
+    const library = scope.querySelector('.module-cards');
+    const deck = library.querySelector('.deck');
+    const leaves = [...deck.querySelectorAll('.leaf')];
+    const tabs = [...library.querySelectorAll('[data-page]')];
+    const status = library.querySelector('[role=status]');
+    const count = leaves.length;
+    let drag;
+    let cancelClick = false;
+
+    // When opened near the bottom of the screen, bring the card and controls into view.
+    const panel = library.closest('details');
+    panel.querySelector('summary').addEventListener('click', () => {
+      requestAnimationFrame(() => {
+        if (!panel.open || library.getBoundingClientRect().bottom <= innerHeight) return;
+        library.scrollIntoView({block:'nearest'});
+      });
+    });
+
+    function turn(leaf, back, focus) {
+      if (leaf.dataset.position === 'active') showingGoal = back;
+      leaf.classList.toggle('turned', back);
+      const frontFace = leaf.querySelector('.front');
+      const backFace = leaf.querySelector('.reverse');
+      frontFace.inert = back;
+      backFace.inert = !back;
+      if (focus) (back ? backFace : frontFace).querySelector('button').focus({preventScroll:true});
+    }
+    function select(n, announce = true) {
+      page = wrap(n, count);
+      const focusMoved = deck.contains(document.activeElement);
+      if (focusMoved) library.focus({preventScroll:true});
+      leaves.forEach((leaf, i) => {
+        const delta = wrap(i - page + count / 2, count) - count / 2;
+        leaf.style.setProperty('--offset', delta);
+        leaf.style.setProperty('--distance', Math.abs(delta));
+        // Keep the neighbouring covers clickable while their contents stay out of the tab order.
+        leaf.querySelector('.paper').inert = delta !== 0;
+        leaf.setAttribute('aria-hidden', String(delta !== 0));
+        leaf.dataset.position = Math.abs(delta) > 1 ? 'off' : delta ? 'side' : 'active';
+        tabs[i].setAttribute('aria-pressed', String(i === page));
+        if (i === page || leaf.classList.contains('turned')) turn(leaf, false, i === page && focusMoved);
+      });
+      if (announce) status.textContent = leaves[page].getAttribute('aria-label');
+    }
+    library.addEventListener('click', e => {
+      if (cancelClick && e.detail) { cancelClick = false; return; }
+      const button = e.target.closest('button');
+      if (!button) {
+        const cover = e.target.closest('.leaf[data-position=side]');
+        if (cover) select(Number(cover.dataset.index));
+        else if (e.target.closest('.leaf[data-position=active]')) {
+          const leaf = leaves[page];
+          turn(leaf, !leaf.classList.contains('turned'), false);
+        }
+        return;
+      }
+      if (button.hasAttribute('data-page')) select(+button.dataset.page);
+      if (button.hasAttribute('data-move')) select(page + Number(button.dataset.move));
+      if (button.hasAttribute('data-turn')) {
+        const leaf = leaves[page];
+        turn(leaf, !leaf.classList.contains('turned'), true);
+      }
+    });
+    library.addEventListener('keydown', e => {
+      if (e.altKey || e.metaKey || e.ctrlKey) return;
+      const dest = {ArrowLeft:page-1, ArrowRight:page+1, Home:0, End:count-1}[e.key];
+      if (dest === undefined) return;
+      e.preventDefault();
+      select(dest);
+      if (tabs.includes(e.target)) tabs[page].focus({preventScroll:true});
+    });
+    deck.addEventListener('pointerdown', e => {
+      if (!e.isPrimary || e.button !== 0) return;
+      cancelClick = false;
+      drag = {id:e.pointerId, x:e.clientX, y:e.clientY, start:e.timeStamp};
+    });
+    deck.addEventListener('pointermove', e => {
+      if (!drag || drag.id !== e.pointerId) return;
+      const dx = e.clientX - drag.x;
+      if (!drag.moving) {
+        if (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(e.clientY - drag.y)) return;
+        drag.moving = true;
+        deck.setPointerCapture(e.pointerId);
+        deck.classList.add('dragging');
+      }
+      if (!reduced.matches) deck.style.setProperty('--drag', dx * .82 + 'px');
+    });
+    function finish(e) {
+      if (!drag || drag.id !== e.pointerId) return;
+      // The initial touch target releases its implicit capture when the deck
+      // takes over. Its event bubbles before the swipe has finished.
+      if (e.type === 'lostpointercapture' && e.target !== deck) return;
+      const dx = e.clientX - drag.x;
+      const speed = Math.abs(dx) / Math.max(1, e.timeStamp - drag.start);
+      if (drag.moving) {
+        cancelClick = true;
+        setTimeout(() => { cancelClick = false; }, 80);
+        deck.classList.remove('dragging');
+        deck.style.removeProperty('--drag');
+        if (e.type === 'pointerup' && (Math.abs(dx) > 55 || speed > .45))
+          select(page + (dx < 0 ? 1 : -1));
+      }
+      drag = null;
+    }
+    ['pointerup','pointercancel','lostpointercapture'].forEach(name => deck.addEventListener(name, finish));
+    document.addEventListener('languagechange', () => {
+      if (!scope.offsetWidth) return;
+      const back = showingGoal;
+      select(page, false);
+      if (back) turn(leaves[page], true, false);
+    });
+    select(0, false);
+    library.classList.add('ready');
+  }
 
   // Warm the hidden cards near pricing, without competing with the hero.
   const artDir = new URL('./seasons/', document.currentScript.src);
@@ -114,6 +233,7 @@
     if (match) choose(['pricing','compare'].includes(match[1]) ? 'core' : match[1], false);
   }
   scopes.forEach(scope => {
+    course(scope);
     // Show the Discord guides in the current language.
     scope.querySelectorAll('.discord-benefit').forEach(button => {
       const guide = document.getElementById(button.getAttribute('aria-controls'));

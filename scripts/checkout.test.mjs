@@ -230,10 +230,16 @@ test('Both languages show the course, grading, tools, community and a volume exe
     assert.ok(section.includes('aria-controls="vault-'+lang+'"'));
     assert.equal(section.match(/<details\b/g).length,4);
     const modules = section.split('id="lessons-'+lang+'"')[1].split('</details>')[0];
-    const counts = [...modules.matchAll(/<span>(\d+) (?:μαθήματα|lessons) \/ (\d+):(\d+)<\/span>/g)];
+    const counts = [...modules.matchAll(/class="lesson-count">(\d+) (?:μαθήματα|lessons)<\/span>/g)];
     assert.equal(counts.length,8);
     assert.equal(counts.reduce((n,m)=>n+Number(m[1]),0),44);
-    assert.equal(Math.round(counts.reduce((n,m)=>n+Number(m[2])*60+Number(m[3]),0)/60),280);
+    assert.doesNotMatch(modules, /\d+:\d{2}|\d+\s*(?:hours?|minutes?|ώρες|λεπτά)/i);
+    assert.equal(modules.match(/class="face reverse"/g).length,8);
+    assert.equal(modules.match(/data-turn/g).length,16);
+    assert.equal(modules.match(/class="engraving"/g).length,8);
+    for (const attr of ['data-index','data-page']) {
+      assert.deepEqual([...modules.matchAll(new RegExp(attr+'="(\\d+)"','g'))].map(m=>Number(m[1])),[0,1,2,3,4,5,6,7]);
+    }
     const progress = section.split('id="progress-'+lang+'"')[1].split('</details>')[0];
     assert.match(progress, /Core (?:and|και το) Elite/);
     assert.ok(progress.includes('href="#practice-'+lang+'"'));
