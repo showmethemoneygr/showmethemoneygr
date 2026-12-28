@@ -76,13 +76,13 @@
 // The pricing cards and shared links can point straight inside the course.
 (() => {
   function openMaterial(hash) {
-    if (/^#(lessons|progress)-(el|en)$/.test(hash)) {
+    if (/^#(lessons|progress|discord)-(el|en)$/.test(hash)) {
       document.getElementById(hash.slice(1)).open = true;
     }
   }
   openMaterial(location.hash);
   addEventListener('hashchange', () => openMaterial(location.hash));
-  document.querySelectorAll('a[href^="#lessons-"],a[href^="#progress-"]').forEach(link => {
+  document.querySelectorAll('a[href^="#lessons-"],a[href^="#progress-"],a[href^="#discord-"]').forEach(link => {
     link.addEventListener('click', event => {
       if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) openMaterial(link.hash);
     });

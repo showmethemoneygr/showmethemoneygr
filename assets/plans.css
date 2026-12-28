@@ -160,14 +160,14 @@
 }
 .discord-benefit:is(:hover,:focus-visible){color:var(--gold-lt)}
 
-/* The two subscriptions share one brief and one seven-day programme. */
+/* Member previews are shared between the course and Core. */
 .discord-guide{
   --pad:clamp(18px,4vw,36px);
-  position:fixed;inset:0;margin:auto;width:min(92vw,900px);max-height:90dvh;overscroll-behavior:contain;
+  position:fixed;inset:0;margin:auto;width:min(92vw,600px);max-height:90dvh;overscroll-behavior:contain;
   border:1px solid var(--hair-gold);background:var(--ink);color:var(--bone);
   font:400 1rem/1.55 var(--body);text-wrap:pretty
 }
-.discord-guide:has(.news-brief){width:min(92vw,620px)}
+.channel{display:inline-block;font-weight:550;color:var(--gold-lt);max-width:100%}
 .discord-guide::backdrop{background:#000817d9}
 .discord-guide header{
   position:sticky;top:0;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;
@@ -176,17 +176,10 @@
 .discord-guide h3{font:600 clamp(1.38rem,4vw,1.85rem)/1.2 var(--display);letter-spacing:-.02em}
 .discord-guide header button{width:44px;height:44px;margin:-6px -10px 0 0;font:400 1.8rem/1 var(--body)}
 .discord-guide header button:hover{color:var(--gold)}
-.news-brief{padding:22px var(--pad)}
-.news-example{padding-left:18px;border-left:2px solid var(--gold);color:var(--gold-lt)}
-.gems-week{padding-inline:var(--pad)}
-.gems-week div{display:grid;grid-template-columns:13em 1fr;gap:20px;padding-block:12px}
-.gems-week div+div{border-top:1px solid var(--hair)}
-.gems-week dt{color:var(--gold);font:600 1.04rem/1.5 var(--disp)}
-.gems-week dd{color:var(--dim)}
-.gems-week strong{white-space:nowrap;font-weight:550;color:var(--bone)}
+.guide-body{padding:22px var(--pad)}
+.guide-example{padding-left:18px;border-left:2px solid var(--gold);color:var(--gold-lt)}
 .guide-note{border-top:1px solid var(--hair);padding:16px var(--pad);color:var(--dimmer);font-size:.93rem}
 @media(max-width:700px){
-  .gems-week div{grid-template-columns:1fr;gap:4px}
   .discord-guide header{padding-block:16px 12px}
   .discord-guide .news-channel{font-size:.86rem}
 }

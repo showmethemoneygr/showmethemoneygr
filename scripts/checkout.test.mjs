@@ -52,9 +52,7 @@ test('Both homepages offer one action at a time and share the free lesson invite
   }
 });
 
-test('Free previews Sunday news, Core lists both guides and Elite links to Core', () => {
-  const week = ['Mikrometoxos Monday','Tale Tuesday','Winning Wednesday','Theory Thursday',
-    'Finish-It Friday','Smart-Read Saturday','Self-Analysing Sunday'];
+test('Free previews Sunday news, Core lists the three member guides and Elite inherits them', () => {
   for (const lang of ['el','en']) {
     const pricing = home.split('id="pricing-'+lang+'"')[1].split('</section>')[0];
     const free = pricing.split('id="plan-free-'+lang+'"')[1].split('id="plan-core-'+lang+'"')[0];
@@ -63,16 +61,29 @@ test('Free previews Sunday news, Core lists both guides and Elite links to Core'
     assert.ok(free.includes('href="#core-'+lang+'"'));
     for (const tier of ['free','core','elite','standard','full']) {
       const list = pricing.split('id="plan-'+tier+'-'+lang+'"')[1].split('</ul>')[0];
-      const guides = [...list.matchAll(/aria-controls="((?:news|gems)-\w+)"/g)].map(m=>m[1]);
-      assert.deepEqual(guides, tier === 'core' ? ['news-'+lang,'gems-'+lang] : []);
+      const guides = [...list.matchAll(/aria-controls="((?:news|training|gems)-\w+)"/g)].map(m=>m[1]);
+      assert.deepEqual(guides, tier === 'core' ? ['news-'+lang,'training-'+lang,'gems-'+lang] : []);
     }
     const guide = name => pricing.split('id="'+name+'-'+lang+'"')[1].split('</dialog>')[0];
-    assert.ok(guide('news').includes('#📰καθημερινά-νέα'));
-    assert.match(guide('news'), /Core (?:and|και του) Elite/);
+    const news = guide('news');
+    assert.ok(news.includes('#📰καθημερινά-νέα'));
+    assert.match(news, /Core (?:and|και του) Elite/);
+    assert.match(news, /morning from Monday to Friday|πρωί από Δευτέρα έως Παρασκευή/);
+    assert.match(news, /plain Greek|απλά ελληνικά/);
+    const training = guide('training');
+    assert.ok(training.includes('#🎯καθημερινή-εξάσκηση'));
+    assert.ok(training.includes('#📝υποβολή-ασκήσεων'));
+    assert.match(training, /[Ee]very morning|κάθε πρωί/);
+    assert.match(training, /under 30 minutes|λιγότερο από 30 λεπτά/);
     const gems = guide('gems');
-    assert.ok(gems.includes('#💎καθημερινά-διαμάντια'));
-    assert.deepEqual([...gems.matchAll(/<dt\b[^>]*>([^<]+)<\/dt>/g)].map(m=>m[1]), week);
-    assert.match(gems, /TradingView[^<]+<strong>#📊finish-it-friday<\/strong>/);
+    assert.ok(gems.includes('#💎διαμαντάκια'));
+    assert.match(gems, /only when|μόνο όταν/);
+    assert.match(gems, /no posting schedule|Δεν υπάρχει σταθερό πρόγραμμα/);
+    const faq=home.split('id="faq-'+lang+'"')[1].split('</section>')[0];
+    const answer=faq.split('data-topic="discord"')[1].split('</details>')[0];
+    assert.match(answer, /Sunday|Κυριακής/);
+    assert.match(answer, /Free.*Core.*Elite.*30/s);
+    assert.ok(read(lang==='el'?'mathimata.html':'course.html').includes('href="./#discord-'+lang+'"'));
   }
 });
 
@@ -80,7 +91,7 @@ test('Elite includes Core once and lists only its three additional benefits', ()
   for (const lang of ['el','en']) {
     const elite = home.split('id="plan-elite-'+lang+'"')[1].split('id="plan-standard-'+lang+'"')[0];
     assert.equal(elite.split('href="#core-'+lang+'"').length-1, 1);
-    assert.doesNotMatch(elite, /grading-link|advanced tools|προηγμένα εργαλεία|Daily Gems|discord-benefit/);
+    assert.doesNotMatch(elite, /grading-link|advanced tools|προηγμένα εργαλεία|discord-benefit/);
     assert.equal(elite.match(/<li>/g).length, 3);
     assert.match(elite, /10 (?:μέλη|members)/);
     assert.match(elite, /follow-up questions|νέες ερωτήσεις/);
@@ -139,7 +150,7 @@ test('Greek FAQ answers match the public structured data', () => {
   }
 });
 
-test('Both menus go straight to the eight questions, outside the optional quiz steps', () => {
+test('Both menus go straight to the nine questions, outside the optional quiz steps', () => {
   for (const lang of ['el', 'en']) {
     const id = 'faq-'+lang;
     assert.equal(home.split('href="#'+id+'"').length-1, 2);
@@ -153,7 +164,7 @@ test('Both menus go straight to the eight questions, outside the optional quiz s
       else ancestors.push(tag);
     }
     assert.ok(!ancestors.some(tag => /hidden|data-step/.test(tag)));
-    assert.equal(faq.match(/<details data-topic=/g).length, 8);
+    assert.equal(faq.match(/<details data-topic=/g).length, 9);
     assert.match(faq, /Stripe Customer Portal/);
     assert.doesNotMatch(faq, /Onelink/i);
   }
@@ -224,10 +235,10 @@ test('Both languages show the course, grading, tools, community and a volume exe
     assert.equal(counts.reduce((n,m)=>n+Number(m[1]),0),44);
     assert.equal(Math.round(counts.reduce((n,m)=>n+Number(m[2])*60+Number(m[3]),0)/60),280);
     const progress = section.split('id="progress-'+lang+'"')[1].split('</details>')[0];
-    assert.match(progress, /Core (?:and|και) Elite/);
+    assert.match(progress, /Core (?:and|και το) Elite/);
     assert.ok(progress.includes('href="#practice-'+lang+'"'));
     assert.ok(section.includes('href="./tools.html"'));
-    for (const guide of ['news','gems']) assert.ok(section.includes('aria-controls="'+guide+'-'+lang+'"'));
+    for (const guide of ['news','training','gems']) assert.ok(section.includes('aria-controls="'+guide+'-'+lang+'"'));
     const sample = section.split('id="practice-'+lang+'"')[1];
     assert.deepEqual([...sample.matchAll(/<dd>([\d.,]+)<\/dd>/g)].map(m=>m[1].replace(/[.,]/g,'')),['5000','50000']);
     assert.equal(sample.match(/data-feedback=/g).length,3);

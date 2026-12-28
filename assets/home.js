@@ -285,7 +285,7 @@
     if(navs)onScroll();
   }
   // Land directly on shared sections, then restore smooth in-page navigation.
-  if (/^#(faq|compare|curriculum|lessons|progress|practice|anestis|free|core|elite|standard|full|pricing)-(el|en)$/.test(location.hash)) {
+  if (/^#(faq|compare|curriculum|lessons|progress|discord|practice|anestis|free|core|elite|standard|full|pricing)-(el|en)$/.test(location.hash)) {
     const style=document.documentElement.style;
     style.scrollBehavior='auto';
     addEventListener('pageshow',()=>requestAnimationFrame(()=>style.removeProperty('scroll-behavior')),{once:true});
@@ -445,46 +445,46 @@
       ctaFree:'Δες τα δωρεάν μαθήματα →',
       ctaCore:'Δες τι περιλαμβάνει το Core →',
       combos:{
-        'zero:time':{ans:"Πόση ώρα χάνεις ψάχνοντας ποιο βίντεο αξίζει να δεις; Εδώ αυτή τη δουλειά την έχω κάνει εγώ. Ξεκινάς από το μηδέν και κάθε μάθημα πατάει στο προηγούμενο. Ακόμα κι αν έχεις μόνο ένα τέταρτο σήμερα, αύριο ξέρεις ακριβώς πού συνεχίζεις.",tier:'core'},
-        'zero:budget':{ans:"Για να μάθεις πώς κινείται μια μετοχή, πόσα χρήματα πρέπει να βάλεις; Ούτε ένα ευρώ. Μπορείς να σημειώσεις στο χαρτί τι θα αγόραζες σήμερα, σε ποια τιμή και γιατί. Αύριο η αγορά θα σου δείξει τι θα είχε συμβεί, χωρίς να έχεις βάλει σε κίνδυνο τα χρήματά σου.",tier:'free'},
-        'zero:fear':{ans:"Λογικό να φοβάσαι. Θα έκανες το πρώτο σου μάθημα οδήγησης με Ferrari; Κι εγώ θα φοβόμουν.\n\nΓι’ αυτό σου δείχνω πρώτα πώς να κάνεις δοκιμές στο χαρτί με πραγματικές τιμές. Έτσι βλέπεις τι θα σου κόστιζε ένα λάθος χωρίς να χάσεις ούτε ευρώ. Με αληθινά χρήματα, ακόμα και με €10, υπάρχει ρίσκο.",tier:'free'},
-        'zero:youtube':{ans:"Το καλό με το YouTube είναι ότι βρίσκεις τα πάντα. Το δύσκολο είναι πως δύο άνθρωποι που λένε ακριβώς τα αντίθετα μπορεί να ακούγονται εξίσου πειστικοί. Είναι σαν να φτιάχνεις ένα τεράστιο παζλ χωρίς να βλέπεις την εικόνα στο κουτί.\n\nΣτα μαθήματά μου σε καθοδηγώ βήμα βήμα από το μηδέν. Αν κάτι σε μπερδέψει, στο Core μπορείς να ρωτήσεις τους ειδικούς της ομάδας μου. Για κάθε ερώτηση παίρνεις μία απάντηση.",tier:'core'},
-        'zero:free':{ans:"Πριν πληρώσεις, έχει νόημα να δεις αν σου ταιριάζει ο τρόπος που εξηγώ. Μπες στο Free χωρίς κάρτα και δες ένα μάθημα. Αν μετά μπορείς να το εξηγήσεις με δικά σου λόγια σε έναν φίλο, θα ξέρεις αν συνεννοούμαστε.",tier:'free'},
+        'zero:time':{ans:"Κάθε πρωί βρίσκεις μία άσκηση που σου παίρνει λιγότερο από 30 λεπτά. Σήμερα μπορεί να εξηγήσεις τι άλλαξε σε ένα γράφημα. Αύριο δουλεύεις πάνω σε κάτι άλλο.",tier:'core'},
+        'zero:budget':{ans:"Δοκίμασε πρώτα στο χαρτί. Γράψε ποια μετοχή θα διάλεγες, σε ποια τιμή και γιατί. Μετά δες τι θα είχε συμβεί χωρίς να έχεις ρισκάρει χρήματα.",tier:'free'},
+        'zero:fear':{ans:"Ξεκίνα στο χαρτί με πραγματικές τιμές. Έτσι βλέπεις πόσο θα σου κόστιζε ένα λάθος. Με πραγματικά χρήματα υπάρχει πάντα ρίσκο.",tier:'free'},
+        'zero:youtube':{ans:"Δύο άνθρωποι μιλούν για την ίδια μετοχή και διαφωνούν. Ποια στοιχεία στηρίζουν τη γνώμη του καθενός; Αυτό μαθαίνεις να ελέγχεις.",tier:'core'},
+        'zero:free':{ans:"Δες το πρώτο μάθημα χωρίς κάρτα. Κάθε Κυριακή βρίσκεις στο Discord και τα σημαντικότερα νέα της εβδομάδας δωρεάν.",tier:'free'},
 
-        'tried:time':{ans:"Μια μετοχή που κοιτάς κάθε πέντε λεπτά μπορεί να σου φάει όλο το απόγευμα. Τι περιμένεις όμως να αλλάξει για να πάρεις απόφαση; Θα σου δείξω πώς βάζω από πριν κανόνες για το τι ελέγχω και πότε αξίζει να ξανακοιτάξω.",tier:'core'},
-        'tried:budget':{ans:"Αν από μια συναλλαγή κέρδισες €5 και πλήρωσες €4 σε προμήθειες, στην τσέπη σου έμεινε €1 πριν από φόρους. Όσο μικρότερο είναι το ποσό, τόσο περισσότερο μετράει αυτή η διαφορά. Θα σου δείξω πώς να κάνεις τον υπολογισμό πριν πατήσεις «αγορά».",tier:'core'},
-        'tried:fear':{ans:"Αν έχεις ήδη χάσει χρήματα, καταλαβαίνω γιατί διστάζεις. Κι εγώ έχω πληρώσει ακριβά τα λάθη μου. Πάρε μια παλιά σου αγορά. Όταν μπήκες, ήξερες τι θα σε έκανε να πουλήσεις; Θα σου δείξω πώς να δοκιμάσεις έναν κανόνα εξόδου στο χαρτί, χωρίς να ξαναρισκάρεις χρήματα.",tier:'core'},
-        'tried:youtube':{ans:"Μπορεί να έχεις μαζέψει πολλά σωστά κομμάτια του παζλ και πάλι να μη βγαίνει εικόνα. Ο ένας μιλάει για μέρισμα δεκαετίας κι ο άλλος για το αυριανό άνοιγμα. Φυσικά και διαφωνούν. Σου δείχνω πώς να βάλεις τα κομμάτια στη σειρά από την αρχή, για να ξέρεις πότε σε αφορά αυτό που ακούς.",tier:'core'},
-        'tried:free':{ans:"Κράτα στο μυαλό σου μια αγορά που σε μπέρδεψε. Δες ένα δωρεάν μάθημα και γύρνα σ’ εκείνη την απόφαση. Υπάρχει κάτι που θα έλεγχνες σήμερα και τότε σου είχε ξεφύγει; Έτσι θα κρίνεις αν σου προσφέρω κάτι καινούργιο. Το Free δεν ζητάει κάρτα.",tier:'free'},
+        'tried:time':{ans:"Μπορεί να κοιτάς το ίδιο γράφημα όλο το απόγευμα. Στην πρωινή άσκηση έχεις ένα συγκεκριμένο ερώτημα και τελειώνεις σε λιγότερο από 30 λεπτά.",tier:'core'},
+        'tried:budget':{ans:"Αν κέρδισες €5 και πλήρωσες €4 σε προμήθειες, έμεινε €1 πριν από φόρους. Μάθε να υπολογίζεις το κόστος πριν δώσεις εντολή.",tier:'core'},
+        'tried:fear':{ans:"Σκέψου μια αγορά που σου κόστισε. Ήξερες από πριν τι θα σε έκανε να πουλήσεις; Σου δείχνω πώς να δοκιμάσεις τον κανόνα σου στο χαρτί.",tier:'core'},
+        'tried:youtube':{ans:"Ο ένας μιλάει για μερίσματα δεκαετίας κι ο άλλος για το αυριανό άνοιγμα. Μαθαίνεις να κρίνεις ποιο σκεπτικό ταιριάζει στον δικό σου στόχο.",tier:'core'},
+        'tried:free':{ans:"Δες ένα δωρεάν μάθημα και ξανακοίτα μια αγορά που σε είχε μπερδέψει. Τι θα έλεγχνες σήμερα;",tier:'free'},
 
-        'active:time':{ans:"Αν παρακολουθείς δεκαπέντε μετοχές, μάλλον ξέρεις πόσο εύκολα χάνεται ένα βράδυ. Πόσες από αυτές χρειάζονται πράγματι την προσοχή σου σήμερα; Θα δεις πώς ξεχωρίζω ποιες αξίζει να εξετάσω πιο προσεκτικά και ποιες αφήνω για άλλη μέρα.",tier:'core'},
-        'active:budget':{ans:"Τα €100 μπορεί να φαίνονται λίγα. Σε χαρτοφυλάκιο €500, όμως, είναι το ένα πέμπτο των χρημάτων σου σε μία θέση. Θα σου δείξω πώς υπολογίζω τα ποσοστά για να βλέπεις τι σημαίνει κάθε κίνηση για ολόκληρο το χαρτοφυλάκιό σου.",tier:'core'},
-        'active:fear':{ans:"Σου έχει τύχει να θέλεις να πουλήσεις και να μη βρίσκεις αγοραστή στην τιμή που βλέπεις στην οθόνη; Στο ΧΑ αυτό μπορεί να σου κοστίσει. Θα σου δείξω πώς ελέγχω τη ρευστότητα πριν αγοράσω και τι μπορεί να συμβεί αν χρειαστεί να βγεις γρήγορα.",tier:'core'},
-        'active:youtube':{ans:"Δύο βίντεο για την ίδια μετοχή. Ο ένας αγοράζει, ο άλλος πουλάει. Πόσο καιρό σκοπεύει να την κρατήσει ο καθένας; Μια τέτοια ερώτηση μπορεί να εξηγήσει τη διαφωνία.\n\nΣτο Core μπορείς να ρωτήσεις την ομάδα μου πώς επηρεάζει ο χρονικός ορίζοντας μια απόφαση. Αν θέλεις να συζητήσουμε ιδιωτικά ένα παράδειγμα συναλλαγής και να κάνεις συμπληρωματικές ερωτήσεις, αυτό γίνεται μόνο στο Elite.",tier:'core'},
-        'active:free':{ans:"Αφού επενδύεις ήδη, έχεις μέτρο σύγκρισης. Δες ένα δωρεάν μάθημα με τη δική σου μέθοδο στο μυαλό. Πού συμφωνούμε; Πού θα έκανες κάτι διαφορετικά και γιατί; Έτσι μπορείς να με κρίνεις πριν πληρώσεις. Δεν χρειάζεσαι κάρτα.",tier:'free'},
+        'active:time':{ans:"Από τις μετοχές που παρακολουθείς, ποιες χρειάζονται την προσοχή σου σήμερα; Μάθε να μικραίνεις τη λίστα σου με κριτήρια που μπορείς να εξηγήσεις.",tier:'core'},
+        'active:budget':{ans:"Τα €100 σε χαρτοφυλάκιο €500 είναι το 20%. Μαθαίνεις να βλέπεις πόσο επηρεάζει μια θέση το σύνολο.",tier:'core'},
+        'active:fear':{ans:"Μπορείς να πουλήσεις στην τιμή που βλέπεις; Σου δείχνω πώς ελέγχω τη ρευστότητα μιας μετοχής στο ΧΑ.",tier:'core'},
+        'active:youtube':{ans:"Δοκίμασε να στηρίξεις τη δική σου άποψη με ένα γράφημα. Στο Core και στο Elite ανεβάζεις την ανάλυσή σου στο Discord. Στο Elite μπορείς να τη συζητήσεις και ιδιωτικά μαζί μου.",tier:'core'},
+        'active:free':{ans:"Δες ένα δωρεάν μάθημα και σύγκρινε τη μέθοδό μου με τη δική σου. Τι θα έκανες διαφορετικά;",tier:'free'},
       }
     },
     en:{
       ctaFree:'See the free lessons →',
       ctaCore:'See what’s in Core →',
       combos:{
-        'zero:time':{ans:"How much time do you spend deciding which video is worth watching? I’ve done that part for you. I’ve put the lessons in order so you can start from zero. Even if you’ve only got fifteen minutes today, you’ll know exactly where to pick up tomorrow.",tier:'core'},
-        'zero:budget':{ans:"How much money do you need to see how a stock moves? Nothing. Write down what you’d buy today, the price and your reason. Tomorrow, the market will show you what would have happened without putting a cent of your savings at risk.",tier:'free'},
-        'zero:fear':{ans:"Of course you’re nervous. Would you take your first driving lesson in a Ferrari? I’d be nervous too.\n\nThat’s why I show you how to practise on paper with real market prices first. You see what a mistake would have cost without losing a cent. Once you use real money, even €10, there’s risk.",tier:'free'},
-        'zero:youtube':{ans:"The best thing about YouTube is that you can find everything. The catch is that two people saying opposite things can sound equally convincing. It’s like putting together a huge puzzle without seeing the picture on the box.\n\nI’ll take you through it step by step, starting from zero. If a concept trips you up, you can ask my team of experts in Core. You’ll get one answer per question.",tier:'core'},
-        'zero:free':{ans:"You should know whether the way I explain things works for you before you pay. Join Free without a card and watch a lesson. Could you explain it to a friend in your own words afterwards? That’s a good way to tell whether we’re a fit.",tier:'free'},
+        'zero:time':{ans:"Each morning you get one exercise that takes under 30 minutes. Today you might explain a change on a chart. Tomorrow you try something different.",tier:'core'},
+        'zero:budget':{ans:"Try it on paper first. Write down the stock, price and your reasoning. Then check what would have happened without risking money.",tier:'free'},
+        'zero:fear':{ans:"Practise on paper with real prices. You’ll see what a mistake would have cost. Real money always carries risk.",tier:'free'},
+        'zero:youtube':{ans:"Two people disagree about the same stock. What evidence does each have? That’s what you learn to check.",tier:'core'},
+        'zero:free':{ans:"Watch the first lesson without a card. You’ll also get the free Sunday recap of the week’s biggest market stories.",tier:'free'},
 
-        'tried:time':{ans:"Checking a stock every five minutes can eat up an entire afternoon. What would actually have to change for you to make a decision? I’ll show you how I decide what to check and when it’s worth looking again.",tier:'core'},
-        'tried:budget':{ans:"If you made €5 on a trade and paid €4 in fees, you kept €1 before tax. The smaller your account, the more that difference matters. I’ll show you how to do that calculation before you hit buy.",tier:'core'},
-        'tried:fear':{ans:"If you’ve lost money before, I get why you’re hesitant. I’ve paid dearly for my mistakes too. Think back to one of your trades. When you bought, did you know what would make you sell? I’ll show you how to test an exit rule on paper without risking more money.",tier:'core'},
-        'tried:youtube':{ans:"You can have plenty of good puzzle pieces and still struggle to see the picture. One person is talking about ten years of dividends. The other is trading tomorrow’s open. Of course they disagree. I’ll show you how the pieces fit together so you can tell which argument applies to you.",tier:'core'},
-        'tried:free':{ans:"Think of a trade that left you confused. Watch a free lesson, then go back to that decision. Is there something you’d check today that you missed back then? That’s a fair test of whether I can teach you something new. No card needed.",tier:'free'},
+        'tried:time':{ans:"It’s easy to spend an afternoon staring at a chart. Each morning’s exercise gives you one thing to investigate in under 30 minutes.",tier:'core'},
+        'tried:budget':{ans:"A €5 gain with €4 in fees leaves €1 before tax. Learn to work out the cost before placing an order.",tier:'core'},
+        'tried:fear':{ans:"Think of a trade that cost you money. Had you decided what would make you sell? I’ll show you how to test that rule on paper.",tier:'core'},
+        'tried:youtube':{ans:"One person talks about ten years of dividends. Another is looking at tomorrow’s open. Learn to tell which reasoning fits your goal.",tier:'core'},
+        'tried:free':{ans:"Watch a free lesson, then revisit a trade that puzzled you. What would you check today?",tier:'free'},
 
-        'active:time':{ans:"If you follow fifteen stocks, you know how easily an evening disappears. How many actually need your attention today? I’ll show you how I narrow the list down to the companies worth a closer look and which ones I leave for another day.",tier:'core'},
-        'active:budget':{ans:"€100 might sound small. In a €500 portfolio, that’s a fifth of your money in one position. I’ll show you how I use percentages to see what each decision means for your whole portfolio.",tier:'core'},
-        'active:fear':{ans:"Ever tried to sell and found no buyers at the price on your screen? On the Athens exchange, that can get expensive. I’ll show you how I check liquidity before I buy and what can happen if you need to get out quickly.",tier:'core'},
-        'active:youtube':{ans:"Two videos, one stock. One person buys, the other sells. How long does each plan to hold it? That one question might explain the disagreement.\n\nWith Core, you can ask my team how time horizons affect a decision. If you want to discuss a trade example with me privately and ask follow-up questions, that’s exclusive to Elite.",tier:'core'},
-        'active:free':{ans:"You already have something to compare my approach with. Watch a free lesson with your own method in mind. Where do we agree? What would you do differently, and why? You can judge my reasoning before you pay. No card needed.",tier:'free'},
+        'active:time':{ans:"Which stocks on your watchlist need attention today? Learn how to narrow the list using criteria you can explain.",tier:'core'},
+        'active:budget':{ans:"A €100 position is 20% of a €500 portfolio. Learn how to see the effect of one position on the whole.",tier:'core'},
+        'active:fear':{ans:"Could you sell at the price you see? I’ll show you how I check liquidity on the Athens Exchange.",tier:'core'},
+        'active:youtube':{ans:"Try backing up your view with a chart. Post your analysis on Discord in Core or Elite. Elite also lets you discuss it with me privately.",tier:'core'},
+        'active:free':{ans:"Watch a free lesson and compare my approach with yours. What would you do differently?",tier:'free'},
       }
     }
   };
@@ -492,11 +492,11 @@
   // Each row can lead the visitor to a plan and relevant FAQs.
   // Keep both translations in sync so switching languages preserves the answer.
   const relatedQuestions = {
-    time:    ['access','support'],
+    time:    ['discord','support'],
     budget:  ['lock','plans'],
     fear:    ['risk','advice'],
     youtube: ['support','personal'],
-    free:    ['access','plans']
+    free:    ['discord','access']
   };
   const tables = [...document.querySelectorAll('[data-quiz]')].map(table => ({
     table, lang:table.dataset.quiz,
