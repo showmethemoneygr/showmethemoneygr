@@ -18,11 +18,28 @@ MARKET = SITE + '/en/market-data/'
 CASH = MARKET + 'cash-distribution'
 CAL = SITE + '/en/fin-cal-api'
 ANN = MARKET + 'announcements?search_api_fulltext=dividend'
-NOTICES = json.loads((ROOT / 'scripts/dividend-notices.json').read_text())
-KINDS = {'DIVIDEND': 'ordinary', 'PRE-DIVIDEND': 'interim', 'PRE-DIVIDENT': 'interim',
-         'CAPITAL RETURN': 'capital', "PREVIOUS YEARS\' PROFITS": 'special',
-         'SPECIAL RESERVE': 'special', 'EXTRA DIVIDEND': 'special', 'PREFERRED INTEREST': 'other'}
+NOTICES = json.loads((ROOT / 'scripts/dividend-notices.json').read_text(encoding='utf-8'))
+KINDS = {
+    'DIVIDEND': 'ordinary',
+    'PRE DIVIDEND': 'interim',
+    'PRE DIVIDENT': 'interim',
+    'CAPITAL RETURN': 'capital',
+    "PREVIOUS YEARS' PROFITS": 'special',
+    'PREVIOUS PROFITS': 'special',
+    'SPECIAL RESERVE': 'special',
+    'SPECIAL RESERVES': 'special',
+    'EXTRA DIVIDEND': 'special',
+    'PREFERRED INTEREST': 'other',
+}
 session = requests.Session()
+
+
+def distribution_kind(label, symbol, ex):
+    # Accept formatting variants, but never assume an unfamiliar payment is income.
+    normalized = re.sub(r'[-\s]+', ' ', label.strip().upper().replace('’', "'"))
+    if normalized not in KINDS:
+        raise ValueError(f'Unknown distribution type {label!r} for {symbol} on {ex}')
+    return KINDS[normalized]
 
 
 def fetch(url):
@@ -200,8 +217,9 @@ def build():
     for (company, symbol, amount, label, _, pay, period), _, ex in rows:
         stock = stocks[symbol]
         stock.setdefault('company', company)
-        key = (symbol, ex, KINDS[label])
-        row = dict(kind=KINDS[label], ex=ex.isoformat(), pay=parsed(pay).isoformat() if pay else None,
+        kind = distribution_kind(label, symbol, ex)
+        key = (symbol, ex, kind)
+        row = dict(kind=kind, ex=ex.isoformat(), pay=parsed(pay).isoformat() if pay else None,
                    amount=money(amount))
         period_end = re.search(r'(20[0-9]{2})\.12\.31$',period)
         if period_end:
@@ -248,7 +266,7 @@ def publish(data):
     if date.fromisoformat(data['asOf']) > datetime.now(timezone.utc).date():
         raise ValueError('Closing date in the future')
     if OUT.exists():
-        previous = json.loads(OUT.read_text())
+        previous = json.loads(OUT.read_text(encoding='utf-8'))
         if previous['asOf'] > data['asOf'] or len(data['stocks']) < len(previous['stocks']) * .95:
             raise ValueError('Refusing a stale or incomplete refresh')
         # Never silently turn a dropped feed row into a zero or skipped year.
@@ -259,7 +277,8 @@ def publish(data):
                 if missing:
                     raise ValueError(f"Review removed distribution dates: {stock['ticker']} {missing}")
     tmp = OUT.with_suffix('.tmp')
-    tmp.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n')
+    tmp.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n',
+                   encoding='utf-8', newline='\n')
     tmp.replace(OUT)
     print(data['asOf'], len(data['stocks']), 'stocks')
 

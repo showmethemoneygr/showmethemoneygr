@@ -2,6 +2,11 @@ name: Refresh Athens dividends
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/refresh_dividends.py'
+      - 'scripts/dividend-notices.json'
   schedule:
     - cron: '37 19 * * *'
 
@@ -29,7 +34,8 @@ jobs:
       - name: Read issuer notices, distributions and closing prices
         run: |
           python -m pip install 'requests>=2.32,<3' 'lxml>=6,<7'
-          python scripts/refresh_dividends.py
+          python -B scripts/test_dividends.py
+          python -B scripts/refresh_dividends.py
           node --test scripts/dividends.test.mjs
       - name: Publish verified snapshot
         env:
