@@ -442,49 +442,49 @@
   /* Answers by prior experience and concern. */
   var QUIZ_DATA={
     el:{
-      ctaFree:'Δες τα δωρεάν μαθήματα →',
+      ctaFree:'Μπες δωρεάν στο Discord →',
       ctaCore:'Δες τι περιλαμβάνει το Core →',
       combos:{
         'zero:time':{ans:"Κάθε πρωί βρίσκεις μία άσκηση που σου παίρνει λιγότερο από 30 λεπτά. Σήμερα μπορεί να εξηγήσεις τι άλλαξε σε ένα γράφημα. Αύριο δουλεύεις πάνω σε κάτι άλλο.",tier:'core'},
         'zero:budget':{ans:"Δοκίμασε πρώτα στο χαρτί. Γράψε ποια μετοχή θα διάλεγες, σε ποια τιμή και γιατί. Μετά δες τι θα είχε συμβεί χωρίς να έχεις ρισκάρει χρήματα.",tier:'free'},
         'zero:fear':{ans:"Ξεκίνα στο χαρτί με πραγματικές τιμές. Έτσι βλέπεις πόσο θα σου κόστιζε ένα λάθος. Με πραγματικά χρήματα υπάρχει πάντα ρίσκο.",tier:'free'},
         'zero:youtube':{ans:"Δύο άνθρωποι μιλούν για την ίδια μετοχή και διαφωνούν. Ποια στοιχεία στηρίζουν τη γνώμη του καθενός; Αυτό μαθαίνεις να ελέγχεις.",tier:'core'},
-        'zero:free':{ans:"Δες το πρώτο μάθημα χωρίς κάρτα. Κάθε Κυριακή βρίσκεις στο Discord και τα σημαντικότερα νέα της εβδομάδας δωρεάν.",tier:'free'},
+        'zero:free':{ans:"Μπες δωρεάν στο Discord, χωρίς κάρτα. Κάθε Κυριακή βρίσκεις στο Discord και τα σημαντικότερα νέα της εβδομάδας δωρεάν.",tier:'free'},
 
         'tried:time':{ans:"Μπορεί να κοιτάς το ίδιο γράφημα όλο το απόγευμα. Στην πρωινή άσκηση έχεις ένα συγκεκριμένο ερώτημα και τελειώνεις σε λιγότερο από 30 λεπτά.",tier:'core'},
         'tried:budget':{ans:"Αν κέρδισες €5 και πλήρωσες €4 σε προμήθειες, έμεινε €1 πριν από φόρους. Μάθε να υπολογίζεις το κόστος πριν δώσεις εντολή.",tier:'core'},
         'tried:fear':{ans:"Σκέψου μια αγορά που σου κόστισε. Ήξερες από πριν τι θα σε έκανε να πουλήσεις; Σου δείχνω πώς να δοκιμάσεις τον κανόνα σου στο χαρτί.",tier:'core'},
         'tried:youtube':{ans:"Ο ένας μιλάει για μερίσματα δεκαετίας κι ο άλλος για το αυριανό άνοιγμα. Μαθαίνεις να κρίνεις ποιο σκεπτικό ταιριάζει στον δικό σου στόχο.",tier:'core'},
-        'tried:free':{ans:"Δες ένα δωρεάν μάθημα και ξανακοίτα μια αγορά που σε είχε μπερδέψει. Τι θα έλεγχνες σήμερα;",tier:'free'},
+        'tried:free':{ans:"Μπες δωρεάν στο Discord, χωρίς κάρτα, και ξανακοίτα μια αγορά που σε είχε μπερδέψει. Τι θα έλεγχνες σήμερα;",tier:'free'},
 
         'active:time':{ans:"Από τις μετοχές που παρακολουθείς, ποιες χρειάζονται την προσοχή σου σήμερα; Μάθε να μικραίνεις τη λίστα σου με κριτήρια που μπορείς να εξηγήσεις.",tier:'core'},
         'active:budget':{ans:"Τα €100 σε χαρτοφυλάκιο €500 είναι το 20%. Μαθαίνεις να βλέπεις πόσο επηρεάζει μια θέση το σύνολο.",tier:'core'},
         'active:fear':{ans:"Μπορείς να πουλήσεις στην τιμή που βλέπεις; Σου δείχνω πώς ελέγχω τη ρευστότητα μιας μετοχής στο ΧΑ.",tier:'core'},
         'active:youtube':{ans:"Δοκίμασε να στηρίξεις τη δική σου άποψη με ένα γράφημα. Στο Core και στο Elite ανεβάζεις την ανάλυσή σου στο Discord. Στο Elite μπορείς να τη συζητήσεις και ιδιωτικά μαζί μου.",tier:'core'},
-        'active:free':{ans:"Δες ένα δωρεάν μάθημα και σύγκρινε τη μέθοδό μου με τη δική σου. Τι θα έκανες διαφορετικά;",tier:'free'},
+        'active:free':{ans:"Μπες δωρεάν στο Discord, χωρίς κάρτα, και σύγκρινε τη μέθοδό μου με τη δική σου. Τι θα έκανες διαφορετικά;",tier:'free'},
       }
     },
     en:{
-      ctaFree:'See the free lessons →',
+      ctaFree:'Join Discord for free →',
       ctaCore:'See what’s in Core →',
       combos:{
         'zero:time':{ans:"Each morning you get one exercise that takes under 30 minutes. Today you might explain a change on a chart. Tomorrow you try something different.",tier:'core'},
         'zero:budget':{ans:"Try it on paper first. Write down the stock, price and your reasoning. Then check what would have happened without risking money.",tier:'free'},
         'zero:fear':{ans:"Practise on paper with real prices. You’ll see what a mistake would have cost. Real money always carries risk.",tier:'free'},
         'zero:youtube':{ans:"Two people disagree about the same stock. What evidence does each have? That’s what you learn to check.",tier:'core'},
-        'zero:free':{ans:"Watch the first lesson without a card. You’ll also get the free Sunday recap of the week’s biggest market stories.",tier:'free'},
+        'zero:free':{ans:"Join Discord for free, no card needed. You’ll also get the free Sunday recap of the week’s biggest market stories.",tier:'free'},
 
         'tried:time':{ans:"It’s easy to spend an afternoon staring at a chart. Each morning’s exercise gives you one thing to investigate in under 30 minutes.",tier:'core'},
         'tried:budget':{ans:"A €5 gain with €4 in fees leaves €1 before tax. Learn to work out the cost before placing an order.",tier:'core'},
         'tried:fear':{ans:"Think of a trade that cost you money. Had you decided what would make you sell? I’ll show you how to test that rule on paper.",tier:'core'},
         'tried:youtube':{ans:"One person talks about ten years of dividends. Another is looking at tomorrow’s open. Learn to tell which reasoning fits your goal.",tier:'core'},
-        'tried:free':{ans:"Watch a free lesson, then revisit a trade that puzzled you. What would you check today?",tier:'free'},
+        'tried:free':{ans:"Join Discord for free, no card needed, then revisit a trade that puzzled you. What would you check today?",tier:'free'},
 
         'active:time':{ans:"Which stocks on your watchlist need attention today? Learn how to narrow the list using criteria you can explain.",tier:'core'},
         'active:budget':{ans:"A €100 position is 20% of a €500 portfolio. Learn how to see the effect of one position on the whole.",tier:'core'},
         'active:fear':{ans:"Could you sell at the price you see? I’ll show you how I check liquidity on the Athens Exchange.",tier:'core'},
         'active:youtube':{ans:"Try backing up your view with a chart. Post your analysis on Discord in Core or Elite. Elite also lets you discuss it with me privately.",tier:'core'},
-        'active:free':{ans:"Watch a free lesson and compare my approach with yours. What would you do differently?",tier:'free'},
+        'active:free':{ans:"Join Discord for free, no card needed, and compare my approach with yours. What would you do differently?",tier:'free'},
       }
     }
   };
