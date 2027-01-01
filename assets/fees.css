@@ -1,9 +1,9 @@
-/* Use the Athens engraving and type from the rest of the site. */
+/* Match the catalogue photography. */
 .hero-lite{padding-top:calc(var(--nav-h) + clamp(36px,4.8vw,76px))}
 .hero-lite::before{
   background:linear-gradient(90deg,var(--ink) 30%,#03122fea 46%,transparent 80%),
     linear-gradient(0deg,var(--ink),transparent 56%),
-    url('seasons/athens.webp') right 59%/auto max(39vw,420px) no-repeat;
+    var(--athens) right 51%/cover no-repeat;
   height:clamp(330px,28vw,460px)
 }
 .hero-lite .h1{font-size:clamp(2.35rem,4.5vw,4.45rem);max-width:74%}
@@ -104,11 +104,11 @@ details[open]>summary::after{content:"−"}
   .hero-lite .h1{max-width:90%}
   .hero-lite .lede{max-width:72%}
   .fee-layout{grid-template-columns:minmax(0,1fr);gap:28px}
-  .hero-lite::before{background-size:auto,auto,auto 335px;background-position:center,center,right 48%;height:310px}
+  .hero-lite::before{background-size:auto,auto,cover;background-position:center,center,right 48%;height:310px}
 }
 @media(max-width:620px){
   .hero-lite{padding-top:calc(var(--nav-h) + 30px)}
-  .hero-lite::before{background:linear-gradient(0deg,var(--ink),#03122f69 90%),url('seasons/athens.webp') right center/auto 260px no-repeat;height:245px}
+  .hero-lite::before{background:linear-gradient(0deg,var(--ink),#03122f69 90%),var(--athens) center 42%/cover no-repeat;height:245px}
   .hero-lite .h1{font-size:clamp(2rem,8vw,2.7rem);max-width:100%;text-wrap:initial}
   .hero-lite .lede{max-width:100%;margin-top:14px;line-height:1.45}
   .fee-layout{margin-top:26px;font-size:1rem}

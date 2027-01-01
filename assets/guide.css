@@ -1,6 +1,5 @@
 .guide{background:#f6f9fd;color:#132741}
 .guide-cover{
-  background:linear-gradient(90deg,var(--ink) 32%,#03122fe6 50%,transparent 78%),url(seasons/athens.webp) right 60%/auto 125% no-repeat var(--ink);
   padding:clamp(42px,5vw,88px) max(6%,(100% - 1240px)/2);color:var(--bone)
 }
 .guide-cover h1{max-width:min(62%,23ch);text-wrap:balance}
@@ -28,7 +27,7 @@
 .trade dl div:last-child{margin-top:8px;padding-top:16px;border-top:1px solid var(--hair);font-size:1.15rem;font-weight:600;color:var(--gold-lt)}
 .trade dd{white-space:nowrap}
 @media(max-width:780px){
- .guide-cover{padding-block:34px 100px;background:linear-gradient(var(--ink) 20%,#03122fee 62%,#03122fba 74%,transparent 94%),url(seasons/athens.webp) right bottom/auto 78% no-repeat var(--ink)}
+ .guide-cover{padding-top:34px}
  .guide-cover h1{font-size:clamp(1.95rem,7.45vw,3rem);max-width:21ch}
  .guide-cover p{max-width:52ch;font-size:1rem;color:var(--bone);text-shadow:0 1px 4px var(--ink)}
  .trade{margin-inline:calc(-6vw);padding-inline:6vw}

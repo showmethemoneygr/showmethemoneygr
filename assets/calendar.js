@@ -1,6 +1,6 @@
 /* Calendar dates follow the market's local time, even for visitors abroad. */
 const Campaigns = (() => {
-  const artDir = new URL('./seasons/', document.currentScript.src);
+  const artDir = new URL('./views/', document.currentScript.src);
   const names = {
     christmas:   ['Χριστουγεννιάτικη προσφορά', 'Christmas offer'],
     newyear:     ['Πρωτοχρονιάτικη προσφορά', 'New Year offer'],
@@ -61,12 +61,33 @@ const Campaigns = (() => {
   const live = /(^|\.)showmethemoney\.gr$/i.test(location.hostname);
   const preview = live ? null : new URLSearchParams(location.search).get('promo');
   const first = get(new Date(), preview);
-  const detail = first.art === 'christmas' && matchMedia('(min-width:901px)').matches;
+  // Each exposure has its own skyline. Keep it clear of the button while
+  // scaling the complete photo proportionally. Values are percentages from the top.
+  const skyline = {
+    athens: [43,36], newyear: [44,38], easter: [33,31], summer: [34,31],
+    autumn: [44,36], blackfriday: [44,42], christmas: [44,42],
+    march25: [44,35], oxiday: [44,37], weekend: [44,37]
+  };
+  const portrait = matchMedia('(orientation:portrait) and (max-width:1200px)');
+  const large = matchMedia('(min-width:2161px), (min-width:1081px) and (min-resolution:1.5dppx), (min-width:721px) and (min-resolution:2.5dppx)');
+  const root = document.documentElement;
+  let art = first.art;
+  function setScene() {
+    const phone = portrait.matches;
+    const size = phone ? 'phone' : large.matches ? 'large' : 'wide';
+    const src = new URL(art + '-' + size + '.webp', artDir).href;
+    root.style.setProperty('--scene', 'url("' + src + '")');
+    root.style.setProperty('--landmark', '-' + skyline[art][phone ? 1 : 0] + '%');
+    return src;
+  }
+  portrait.addEventListener('change', setScene);
+  large.addEventListener('change', setScene);
+  root.dataset.season = first.id;
   const preload = document.createElement('link');
   preload.rel = 'preload';
   preload.as = 'image';
   preload.fetchPriority = 'high';
-  preload.href = new URL((detail ? 'christmas-detail' : first.art) + '.webp', artDir).href;
+  preload.href = setScene();
   document.head.append(preload);
   if ('IntersectionObserver' in window) document.documentElement.classList.add('defer-art');
 
@@ -76,9 +97,9 @@ const Campaigns = (() => {
       const next = get(new Date(), preview);
       if (next.id === current) return;
       current = next.id;
-      const root = document.documentElement;
       root.dataset.season = next.id;
-      root.style.setProperty('--scene', 'url("' + new URL(next.art + '.webp', artDir).href + '")');
+      art = next.art;
+      setScene();
       paint(next);
       document.dispatchEvent(new CustomEvent('campaignchange', { detail: next }));
     }

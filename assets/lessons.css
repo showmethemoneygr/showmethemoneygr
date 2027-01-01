@@ -75,7 +75,6 @@
 .price-guide{color:#405370;font-size:1rem;line-height:1.55}
 @media(max-width:780px){
   .course-links{max-width:58%;min-width:min(100%,320px);text-shadow:0 1px 4px var(--ink)}
-  .syllabus{padding-bottom:118px}
 }
 @media(max-width:520px){
   .tuition :is(td,th):not(:first-child){width:29%;padding-left:6px}

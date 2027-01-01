@@ -96,7 +96,7 @@ p.warning{margin-bottom:18px}
   .comparison{margin-top:18px}
 }
 @media(max-width:620px){
-  .hero-lite::before{height:290px;background-image:linear-gradient(0deg,var(--ink),#03122f87 90%),url('seasons/athens.webp')}
+  .hero-lite::before{height:290px;background-image:linear-gradient(0deg,var(--ink),#03122f87 90%),var(--athens)}
   .tool-nav{font-size:.91rem;gap:16px;margin-bottom:18px}
   .worksheet{margin-inline:-5.55%;padding:20px 5%;font-size:1rem}
   .two-brokers{gap:12px}

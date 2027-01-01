@@ -1,182 +1,137 @@
-/* Draw on top of the printing, using the panoramic illustration as the
-   coordinate system. No scroll lock or background animation offscreen. */
+/* The photograph is a CSS layer. Only the two winter scenes need canvas. */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let paused = reduce.matches;
   const tau = Math.PI * 2;
-  const gold = '#ffdb90';
-  const choose = (a, b) => a + Math.random() * (b - a);
-  const fraction = value => value - Math.floor(value);
-  const particles = Array.from({length:200}, () => ({
-    u:Math.random(), v:Math.random(), speed:choose(.5,1.4), seed:choose(0,tau)
-  }));
+  const fraction = x => x - Math.floor(x);
+  const sparks = Array.from({length:112}, (_,i) => {
+    const angle = i * 2.39996 + Math.random() * .06;
+    const radius = Math.sqrt(1 - (i / 112) ** 2) * (.8 + Math.random() * .2);
+    return {x: Math.cos(angle) * radius, y: Math.sin(angle) * radius,
+      life: .64 + Math.random() * .36, seed: Math.random()};
+  });
 
   function scene(opening) {
+    const layer = opening.querySelector('.landscape');
+    const canvas = layer.querySelector('canvas');
     const button = opening.querySelector('.motion');
-    const canvas = opening.querySelector('canvas');
-    const print = opening.querySelector('.panorama');
     const ctx = canvas.getContext('2d');
-    if (!ctx) { button.hidden=true; return; }
-    let width, height, bottom, total, scale;
-    let frame = 0, visible = false, last = 0, time = 0, wind = 0, aim = 0;
-    let season = document.documentElement.dataset.season;
+    let visible = false, last = 0, frame = 0, time = 0;
+    let width, height, season, effects, clearSky;
 
-    function size() {
-      if (!opening.offsetWidth) return;
-      const ratio = Math.min(2,devicePixelRatio || 1);
-      width = canvas.clientWidth;
-      total = canvas.clientHeight;
-      height = print.clientHeight;
-      bottom = print.offsetTop + print.clientHeight;
-      scale = width/1374;
-      canvas.width = Math.round(width*ratio);
-      canvas.height = Math.round(total*ratio);
-      ctx.setTransform(ratio,0,0,ratio,0,0);
-      draw();
-    }
-    function line(x1,y1,x2,y2) {
-      ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
-    }
-    function circle(x,y,r,filled = true) {
-      ctx.beginPath(); ctx.arc(x,y,r,0,tau);
-      if (filled) ctx.fill(); else ctx.stroke();
-    }
-    function clock() {
+    // Short warm trails lose speed as the embers fall. Place each burst inside
+    // the sky, outside the type and away from the Acropolis.
+    function burst(x, y, radius, age) {
+      if (age < 0 || age > 1) return;
       ctx.save();
-      ctx.translate(width*166/1374, bottom-height*306/569);
-      ctx.scale(scale,height/569);
-      ctx.fillStyle='#071936'; ctx.strokeStyle=gold;
-      circle(0,0,141);
-      ctx.lineWidth=2; circle(0,0,138,false);
-      ctx.lineWidth=.9;
-      [134,97,92,77,33,28].forEach(r=>circle(0,0,r,false));
-      for (let n=0;n<60;n++) {
-        ctx.rotate(tau/60);
-        ctx.lineWidth=n%5===4?3:1;
-        line(0,-90,0,n%5===4?-79:-86);
+      ctx.translate(x, y);
+      ctx.scale(radius, radius);
+      ctx.globalCompositeOperation = 'lighter';
+      const glow = ctx.createRadialGradient(0,0,0,0,0,.74);
+      glow.addColorStop(0,'#ffbf6c66');
+      glow.addColorStop(1,'#ff8a3000');
+      ctx.fillStyle = glow;
+      ctx.globalAlpha = (1-age) ** 3;
+      ctx.fillRect(-1,-1,2,2);
+      ctx.lineCap = 'round';
+      const spread = t => 1 - Math.exp(-t * 4.1);
+      const end = spread(age);
+      for (const s of sparks) {
+        const fade = (1 - age/s.life) * Math.min(1,age*12);
+        if (fade <= 0) continue;
+        const intensity = fade * (.65 + .35*Math.sin(20*age + 37*s.seed));
+        const tail = Math.max(0,age-(.07+.19*s.seed));
+        const px = s.x*end, py = s.y*end + .61*age*age;
+        ctx.lineWidth = Math.max(.007, .8/radius);
+        ctx.globalAlpha = .82*intensity;
+        ctx.strokeStyle = '#ffb95d';
+        ctx.beginPath();
+        ctx.moveTo(s.x*spread(tail),s.y*spread(tail)+.61*tail*tail);
+        ctx.quadraticCurveTo(px,py-.68*age*(age-tail),px,py);
+        ctx.stroke();
+        ctx.globalAlpha = intensity;
+        ctx.fillStyle = '#fff1cd';
+        ctx.beginPath();
+        ctx.arc(px,py,Math.max(.006,.66/radius),0,tau);
+        ctx.fill();
       }
-      ctx.fillStyle=gold;ctx.font='bold 27px Georgia,serif';ctx.textAlign='center';ctx.textBaseline='middle';
-      for (const numeral of ['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI']) {
-        ctx.fillText(numeral,0,-114);
-        ctx.rotate(tau/12);
-      }
-      ctx.lineWidth=2;
-      for(let i=0;i<12;i++){ctx.rotate(tau/12);line(0,-32,4,-45);line(4,-45,0,-71);line(0,-71,-4,-45);line(-4,-45,0,-32);}
-      ctx.lineWidth=7;line(0,5,0,-100);
-      ctx.rotate(tau*Math.floor(time)/60);
-      ctx.lineWidth=2;line(0,28,0,-89);
-      circle(0,0,8);circle(0,18,4);
       ctx.restore();
     }
-    function fireworks() {
-      const centres = [[.905,.24],[.798,.35],[.96,.447],[.852,.475]];
-      centres.forEach(([u,v],i) => {
-        const t = fraction(time / 4.6 + i*.27);
-        const radius = height * (.08 + (1-(1-t)**3) * (i ? .116 : .185));
-        ctx.globalAlpha=Math.sin(t*Math.PI)**2;
-        ctx.lineWidth=Math.max(.65,scale*1.45);
-        for (let n = 0; n < 59; n++) {
-          const p = particles[n];
-          const x = Math.cos(n*2.4)*radius*p.speed;
-          const y = Math.sin(n*2.4)*radius*p.speed + t*t*height*.115;
-          line(u*width+x,v*height+y,u*width+x*.93,v*height+y*.93);
-        }
-      });
-    }
-    function weather() {
-      const fall = season==='autumn';
-      const count = (fall ? 17 : season==='oxiday'?58:160) * Math.min(1, width/1000);
-      ctx.fillStyle = '#fff';
-      for(let i=0; i<count; i++) {
-        const p = particles[i];
-        const y = fraction(p.v + time*p.speed/(fall?11:16));
-        const x = fraction(p.u + .028*Math.cos(time*.63+p.seed+y) + y*.08 + wind*(p.speed-.4)*.065);
-        const clear = x > .235 && x < .765 && y < .71;
-        if (fall && clear) continue;
-        ctx.globalAlpha = Math.sin(Math.PI*y) * (clear?.22:.76)*(.4+.42*p.speed);
-        if (!fall) {
-          circle(width*x,height*y,Math.max(.65,scale*p.speed*p.speed*1.85));
-        } else {
-          ctx.save(); ctx.translate(width*x,height*y);
-          ctx.rotate(time*p.speed+p.seed);
-          const size=Math.max(.51,scale)*p.speed;
-          ctx.scale(size * Math.cos(time+p.seed),size);
-          ctx.fillStyle=i%2?'#ffc165':'#d56728';
-          ctx.beginPath();ctx.moveTo(-9,0);ctx.quadraticCurveTo(-3,-7,10,1);
-          ctx.quadraticCurveTo(0,8,-9,0);ctx.fill();
-          ctx.restore();
-        }
-      }
-    }
-    function reflections() {
-      const summer = season === 'summer';
-      ctx.strokeStyle='#fff2c1';
-      for (let i=0; i<74; i++) {
-        const p = particles[i];
-        const x = (summer?.2:.29) + p.u*(summer?.49:.47);
-        const y = (summer?.82:.90) + p.v*.08;
-        const strength = Math.max(0, Math.cos(p.seed+time*(p.speed+1)));
-        ctx.globalAlpha = strength * .7;
-        line(x*width, y*height, x*width + (5+strength*18)*scale, y*height);
-      }
-    }
-    function glints() {
-      const spring = season==='easter';
-      for (let i=0;i<52;i++) {
-        const p=particles[i];
-        const u = p.u < .5 ? p.u*.45 : 1-(1-p.u)*.45;
-        const v = spring ? fraction(p.v - time*.045*p.speed) : p.v;
-        const shine = Math.max(0,Math.cos(p.seed+time*.9*p.speed)) ** 9;
-        const r = (.8+shine*5)*Math.max(.55,scale);
-        const x=width*u, y=height*v;
-        ctx.globalAlpha = shine*.88;
-        line(x-r*.7,y,x+r*.7,y);
-        line(x,y-r,x,y+r);
-        circle(x,y,Math.max(.7,r*.28));
-      }
-    }
+
     function draw() {
-      if (!width) return;
-      ctx.clearRect(0,0,width,total);
-      ctx.save();
-      ctx.strokeStyle = ctx.fillStyle = gold;
-      if (season==='newyear') clock();
-      ctx.translate(0,bottom-height);
-      if (season==='newyear') fireworks();
-      if (season==='summer'||season==='march25') reflections();
-      glints();
-      ctx.restore();
-      if (['christmas','autumn','oxiday'].includes(season)) {
-        ctx.save(); weather(); ctx.restore();
+      if (!effects) return;
+      ctx.clearRect(0,0,width,height);
+      if (season === 'newyear') {
+        const portrait = width <= height || (width <= 900 && height > 500);
+        const size = Math.min(width * .105,height * .185);
+        const t = time % 10;
+        if (portrait) {
+          const y = clearSky * .45;
+          const r = Math.min(size,clearSky*.35);
+          burst(width*.19,y,r,((t+1)%10)/4.2);
+          burst(width*.82,y,r*.89,(t-4)/4.2);
+        } else {
+          burst(width*.84,height*.386,size,((t+1.38)%10)/4.7);
+          burst(width*.746,height*.489,size*.46,((t+.45)%10)/3.8);
+          burst(width*.138,height*.43,size*.83,(t-3.65)/4.4);
+          burst(width*.205,height*.345,size*.42,(t-4.7)/3.6);
+        }
+      } else {
+        ctx.fillStyle = '#fffbef';
+        for (const s of sparks) {
+          const v = fraction(s.y+time*s.life/17);
+          const u = fraction(s.x+.025*Math.sin(3*s.seed+time*.48)+.07*v);
+          ctx.globalAlpha = Math.sin(v*Math.PI)*(.18+.46*s.seed)*(u>.22 && u<.78 ? .35 : 1);
+          ctx.beginPath();
+          ctx.arc(u*width,v*height,Math.max(.6,Math.min(width/920,2)*s.life),0,tau);
+          ctx.fill();
+        }
       }
     }
     function tick(stamp) {
       frame = requestAnimationFrame(tick);
-      if (stamp-last<30) return;
-      time+=Math.min(.08,(stamp-last)/1000);
-      wind+=(aim-wind)*.065;
-      last=stamp;
+      if (stamp-last < 32) return;
+      time += Math.min(.08,(stamp-last)/1000);
+      last = stamp;
       draw();
     }
     function sync() {
       cancelAnimationFrame(frame);
       button.setAttribute('aria-pressed',String(paused));
-      if (visible && !document.hidden && !paused && !document.querySelector('dialog[open]')) {
+      const playing = visible && !document.hidden && !paused && !document.querySelector('dialog[open]');
+      layer.classList.toggle('playing',playing);
+      if (playing && effects) {
         last = performance.now();
         frame = requestAnimationFrame(tick);
       }
     }
-    opening.addEventListener('pointermove',e=>{aim=e.clientX/width*2-1;},{passive:true});
-    opening.addEventListener('pointerleave',()=>{aim=0;});
-    new ResizeObserver(size).observe(opening);
-    new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}).observe(opening);
-    document.addEventListener('campaignchange', e=>{season=e.detail.id;size();});
+    function resize() {
+      season = document.documentElement.dataset.season;
+      width = layer.clientWidth;
+      height = layer.clientHeight;
+      clearSky = opening.querySelector('.headline').offsetTop;
+      effects = width && height && ctx && (season === 'newyear' || season === 'christmas');
+      if (effects) {
+        const ratio = Math.min(2, devicePixelRatio, 4320/width);
+        canvas.width = Math.round(width*ratio);
+        canvas.height = Math.round(height*ratio);
+        ctx.setTransform(ratio,0,0,ratio,0,0);
+        draw();
+      } else {
+        canvas.width = canvas.height = 0;
+      }
+      sync();
+    }
+    const observer = new ResizeObserver(resize);
+    observer.observe(layer);
+    observer.observe(opening.querySelector('.headline'));
+    new IntersectionObserver(([entry]) => {visible=entry.isIntersecting;sync()}).observe(opening);
+    document.addEventListener('campaignchange',resize);
     document.addEventListener('visibilitychange',sync);
     document.addEventListener('motionchange',sync);
     document.querySelectorAll('dialog').forEach(d=>d.addEventListener('toggle',sync));
     button.addEventListener('click',()=>setPaused(!paused));
-    size();
-    sync();
+    resize();
   }
   function setPaused(value) {
     paused=value;

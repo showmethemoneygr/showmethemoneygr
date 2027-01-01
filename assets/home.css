@@ -1,5 +1,6 @@
 :root{
   --shell:min(1232px,88%);
+  --scene:url("./views/athens-wide.webp");--landmark:-43%;
 }
 [data-season=blackfriday]{--sky:#000;--ink:#06080f;--ink-2:#111721;--gold:#ffca61}
 [data-season=oxiday], [data-season=march25]{--ice:#dfedff;--ink-2:#092957}
@@ -38,37 +39,41 @@ html:not(.sales-open) [data-when-open],.sales-open [data-before-open]{display:no
   .problem .h2 span{display:block}
 }
 
-/* The illustrations are drawn in a 12:5 ratio with a clear centre.
-   On phones the entire horizon moves below the text. */
+/* Use a separate portrait crop and align the skyline to the available sky. */
 .opening{
   position:relative;text-align:center;background:var(--sky);isolation:isolate;
   margin-top:var(--nav-h);min-height:calc(100vh - var(--nav-h));min-height:calc(100svh - var(--nav-h));
-  display:grid;place-items:center;padding:clamp(72px,7vw,128px) 0 max(170px,14vw)
+  display:grid;place-items:center;padding:clamp(42px,5svh,88px) 0 max(32svh,17vw)
 }
 .landscape,.panorama,.landscape canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.landscape{overflow:hidden;z-index:-1}
+.landscape{overflow:hidden;z-index:-1;background:linear-gradient(var(--sky) 42%,var(--ink) 92%)}
 .panorama{
-  background-image:var(--scene);background-size:100% auto;background-repeat:no-repeat;
-  background-position:bottom center;
-  top:auto;height:auto;aspect-ratio:var(--art-ratio,1374 / 569);
-  mask-image:linear-gradient(transparent,#000 5%)
+  top:62%;bottom:auto;height:auto;aspect-ratio:100/52;transform:translateY(var(--landmark));
+  background:var(--scene) center center/cover no-repeat;
+  mask-image:linear-gradient(transparent,#000 36%,#000 86%,transparent);
+  animation:city-drift 36s ease-in-out infinite alternate paused;transform-origin:center 45%
 }
-[data-season=christmas]{--art-ratio:1942 / 809}
-:is([data-season=easter],[data-season=oxiday],[data-season=march25]){--art-ratio:1122 / 462}
-@media(min-width:901px){
-  .intro .opening{min-height:max(41.67vw,100svh - var(--nav-h))}
-  [data-season=christmas] .panorama{background-image:url("./seasons/christmas-detail.webp")}
-  :is([data-season=weekend],[data-season=newyear]) .headline .lede{max-width:min(39vw,32em)}
-  .landscape::after{
-    content:"";position:absolute;inset:0;
-    background:radial-gradient(ellipse 32% 59% at 50% 43%,var(--sky) 20%,transparent 98%)
-  }
+.landscape.playing .panorama{animation-play-state:running}
+@keyframes city-drift{to{scale:1.034}}
+.landscape::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,var(--sky),#001034b0 26%,#03122f36 59%,transparent 69%,#03122f69 88%,var(--ink)),
+    radial-gradient(ellipse 42% 37% at 50% 28%,#001034c9 8%,transparent 100%)
 }
-.panorama::after{
-  content:"";position:absolute;inset:-1px;
-  background:linear-gradient(to top,var(--ink) 3px,transparent 18%)
+.landscape canvas{z-index:1}
+[data-season=blackfriday] .landscape::after{
+  background:linear-gradient(#000,#000a 36%,#0004 60%,transparent 72%,var(--ink))
 }
-.landscape canvas{mask-image:linear-gradient(to top,transparent,#000 20%)}
+@media(min-aspect-ratio:2/1){
+  .panorama{top:64%}
+}
+@media(orientation:portrait) and (max-width:1200px){
+  :root{--scene:url("./views/athens-phone.webp");--landmark:-36%}
+  .panorama{top:61%;aspect-ratio:100/116}
+  [data-season=march25] .panorama{aspect-ratio:1440/1533}
+  [data-season=oxiday] .panorama{aspect-ratio:1440/1600}
+  .landscape::after{background:linear-gradient(var(--sky) 16%,#001034bc 35%,#0010343d 54%,transparent 65%,#03122f42 85%,var(--ink))}
+}
 .headline{position:relative;width:min(55%,950px);color:white}
 .headline h1{font-size:min(4.65vw,5.7rem);line-height:1.12;letter-spacing:-.035em}
 .headline .lede{
@@ -76,6 +81,13 @@ html:not(.sales-open) [data-when-open],.sales-open [data-before-open]{display:no
   line-height:1.55;color:var(--dim);font-weight:400;letter-spacing:-.008em;text-wrap:balance
 }
 .headline .buy{margin-top:clamp(32px,3vw,50px);min-height:56px;font-size:1.04rem;gap:16px;padding-inline:26px}
+@media(min-width:2100px){
+  .headline{width:min(50%,1550px)}
+  .headline h1{font-size:clamp(5.7rem,3.75vw,9rem)}
+  .headline .lede{font-size:min(1vw,2.25rem);margin-top:1.6vw}
+  .headline .buy{font-size:min(1vw,2rem);padding:1em 1.7em;gap:1em;margin-top:2.1vw}
+  .headline .buy :is(b,span){font-size:inherit}
+}
 .buy{margin-top:clamp(24px,2.35vw,40px);font-size:1.14rem;min-height:64px;gap:22px;padding-inline:30px;position:relative}
 .buy span{border-left:1px solid #24375a55;padding-left:20px;font:500 .91rem var(--body)}
 .buy b{font-size:1.17rem}
@@ -91,13 +103,12 @@ html:not(.sales-open) [data-when-open],.sales-open [data-before-open]{display:no
 .motion:hover,.system-link:hover{color:var(--gold-lt)}
 .motion[aria-pressed=false] path+path,.motion[aria-pressed=true] path:first-child{display:none}
 @media(min-width:901px) and (max-width:1150px){
-  .opening{padding:60px 0 150px}
   .headline .lede{font-size:1rem}
   .buy{min-height:54px;font-size:1rem}
 }
 @media(max-width:900px){
   :root{--shell:89%}
-  .opening{padding:52px 0 35vw}
+  .opening{padding:44px 0 max(32svh,24vw)}
 
   .headline{width:89%;margin:auto}
   .headline h1{font-size:min(8.4vw,4.3rem)}
@@ -107,8 +118,7 @@ html:not(.sales-open) [data-when-open],.sales-open [data-before-open]{display:no
 }
 @media(max-width:680px){
   :root{--shell:90%}
-  .opening{padding:45px 0 calc(48vw + 44px)}
-  .panorama{bottom:38px}
+  .opening{padding:36px 0 max(32svh,40vw)}
   .headline{width:93%}
   .headline h1{font-size:9.1vw;line-height:1.15;letter-spacing:-.032em}
   .headline .lede{font-size:clamp(1rem,4.2vw,1.1rem);margin-top:22px}
@@ -119,22 +129,20 @@ html:not(.sales-open) [data-when-open],.sales-open [data-before-open]{display:no
   .buy svg{width:25px}
   .headline .buy{gap:12px;padding-inline:16px;font-size:1rem;min-height:54px}
   .headline [data-before-open] svg{width:18px}
-  .landscape{background:linear-gradient(var(--sky) 60%,var(--ink))}
   .sec{padding-block:58px;scroll-margin-top:-3px}
   .h2{font-size:clamp(1.88rem,7.5vw,2.5rem)}
 }
 
-@media(min-width:901px) and (max-aspect-ratio:1/1){
-  .intro .opening{padding-bottom:36vw}
-  .intro .panorama{mask-image:linear-gradient(transparent,#000 9%)}
-  .intro .headline{width:80%}
+@media(max-height:560px) and (orientation:landscape){
+  .opening{padding:14px 0 max(112px,31svh)}
+  .headline h1{font-size:clamp(1.85rem,9svh,2.9rem)}
+  .headline .lede{max-width:none;margin-top:9px;font-size:.95rem}
+  .headline .lede span{display:inline}
+  .headline .buy{margin-top:14px;min-height:44px;padding-block:9px;font-size:.94rem}
+  .panorama{top:66%}
+  .motion,.system-link{bottom:0}
 }
-
-/* The drawn dial and the clock hands share the print's original proportions. */
-[data-season=newyear] .panorama{
-  height:auto;aspect-ratio:1374 / 569;top:auto;
-  mask-image:linear-gradient(transparent,black 4%)
-}
+@media(min-width:901px) and (max-aspect-ratio:1/1){.intro .headline{width:80%}}
 
 /* Film and founder */
 .presentation,.model{
@@ -606,7 +614,7 @@ body:has(dialog[open]){overflow:hidden}
 }
 .final::before{
   content:"";position:absolute;inset:0;z-index:-1;
-  background:var(--scene) center bottom / cover no-repeat;opacity:.24
+  background:linear-gradient(var(--sky),transparent 40%,var(--sky)),var(--scene) center 53% / cover no-repeat;opacity:.24
 }
 .close-layout{
   display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);

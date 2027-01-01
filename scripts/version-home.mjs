@@ -21,9 +21,12 @@ refresh('assets/room-player.js', /(from ')(\.\/drive\.js)(?:\?v=[\da-f]+)?(?=')/
 refresh('assets/vibe.js', /(import\(')(\.\/room-player\.js)(?:\?v=[\da-f]+)?(?=')/g);
 const searchPages = ['index.html','xrimatistirio.html','letter.html','tools.html',
   'mathimata.html','course.html','ogkos-synallagon.html','trading-volume.html'];
-for (const page of [...searchPages,'vibe.html','thankyou.html']) {
+for (const page of [...searchPages,'vibe.html','thankyou.html','photography.html','terms.html','privacy.html']) {
   refresh(page, /((?:href|src)=")(\.\/assets\/[\w-]+\.(?:js|css|mp4))(?:\?v=[\da-f]+)?(?=")/g);
 }
+
+// The error page uses root-relative links so that nested URLs work.
+refresh('404.html', /((?:href|src)="\/)(assets\/[\w-]+\.(?:js|css))(?:\?v=[\da-f]+)?(?=")/g);
 
 // Give link previews a fresh image URL whenever the shared artwork changes.
 for (const page of searchPages) {

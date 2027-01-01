@@ -3,9 +3,9 @@
  min-height:100svh;padding:calc(var(--nav-h) + clamp(54px,11svh,140px)) 0 clamp(160px,28svh,340px)
 }
 #tools:has(#directory:not([hidden]))::before{
- inset:auto 0 0;height:min(100%,42vw);pointer-events:none;
- background:linear-gradient(180deg,var(--ink) 1%,#03122ff5 26%,#03122fd9 55%,#03122f40 85%,var(--ink)),
-  url('seasons/athens.webp') center bottom/100% auto no-repeat
+ inset:auto 0 0;height:min(84%,42vw);pointer-events:none;
+ background:linear-gradient(180deg,var(--ink) 1%,#03122fef 38%,#03122faf 53%,#03122f38 72%,var(--ink)),
+  var(--athens) center top/cover no-repeat
 }
 #directory{text-align:center}
 #directory .h1{max-width:none;font-size:clamp(2.55rem,5vw,4.6rem)}
@@ -37,7 +37,7 @@ html:has(#access[open]){overflow:hidden}
 .gate-dismiss:hover,#reveal-code:hover{color:var(--gold-lt)}
 .temple{position:relative;width:min(76%,263px);margin:0 auto 21px}
 .temple img{position:relative;width:100%;pointer-events:none}
-.passage{position:absolute;inset:34% 14.35% 9.4%;width:28.5%;margin:auto;background:url('seasons/athens.webp') 96% 60%/auto 141%;perspective:240px;overflow:hidden}
+.passage{position:absolute;inset:34% 14.35% 9.4%;width:28.5%;margin:auto;background:var(--athens) 56% 46%/auto 141%;perspective:240px;overflow:hidden}
 .door{position:absolute;top:0;bottom:0;width:51%;background:#0b1e3c;transform-origin:left center}
 .door:before{content:"";position:absolute;inset:0;background:url('door.svg') center/100% 100%}
 .door.left{left:0}
@@ -81,7 +81,7 @@ html:has(#access[open]){overflow:hidden}
 }
 @media(max-width:950px){
  #tools:has(#directory:not([hidden])){padding:calc(var(--nav-h) + clamp(32px,6svh,70px)) 0 clamp(125px,19svh,200px)}
- #tools:has(#directory:not([hidden]))::before{height:clamp(250px,48vw,430px);background-size:auto,auto 100%;background-position:center,right bottom}
+ #tools:has(#directory:not([hidden]))::before{height:clamp(280px,88vw,55%);background-size:auto,cover;background-position:center,center 10%}
  .tool-list{grid-template-columns:repeat(2,minmax(0,1fr));max-width:590px;gap:clamp(16px,4svh,50px) 12px;margin:clamp(24px,5svh,60px) auto 0}
  .tool-entry{font-size:clamp(1rem,4.45vw,1.28rem);gap:16px;padding:16px 0}
  .tool-art{width:clamp(68px,19vw,96px)}

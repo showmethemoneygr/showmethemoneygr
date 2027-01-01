@@ -1,3 +1,11 @@
+/* Photography is local. Keep the narrow crop separate from the landscape. */
+:root{--athens:url("./views/athens-wide.webp")}
+@media(min-width:2161px),(min-width:1081px) and (min-resolution:1.5dppx),(min-width:721px) and (min-resolution:2.5dppx){
+  :root{--athens:url("./views/athens-large.webp")}
+}
+@media(orientation:portrait) and (max-width:1200px){
+  :root{--athens:url("./views/athens-phone.webp")}
+}
 /* Shared header and language controls for standalone pages */
 .wrap{display:flex;flex-direction:column;min-height:100dvh}
 .top,.wrap footer{
@@ -81,7 +89,7 @@ body.el .foot-in.lang-el,body.en .foot-in.lang-en{display:flex}
   content:"";position:absolute;inset:var(--nav-h) 0 auto;height:clamp(320px,25vw,460px);z-index:-1;
   background:linear-gradient(90deg,var(--ink) 6%,#050e1ee6 36%,#050e1e0a 82%),
     linear-gradient(0deg,var(--ink) 0%,transparent 58%),
-    url("./seasons/athens.webp") right 60%/auto max(43vw,450px) no-repeat
+    var(--athens) center center/cover no-repeat
 }
 .hero-lite .h1{font-size:clamp(2.5rem,5.5vw,5rem)}
 .hero-lite .lede{max-width:48ch;margin-top:25px}
@@ -113,11 +121,29 @@ body.el .foot-in.lang-el,body.en .foot-in.lang-en{display:flex}
 /* Missing page */
 .missing main{
   padding:10vh max(6%,(100% - 1240px) / 2);flex:1;display:flex;align-items:center;
-  background:linear-gradient(90deg,#050e1ef5 12%,#050e1e96 51%,transparent),url("./seasons/athens.webp") right center/cover
+  background:linear-gradient(90deg,#03122ff7 12%,#03122fba 43%,transparent 72%),var(--athens) center center/cover
 }
 .missing h1{font-size:clamp(6rem,14vw,13rem)}
 .missing .msg{font-size:1.4rem;margin-block:18px 36px}
 .error-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Place the hill to the right on desktop, below the last line on phones. */
+.guide-cover,.onboard .access{position:relative;isolation:isolate;background:var(--ink)}
+.guide-cover::after,.onboard .access::after{
+  content:"";position:absolute;inset:0 0 0 37%;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,var(--ink),#03122fe8 26%,transparent 62%),
+    linear-gradient(0deg,#03122fb3,transparent 30%),var(--athens) center 46%/cover no-repeat
+}
+@media(max-width:780px){
+  .guide .guide-cover,.onboard .access{
+    --view-height:clamp(200px,58vw,350px);
+    padding-bottom:calc(var(--view-height)*.8)
+  }
+  .guide-cover::after,.onboard .access::after{
+    inset:auto 0 0;height:var(--view-height);
+    background:linear-gradient(var(--ink) 2%,transparent 38%,#03122f2b 75%,#03122fc9),var(--athens) center 39%/cover no-repeat
+  }
+}
 
 @media(max-width:850px){
   .letter-intro{grid-template-columns:1fr;gap:32px;margin-bottom:34px}
@@ -136,14 +162,14 @@ body.el .foot-in.lang-el,body.en .foot-in.lang-en{display:flex}
   .tinfo p{font-size:1rem}
   .tnum{font-size:1rem}
   .steps li{grid-template-columns:45px 1fr}
-  .hero-lite::before{height:295px;background:linear-gradient(180deg,#050e1e8c 12%,var(--ink) 95%),url("./seasons/athens.webp") right 38%/cover no-repeat}
+  .hero-lite::before{height:295px;background:linear-gradient(180deg,#050e1e8c 12%,var(--ink) 95%),var(--athens) right 38%/cover no-repeat}
   .hero-lite .lede{max-width:100%}
   .hero-lite .h1{text-shadow:0 1px 10px #050e1e}
   .tlist{margin:52px 0 32px}
   .actions,.cta-row{display:grid}
   .missing h1{font-size:6rem}
   .missing .msg{font-size:1.12rem}
-  .missing main{background-position:80% 50%}
+  .missing main{background:linear-gradient(120deg,#03122ff7,#03122f66),var(--athens) center/cover}
   .foot-top{gap:18px}
   .foot{padding-bottom:40px}
 }
