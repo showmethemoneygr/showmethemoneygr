@@ -1,10 +1,10 @@
-/* Photography is local. Keep the narrow crop separate from the landscape. */
-:root{--athens:url("./views/athens-wide.webp")}
+/* Reuse the Acropolis engraving without the seasonal effects. */
+:root{--athens:url("./views/newyear-wide.webp?v=engraved1")}
 @media(min-width:2161px),(min-width:1081px) and (min-resolution:1.5dppx),(min-width:721px) and (min-resolution:2.5dppx){
-  :root{--athens:url("./views/athens-large.webp")}
+  :root{--athens:url("./views/newyear-large.webp?v=engraved1")}
 }
 @media(orientation:portrait) and (max-width:1200px){
-  :root{--athens:url("./views/athens-phone.webp")}
+  :root{--athens:url("./views/newyear-phone.webp?v=engraved1")}
 }
 /* Shared header and language controls for standalone pages */
 .wrap{display:flex;flex-direction:column;min-height:100dvh}

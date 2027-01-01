@@ -61,12 +61,11 @@ const Campaigns = (() => {
   const live = /(^|\.)showmethemoney\.gr$/i.test(location.hostname);
   const preview = live ? null : new URLSearchParams(location.search).get('promo');
   const first = get(new Date(), preview);
-  // Each exposure has its own skyline. Keep it clear of the button while
-  // scaling the complete photo proportionally. Values are percentages from the top.
+  // Vertical position of the top of the subject in each engraving.
+  // Portrait crops keep the full height, so both formats share the same anchor.
   const skyline = {
-    athens: [43,36], newyear: [44,38], easter: [33,31], summer: [34,31],
-    autumn: [44,36], blackfriday: [44,42], christmas: [44,42],
-    march25: [44,35], oxiday: [44,37], weekend: [44,37]
+    athens:41, newyear:38, easter:36, summer:35, autumn:33,
+    blackfriday:31, christmas:33, march25:32, oxiday:36, weekend:31
   };
   const portrait = matchMedia('(orientation:portrait) and (max-width:1200px)');
   const large = matchMedia('(min-width:2161px), (min-width:1081px) and (min-resolution:1.5dppx), (min-width:721px) and (min-resolution:2.5dppx)');
@@ -75,9 +74,9 @@ const Campaigns = (() => {
   function setScene() {
     const phone = portrait.matches;
     const size = phone ? 'phone' : large.matches ? 'large' : 'wide';
-    const src = new URL(art + '-' + size + '.webp', artDir).href;
+    const src = new URL(art + '-' + size + '.webp?v=engraved1', artDir).href;
     root.style.setProperty('--scene', 'url("' + src + '")');
-    root.style.setProperty('--landmark', '-' + skyline[art][phone ? 1 : 0] + '%');
+    root.style.setProperty('--landmark', '-' + skyline[art] + '%');
     return src;
   }
   portrait.addEventListener('change', setScene);

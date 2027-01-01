@@ -1,4 +1,4 @@
-/* The photograph is a CSS layer. Only the two winter scenes need canvas. */
+/* The engraving is a CSS layer. Only the two winter scenes need canvas. */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let paused = reduce.matches;
@@ -15,6 +15,7 @@
     const layer = opening.querySelector('.landscape');
     const canvas = layer.querySelector('canvas');
     const button = opening.querySelector('.motion');
+    const headline = opening.querySelector('.headline');
     const ctx = canvas.getContext('2d');
     let visible = false, last = 0, frame = 0, time = 0;
     let width, height, season, effects, clearSky;
@@ -109,7 +110,10 @@
       season = document.documentElement.dataset.season;
       width = layer.clientWidth;
       height = layer.clientHeight;
-      clearSky = opening.querySelector('.headline').offsetTop;
+      clearSky = headline.offsetTop;
+      // Allow for extra lines on narrow screens and after changing language.
+      const gap = Math.max(16, Math.min(48, height * .045));
+      layer.style.setProperty('--clearance', (clearSky + headline.offsetHeight + gap) + 'px');
       effects = width && height && ctx && (season === 'newyear' || season === 'christmas');
       if (effects) {
         const ratio = Math.min(2, devicePixelRatio, 4320/width);
@@ -124,7 +128,7 @@
     }
     const observer = new ResizeObserver(resize);
     observer.observe(layer);
-    observer.observe(opening.querySelector('.headline'));
+    observer.observe(headline);
     new IntersectionObserver(([entry]) => {visible=entry.isIntersecting;sync()}).observe(opening);
     document.addEventListener('campaignchange',resize);
     document.addEventListener('visibilitychange',sync);

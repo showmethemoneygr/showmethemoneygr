@@ -20,7 +20,7 @@ function simulate(id, phone, large) {
   return new URL(values.preload).pathname.slice(1);
 }
 
-test('Every campaign preloads the right local photograph for portrait, desktop and high-density layouts',()=>{
+test('Every campaign preloads the right engraving for portrait, desktop and high-density layouts',()=>{
   for (const id of seasons) {
     const art = id==='weekday'?'athens':id;
     for (const [size,phone,large] of [['phone',true,true],['wide',false,false],['large',false,true]]) {
@@ -30,17 +30,16 @@ test('Every campaign preloads the right local photograph for portrait, desktop a
       assert.equal(bytes.toString('ascii',8,16),'WEBPVP8 ',file);
       const width=bytes.readUInt16LE(26)&0x3fff;
       const height=bytes.readUInt16LE(28)&0x3fff;
-      assert.ok(width >= {phone:1440,wide:2160,large:3840}[size],file);
-      assert.ok(phone ? height>width : width>height,file);
+      assert.ok(width >= {phone:1440,wide:2160,large:4320}[size],file);
+      assert.equal(width / height,phone ? 24/25 : 12/5,file);
     }
   }
 });
 
-test('Full-width pages link to photography credits and use responsive sources',()=>{
-  const credits=read('photography.html').toString();
-  assert.equal(credits.match(/rel="license"/g).length,seasons.length);
-  for(const file of ['index','tools','mathimata','course','xrimatistirio','thankyou','404']){
-    assert.ok(read(file+'.html').toString().includes('/photography.html'),file);
+test('Interior pages reuse the Acropolis engraving in all three sizes',()=>{
+  const pages=read('assets/pages.css').toString();
+  for(const size of ['phone','wide','large']){
+    assert.ok(pages.includes('views/newyear-'+size+'.webp'));
   }
   for(const name of ['pages','home','guide','tools','fees','checklist','onboard']){
     assert.doesNotMatch(read('assets/'+name+'.css').toString(),/seasons\//);
